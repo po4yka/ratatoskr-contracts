@@ -54,7 +54,7 @@ uuid      = { version = "1.29.3", features = ["std", "serde", "v7"] }
 jiff      = { version = "0.2.46", features = ["std", "serde"] }
 regex     = { version = "1.13.2", default-features = false, features = ["std"] }
 thiserror = "2.0.21"
-sha2      = "0.11.2"
+sha2      = "0.11.3"
 
 # ---- generator only ----
 clap   = { version = "4.6.10", features = ["derive"] }
