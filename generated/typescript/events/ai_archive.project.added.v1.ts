@@ -6,7 +6,7 @@
  * contract_major_version: 1
  * generator: contractsc
  * generator_version: 0.1.0
- * schemars_version: 1.2.2
+ * schemars_version: 1.2.3
  * source_digest: sha256:deae68aee9256fcc938edf1509ff2aef87693ed12b9ee5ed8159266295700cf5
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */

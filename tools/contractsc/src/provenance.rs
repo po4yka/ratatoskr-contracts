@@ -28,7 +28,7 @@ pub const GENERATOR_NAME: &str = "contractsc";
 ///
 /// schemars shapes the bytes, so the recorded identity must be true: test `P-4` cross-checks this
 /// constant against `Cargo.lock`.
-pub const SCHEMARS_VERSION: &str = "1.2.2";
+pub const SCHEMARS_VERSION: &str = "1.2.3";
 
 /// `sha256:<64 lowercase hex>` over the rendered schema **with the provenance member absent**.
 ///
