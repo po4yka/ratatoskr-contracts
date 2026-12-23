@@ -1,18 +1,18 @@
 # Contracts implementation plan
 
 > Status: Proposed  
-> Last reviewed: 2026-08-25
+> Last reviewed: 2026-12-23
 
 ## Milestones
 
-1. Define directories and machine-readable contract metadata.
-2. Choose canonical schema source format and generator architecture.
-3. Implement shared identifiers and event envelope.
+1. Define directories and machine-readable contract metadata. **Implemented.**
+2. Choose canonical schema source format and generator architecture. **Implemented.**
+3. Implement shared identifiers and event envelope. **Implemented.**
 4. Implement operation and error contracts. **Implemented.**
 5. Implement Document IR and provenance. **Implemented.**
 6. Implement social-source contracts. **Implemented.**
 7. Implement AI archive graph/content contracts. **Implemented.**
-8. Add deterministic Rust/TypeScript generation.
+8. Add deterministic TypeScript generation from the Rust types. **Implemented.**
 9. Add fixture, compatibility, and package CI. **Implemented.**
 10. Publish first tagged artifacts and integrate them in one vertical slice.
 

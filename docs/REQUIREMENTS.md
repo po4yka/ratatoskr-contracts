@@ -22,7 +22,7 @@ Shared ORM entities, business services, provider clients, runtime databases, sec
 - Additive changes precede producer migration and later contraction.
 - Unknown fields/variants remain representable where forward compatibility requires it.
 - Examples validate and contain no sensitive real data.
-- A breaking change requires a workspace changeset and explicit compatibility window.
+- A breaking change requires a workspace changeset with its producers, consumers, rollout order and rollback.
 
 ## First-slice acceptance
 

@@ -2,7 +2,7 @@
 
 `ratatoskr-contracts` is the wire-contract repository for Ratatoskr. It defines the versioned structures exchanged between independently deployed services and the public API artifacts consumed by Ratatoskr clients.
 
-> **Status:** milestones 1–9 implemented. Shared identifiers, the event envelope, error contracts, operation contracts, Document IR, the social-source contracts, the AI-archive contracts, the backup-policy contracts, the notification contracts, the channel-digest contracts, the blob-transfer protocol contracts and the deterministic generator (`cargo contracts`) exist, together with generated JSON Schema, the matching TypeScript declarations under `generated/typescript/`, the fixture suite, frozen public-API baselines under `compat/api/`, and CI that runs the documented gate plus the compatibility, determinism and packaging jobs of `.github/workflows/contracts.yml`. OpenAPI and package publication do **not** exist yet.
+> **Status:** milestones 1–9 implemented. Shared identifiers, the event envelope, error contracts, operation contracts, Document IR, the social-source contracts, the AI-archive contracts, the backup-policy contracts, the notification contracts, the channel-digest contracts, the blob-transfer protocol contracts, the GitHub, notes, sites and operational-query contracts and the deterministic generator (`cargo contracts`) exist, together with generated JSON Schema, the matching TypeScript declarations under `generated/typescript/`, the fixture suite, frozen public-API baselines under `compat/api/`, and CI that runs the documented gate plus the compatibility, determinism and packaging jobs of `.github/workflows/contracts.yml`. OpenAPI and package publication do **not** exist yet.
 
 > [!IMPORTANT]
 > **Ratatoskr is in development.** No database holds data that has to survive a schema change.
@@ -42,11 +42,13 @@ crates/
 ├── event-envelope/            (now)
 ├── channel-digest-contracts/  (now)
 ├── operation-contracts/       (now)
+├── operational-contracts/     (now)
 ├── error-contracts/           (now)
 ├── document-contracts/        (now)
 ├── social-contracts/          (now)
 ├── ai-archive-contracts/      (now)
 ├── backup-contracts/          (now)
+├── github-contracts/          (now)
 ├── notification-contracts/    (now)
 ├── notes-contracts/           (now)
 ├── sites-contracts/           (now)
@@ -55,11 +57,11 @@ crates/
 schemas/
 ├── events/                 (now, generated)
 ├── json-schema/            (now, generated)
-└── openapi/
+└── openapi/                (later)
 
 fixtures/                   (now)
 compat/api/                 (now: frozen public-API baselines)
-generated/
+generated/typescript/       (now)
 tools/                      (now: contractsc)
 ```
 
@@ -105,12 +107,14 @@ vault.backup_policy.acknowledged.v1
 platform.notification.raised.v1
 ```
 
+These names show the grammar, and some of them are not registered. The registered types are the `[contract.event]` and `[contract.command]` rows of `contracts.toml`.
+
 ## Ownership boundaries
 
 Contracts contain wire-level representations only. Each service remains responsible for:
 
 - its internal aggregates and state machines;
-- database schema and migrations;
+- database schema;
 - provider-specific credentials and metadata;
 - validation beyond the public boundary;
 - projections and backward-compatible interpretation.
@@ -129,9 +133,9 @@ Contract changes follow an **expand / migrate / contract** process:
 
 Rules:
 
-- consumers ignore unknown additive fields;
+- consumers ignore unknown additive fields, and preserve them, where the contract declares `unknown_policy = "preserve"` in `contracts.toml`; a contract that declares `reject` refuses them;
 - producers do not silently change the meaning of existing fields;
-- required-field additions require a new major contract version;
+- a required-field addition is breaking; it would need a new major contract version, which the development status above rules out, so it starts as an optional field;
 - enum evolution includes an explicit unknown/other representation where forward compatibility is required;
 - provider-specific raw data remains opaque and lossless when the common model cannot represent it;
 - generated artifacts are reproducible and never hand-edited.
@@ -251,19 +255,17 @@ Changeset SITE-026 (workspace change `add-site-gateway-hosting`, spec `site-bund
 
 The commit is the deploy id: a deploy is idempotent on the site and the commit, and `created` is `false` when an earlier deploy of the commit is returned. Both routes are of the Edge route class `deploy`.
 
-## Proposed development workflow
+## Development workflow
 
-The repository will publish versioned Rust crates and generated artifacts. A typical contract change will:
+A typical contract change:
 
-1. introduce or update the source schema;
-2. regenerate Rust and client representations;
-3. run schema and serialization tests;
-4. run backward-compatibility checks against the previous published version;
-5. update fixtures;
-6. publish a tagged release;
-7. update the corresponding Ratatoskr workspace changeset.
+1. introduces or updates the Rust type and its row in `contracts.toml`;
+2. adds the fixtures;
+3. regenerates the JSON Schema and TypeScript;
+4. runs the gate, and re-blesses `compat/api/` when a public Rust item changed;
+5. updates the corresponding Ratatoskr workspace changeset.
 
-Repository-local CI is expected to include formatting, linting, unit tests, JSON Schema validation, OpenAPI validation, generated-file drift checks, and compatibility tests.
+`DEVELOPMENT.md` has the exact commands. No step publishes a package yet; that is milestone 10.
 
 ## Workspace integration
 
@@ -304,9 +306,9 @@ The pin is the `rev`, not the transport. Use `https://` while this repository is
 
 ## Project status
 
-Milestones 1 through 9 of `docs/IMPLEMENTATION_PLAN.md` are implemented: contract metadata, shared identifiers, the event envelope, error and operation contracts, Document IR, the social-source contracts, the AI-archive contracts, the backup-policy contracts, the deterministic generator and gate, generated JSON Schema, the fixture suite, and milestone 8's deterministic TypeScript generation mirroring `schemas/` one-to-one. Milestone 9 is the assurance layer: `.github/workflows/ci.yml` runs the gate, and `.github/workflows/contracts.yml` adds the `compatibility` job (every crate's public API diffed against its frozen baseline under `compat/api/`), the `determinism` job (regeneration reproduces the committed tree byte for byte) and the `package` job (the TypeScript output uploaded as a workflow artifact). What remains of milestones 8 through 10 — any further cross-language targets and publishing tagged packages to a registry — is still target architecture.
+Milestones 1 through 9 of `docs/IMPLEMENTATION_PLAN.md` are implemented: contract metadata, shared identifiers, the event envelope, error and operation contracts, Document IR, the social-source contracts, the AI-archive contracts, the backup-policy contracts and the other crates listed under Contract families, the deterministic generator and gate, generated JSON Schema, the fixture suite, and milestone 8's deterministic TypeScript generation mirroring `schemas/` one-to-one. Milestone 9 is the assurance layer: `.github/workflows/ci.yml` runs the gate, and `.github/workflows/contracts.yml` adds the `compatibility` job (every crate's public API diffed against its frozen baseline under `compat/api/`), the `determinism` job (regeneration reproduces the committed tree byte for byte) and the `package` job (the TypeScript output uploaded as a workflow artifact). What remains of milestones 8 through 10 — any further cross-language targets and publishing tagged packages to a registry — is still target architecture.
 
-Two decisions are recorded and accepted: [ADR-0001](docs/adr/0001-canonical-schema-source-format.md) (Rust-first canonical source) and [ADR-0002](docs/adr/0002-event-naming-and-major-version-strategy.md) (event naming and the two version axes). Nothing is published, so every contract here remains subject to further ADRs and contract-focused review.
+Five decisions are recorded and accepted, and [docs/adr/README.md](docs/adr/README.md) lists them. Nothing is published, so every contract here remains subject to further ADRs and contract-focused review.
 
 ### SITE-028 repository identity and immutable deploy request
 

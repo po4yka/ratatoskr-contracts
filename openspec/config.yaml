@@ -6,9 +6,9 @@ references:
 context: |
   `ratatoskr-contracts` — The wire-contract repository. It defines the versioned structures exchanged between independently deployed services and the public API artifacts consumed by Ratatoskr clients.
 
-  Stack: Rust, edition 2024, toolchain pinned by rust-toolchain.toml. A Cargo workspace of seven crates plus tools/contractsc.
+  Stack: Rust, edition 2024, toolchain pinned by rust-toolchain.toml. A Cargo workspace of fifteen contract crates under crates/ plus the generator in tools/contractsc.
 
-  Tests: `cargo test --workspace --locked`. Integration suites live in tools/contractsc/tests/*.rs and cover determinism, lint, compatibility, secrets and provenance.
+  Tests: `cargo test --workspace --locked`. Each contract crate keeps its wire tests in crates/<crate>/tests/. The suites in tools/contractsc/tests/ cover determinism, lint, compatibility, secrets and provenance.
 
   The gate command list is the fenced block in DEVELOPMENT.md. That list and .github/workflows/ci.yml are one list, and a step in ci.yml fails when they differ, so change both or neither.
 

@@ -1,6 +1,6 @@
 # Ratatoskr Contracts Architecture
 
-> Status: target contract architecture. Schemas and generated packages described here become authoritative only after their generators, compatibility checks, and release process exist.
+> Status: contract architecture. The Rust types, the generator, the generated JSON Schema and TypeScript, and the compatibility checks exist. OpenAPI, Kotlin and Swift output and package publication are targets. While the development status in `AGENTS.md` holds, no contract gets a second major version, whatever a section below plans.
 
 ## 1. Purpose
 
@@ -37,11 +37,15 @@ ratatoskr-contracts/
 ├── crates/
 │   ├── identifiers/
 │   ├── event-envelope/
+│   ├── channel-digest-contracts/
 │   ├── operation-contracts/
+│   ├── operational-contracts/
 │   ├── document-contracts/
 │   ├── social-contracts/
 │   ├── ai-archive-contracts/
 │   ├── backup-contracts/
+│   ├── blob-transfer-contracts/
+│   ├── github-contracts/
 │   ├── notification-contracts/
 │   ├── notes-contracts/
 │   ├── sites-contracts/
@@ -49,12 +53,12 @@ ratatoskr-contracts/
 ├── schemas/
 │   ├── events/
 │   ├── json-schema/
-│   └── openapi/
+│   └── openapi/        (target)
 ├── generated/
-│   ├── rust/
 │   ├── typescript/
-│   ├── kotlin/
-│   └── swift/
+│   ├── kotlin/         (target)
+│   └── swift/          (target)
+├── compat/api/
 ├── fixtures/
 ├── tools/
 ├── docs/
@@ -141,17 +145,16 @@ Envelope fields are stable across event families. Payloads are versioned indepen
 
 Commands request work and may be rejected. They are not facts.
 
-A command contract includes:
+The command envelope (`CommandEnvelope`) includes:
 
-- command ID;
+- command ID, which is the deduplication key of one delivery;
 - command type, whose `.v<major>` suffix is the payload major;
 - envelope schema version;
-- actor and tenant context;
-- correlation and causation IDs;
-- idempotency key;
-- requested-at timestamp;
-- payload;
-- optional deadline or priority.
+- producer, and the aggregate the work concerns;
+- tenant, when the work has an owner;
+- correlation ID, and causation ID when present;
+- `issued_at` timestamp;
+- payload, which carries the idempotency key of the intent where one applies.
 
 Consumers must not interpret command receipt as completion.
 
@@ -373,7 +376,7 @@ pub struct Document {
     pub content_digest: ContentDigest,
     pub title: Option<String>,
     pub language: Option<LanguageTag>,
-    pub blocks: Vec<Block>,
+    pub blocks: Vec<DocumentBlock>,
     pub provenance: Vec<DocumentProvenance>,
 }
 ```
@@ -381,9 +384,9 @@ pub struct Document {
 Representative blocks:
 
 ```rust
-pub enum Block {
-    Heading { level: u8, text: String },
-    Paragraph { text: String },
+pub enum DocumentBlock {
+    Heading { block_id: BlockId, level: u8, text: String },
+    Paragraph { block_id: BlockId, text: String },
 }
 
 pub struct DocumentProvenance {
@@ -393,7 +396,7 @@ pub struct DocumentProvenance {
 }
 ```
 
-Version one is the shared intersection used by Extractor and Knowledge. More block kinds are added only when both sides need them; ADR-0010 fixes who proposes a kind, who must accept it, what evidence the proposal carries, and the order in which the repositories adopt it. Rendered Markdown, HTML, plain text, and LLM context are derived representations. The content digest covers the canonical JSON bytes of `blocks` alone, so block order, kinds and text are significant while identity and provenance are not.
+Version one is the shared intersection used by Extractor and Knowledge. More block kinds are added only when both sides need them; ADR-0010 fixes who proposes a kind, who must accept it, what evidence the proposal carries, and the order in which the repositories adopt it. Rendered Markdown, HTML, plain text, and LLM context are derived representations. The content digest covers the canonical JSON bytes of `blocks` alone, with the block identifiers omitted, so block order, kinds and text are significant while identity and provenance are not.
 
 ### 6.2. Provenance
 
@@ -447,7 +450,7 @@ Folder membership says nothing about authority: it is populated only where the p
 
 ### 7.3. Events
 
-`social.source.captured.v1` means a source became part of a user's library; `social.source.updated.v1` means its normalized record changed. Both payloads carry the whole snapshot (state-carried transfer), so at-least-once redelivery is idempotent on `event_id` and no prior event is needed to interpret a later one. Both implement the envelope crate's `EventPayload` and travel only inside the common envelope.
+`social.source.captured.v1` means a source became part of a user's library; `social.source.updated.v1` means its normalized record changed. `social.source.removed.v1` means a user's library stopped holding a source; it says nothing about upstream state. The first two payloads carry the whole snapshot (state-carried transfer), so at-least-once redelivery is idempotent on `event_id` and no prior event is needed to interpret a later one. All three implement the envelope crate's `EventPayload` and travel only inside the common envelope.
 
 ### 7.4. Fixtures and the URL scanner
 
@@ -605,7 +608,7 @@ Workspace pins define which contract release is compatible with each service rev
 4. Events represent facts; commands request work.
 5. Long-running work uses operation contracts.
 6. At-least-once delivery is assumed, so IDs and idempotency fields are first-class.
-7. Document IR remains structured and preserves unknown blocks.
+7. Document IR remains structured. Its readers reject an unknown block kind (ADR-0010).
 8. Social contracts preserve acquisition and authority semantics.
 9. AI archive contracts model conversation graphs and unknown content parts.
 10. Breaking changes use expand, migrate, contract and a workspace changeset.

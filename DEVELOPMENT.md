@@ -1,14 +1,14 @@
 # Developing Ratatoskr Contracts
 
-> Status: Proposed  
+> Status: Current  
 > Owner: `ratatoskr-contracts`  
-> Last reviewed: 2026-08-20
+> Last reviewed: 2026-12-23
 
 ## Current stage
 
 Implementation milestones 1 through 9 exist — the last one as the assurance layer described below — milestone 8's deterministic TypeScript generation exists, and the commands below are real.
 
-Present: `contracts.toml` contract metadata; the `ratatoskr-identifiers`, `ratatoskr-event-envelope`, `ratatoskr-error-contracts`, `ratatoskr-operation-contracts`, `ratatoskr-document-contracts`, `ratatoskr-social-contracts`, `ratatoskr-ai-archive-contracts`, `ratatoskr-backup-contracts`, `ratatoskr-notification-contracts`, `ratatoskr-notes-contracts`, `ratatoskr-sites-contracts` and `ratatoskr-blob-transfer-contracts` crates; the `contractsc` generator and gate in `tools/contractsc`; generated JSON Schema under `schemas/`; generated TypeScript under `generated/typescript/`, produced and verified by the same pipeline; valid, invalid and compatibility fixtures under `fixtures/`; and frozen public-API baselines per crate under `compat/api/`.
+Present: `contracts.toml` contract metadata; the fifteen contract crates under `crates/`, which `Cargo.toml` lists; the `contractsc` generator and gate in `tools/contractsc`; generated JSON Schema under `schemas/`; generated TypeScript under `generated/typescript/`, produced and verified by the same pipeline; valid, invalid and compatibility fixtures under `fixtures/`; and frozen public-API baselines per crate under `compat/api/`.
 
 Absent: OpenAPI in any form; generated Kotlin or Swift packages; and package publication. Those are the rest of milestone 10.
 
@@ -16,7 +16,7 @@ Milestone 9 exists as two layers. The gate runs in `.github/workflows/ci.yml` un
 
 ## Intended toolchain
 
-Rust, Serde, Schemars, JSON Schema, OpenAPI, deterministic generators, and generated Rust/TypeScript packages. All versions and lockfiles must be pinned.
+Rust, Serde, Schemars, JSON Schema, OpenAPI, deterministic generators, and generated Rust/TypeScript packages. All versions and lockfiles must be pinned. OpenAPI and published packages are still ahead; the rest exists.
 
 ## Expected workflow
 
@@ -124,13 +124,14 @@ lines in a function, 7 arguments in a signature, 5 levels of block nesting. This
 first two — its worst is 83 lines and 6 arguments, both in `lint_type` — and that is recorded in
 `clippy.toml` rather than enforced, because one number per limit across the fleet is cheaper to read
 than two numbers and a footnote. The fourth limit is in `ci.yml`, because no Rust lint counts the
-lines in a file: 850 lines in a tracked `.rs` file, against 817 in `tools/contractsc/src/compat.rs`.
+lines in a file: 850 lines in a tracked `.rs` file, against 826 in `tools/contractsc/src/metadata.rs`.
 Take `#[expect(clippy::too_many_lines, reason = "...")]` at the site rather than raising a number.
 
 ## What a clone needs before you plan a change
 
 A change is planned with OpenSpec, which is a CLI a clone installs for itself. Use the version
-`.github/workflows/openspec.yml` pins, so your terminal and the gate answer the same:
+that `.github/workflows/reusable-openspec.yml` in `ratatoskr-workspace` pins, so your terminal and
+the gate answer the same:
 
 ```bash
 npm install --global @fission-ai/openspec@1.10.0
