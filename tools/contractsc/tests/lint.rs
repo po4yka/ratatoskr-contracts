@@ -174,7 +174,10 @@ fn rejects_unitless_numeric_property() {
     );
 
     let with_unit = probe_schemas(&serde_json::json!({ "size_bytes": described("integer") }));
-    assert!(lint_hits(&metadata, &with_unit).is_empty());
+    assert_eq!(
+        lint_hits(&metadata, &with_unit),
+        [] as [(std::string::String, std::string::String); 0]
+    );
 }
 
 /// L-4. A `format: date-time` property outside the timestamp vocabulary fails; one inside it with
@@ -255,7 +258,10 @@ fn accepts_governance_for_a_nested_declaring_type() {
          note        = \"Instant the archive importer completed normalized processing.\"\n",
     );
 
-    assert!(lint_hits(&metadata, &schemas).is_empty());
+    assert_eq!(
+        lint_hits(&metadata, &schemas),
+        [] as [(std::string::String, std::string::String); 0]
+    );
 }
 
 /// L-5. A floating-point property is rejected outright: it is not waivable, because float

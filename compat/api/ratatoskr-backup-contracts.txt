@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-backup-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_backup_contracts::BackupExclusion
 impl core::clone::Clone for ratatoskr_backup_contracts::BackupExclusionScope
@@ -75,6 +75,19 @@ impl core::marker::Copy for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Copy for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Copy for ratatoskr_backup_contracts::PolicyOutcome
 impl core::marker::Copy for ratatoskr_backup_contracts::PolicyRejectionCode
+impl core::marker::Forget for ratatoskr_backup_contracts::BackupContractError
+impl core::marker::Forget for ratatoskr_backup_contracts::BackupExclusion
+impl core::marker::Forget for ratatoskr_backup_contracts::BackupExclusionScope
+impl core::marker::Forget for ratatoskr_backup_contracts::BackupPriorityHint
+impl core::marker::Forget for ratatoskr_backup_contracts::DesiredBackupPolicy
+impl core::marker::Forget for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Forget for ratatoskr_backup_contracts::MirrorCadence
+impl core::marker::Forget for ratatoskr_backup_contracts::PolicyAcknowledged
+impl core::marker::Forget for ratatoskr_backup_contracts::PolicyOutcome
+impl core::marker::Forget for ratatoskr_backup_contracts::PolicyRejectionCode
+impl core::marker::Forget for ratatoskr_backup_contracts::PolicyRejectionReason
+impl core::marker::Forget for ratatoskr_backup_contracts::RepositoryBackupEntry
+impl core::marker::Forget for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
 impl core::marker::Freeze for ratatoskr_backup_contracts::BackupContractError
 impl core::marker::Freeze for ratatoskr_backup_contracts::BackupExclusion
 impl core::marker::Freeze for ratatoskr_backup_contracts::BackupExclusionScope
@@ -88,6 +101,19 @@ impl core::marker::Freeze for ratatoskr_backup_contracts::PolicyRejectionCode
 impl core::marker::Freeze for ratatoskr_backup_contracts::PolicyRejectionReason
 impl core::marker::Freeze for ratatoskr_backup_contracts::RepositoryBackupEntry
 impl core::marker::Freeze for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
+impl core::marker::Move for ratatoskr_backup_contracts::BackupContractError
+impl core::marker::Move for ratatoskr_backup_contracts::BackupExclusion
+impl core::marker::Move for ratatoskr_backup_contracts::BackupExclusionScope
+impl core::marker::Move for ratatoskr_backup_contracts::BackupPriorityHint
+impl core::marker::Move for ratatoskr_backup_contracts::DesiredBackupPolicy
+impl core::marker::Move for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Move for ratatoskr_backup_contracts::MirrorCadence
+impl core::marker::Move for ratatoskr_backup_contracts::PolicyAcknowledged
+impl core::marker::Move for ratatoskr_backup_contracts::PolicyOutcome
+impl core::marker::Move for ratatoskr_backup_contracts::PolicyRejectionCode
+impl core::marker::Move for ratatoskr_backup_contracts::PolicyRejectionReason
+impl core::marker::Move for ratatoskr_backup_contracts::RepositoryBackupEntry
+impl core::marker::Move for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
 impl core::marker::Send for ratatoskr_backup_contracts::BackupContractError
 impl core::marker::Send for ratatoskr_backup_contracts::BackupExclusion
 impl core::marker::Send for ratatoskr_backup_contracts::BackupExclusionScope
@@ -372,16 +398,16 @@ pub fn ratatoskr_backup_contracts::BackupContractError::fmt(&self, &mut core::fm
 pub fn ratatoskr_backup_contracts::BackupContractError::from(T) -> T
 pub fn ratatoskr_backup_contracts::BackupContractError::into(self) -> U
 pub fn ratatoskr_backup_contracts::BackupContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_backup_contracts::BackupContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::BackupContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::BackupContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::BackupContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::BackupExclusion::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::BackupExclusion::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::BackupExclusion::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::BackupExclusion::clone(&self) -> ratatoskr_backup_contracts::BackupExclusion
+pub fn ratatoskr_backup_contracts::BackupExclusion::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::BackupExclusion::clone_into(&self, &mut T)
 pub fn ratatoskr_backup_contracts::BackupExclusion::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::BackupExclusion::eq(&self, &ratatoskr_backup_contracts::BackupExclusion) -> bool
+pub fn ratatoskr_backup_contracts::BackupExclusion::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::BackupExclusion::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::BackupExclusion::from(T) -> T
 pub fn ratatoskr_backup_contracts::BackupExclusion::inline_schema() -> bool
@@ -391,60 +417,60 @@ pub fn ratatoskr_backup_contracts::BackupExclusion::schema_id() -> alloc::borrow
 pub fn ratatoskr_backup_contracts::BackupExclusion::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::BackupExclusion::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::BackupExclusion::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::BackupExclusion::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::BackupExclusion::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::BackupExclusion::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::BackupExclusion::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::BackupExclusionScope::clone(&self) -> ratatoskr_backup_contracts::BackupExclusionScope
+pub fn ratatoskr_backup_contracts::BackupExclusionScope::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::clone_into(&self, &mut T)
-pub fn ratatoskr_backup_contracts::BackupExclusionScope::cmp(&self, &ratatoskr_backup_contracts::BackupExclusionScope) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::BackupExclusionScope::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::BackupExclusionScope::eq(&self, &ratatoskr_backup_contracts::BackupExclusionScope) -> bool
+pub fn ratatoskr_backup_contracts::BackupExclusionScope::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::from(T) -> T
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::inline_schema() -> bool
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::into(self) -> U
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_backup_contracts::BackupExclusionScope::partial_cmp(&self, &ratatoskr_backup_contracts::BackupExclusionScope) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::BackupExclusionScope::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::BackupExclusionScope::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::BackupExclusionScope::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::BackupExclusionScope::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::BackupPriorityHint::clone(&self) -> ratatoskr_backup_contracts::BackupPriorityHint
+pub fn ratatoskr_backup_contracts::BackupPriorityHint::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::clone_into(&self, &mut T)
-pub fn ratatoskr_backup_contracts::BackupPriorityHint::cmp(&self, &ratatoskr_backup_contracts::BackupPriorityHint) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::BackupPriorityHint::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::BackupPriorityHint::eq(&self, &ratatoskr_backup_contracts::BackupPriorityHint) -> bool
+pub fn ratatoskr_backup_contracts::BackupPriorityHint::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::from(T) -> T
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::inline_schema() -> bool
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::into(self) -> U
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_backup_contracts::BackupPriorityHint::partial_cmp(&self, &ratatoskr_backup_contracts::BackupPriorityHint) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::BackupPriorityHint::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::BackupPriorityHint::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::BackupPriorityHint::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::BackupPriorityHint::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::clone(&self) -> ratatoskr_backup_contracts::DesiredBackupPolicy
+pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::clone_into(&self, &mut T)
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::eq(&self, &ratatoskr_backup_contracts::DesiredBackupPolicy) -> bool
+pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::from(T) -> T
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::inline_schema() -> bool
@@ -454,7 +480,7 @@ pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::schema_id() -> alloc::bo
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::DesiredBackupPolicy::validate(&self) -> core::result::Result<(), ratatoskr_backup_contracts::BackupContractError>
@@ -462,11 +488,11 @@ pub fn ratatoskr_backup_contracts::ExclusionExpression::__clone_box(&self, dyn_c
 pub fn ratatoskr_backup_contracts::ExclusionExpression::as_str(&self) -> &str
 pub fn ratatoskr_backup_contracts::ExclusionExpression::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::ExclusionExpression::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::ExclusionExpression::clone(&self) -> ratatoskr_backup_contracts::ExclusionExpression
+pub fn ratatoskr_backup_contracts::ExclusionExpression::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::ExclusionExpression::clone_into(&self, &mut T)
-pub fn ratatoskr_backup_contracts::ExclusionExpression::cmp(&self, &ratatoskr_backup_contracts::ExclusionExpression) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::ExclusionExpression::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_backup_contracts::ExclusionExpression::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::ExclusionExpression::eq(&self, &ratatoskr_backup_contracts::ExclusionExpression) -> bool
+pub fn ratatoskr_backup_contracts::ExclusionExpression::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::ExclusionExpression::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::ExclusionExpression::from(T) -> T
 pub fn ratatoskr_backup_contracts::ExclusionExpression::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -474,45 +500,45 @@ pub fn ratatoskr_backup_contracts::ExclusionExpression::hash<__H: core::hash::Ha
 pub fn ratatoskr_backup_contracts::ExclusionExpression::into(self) -> U
 pub fn ratatoskr_backup_contracts::ExclusionExpression::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_backup_contracts::ExclusionExpression::parse(&str) -> core::result::Result<Self, ratatoskr_backup_contracts::BackupContractError>
-pub fn ratatoskr_backup_contracts::ExclusionExpression::partial_cmp(&self, &ratatoskr_backup_contracts::ExclusionExpression) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::ExclusionExpression::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::ExclusionExpression::to_owned(&self) -> T
 pub fn ratatoskr_backup_contracts::ExclusionExpression::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_backup_contracts::ExclusionExpression::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::ExclusionExpression::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::MirrorCadence::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::MirrorCadence::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::MirrorCadence::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::MirrorCadence::clone(&self) -> ratatoskr_backup_contracts::MirrorCadence
+pub fn ratatoskr_backup_contracts::MirrorCadence::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::MirrorCadence::clone_into(&self, &mut T)
-pub fn ratatoskr_backup_contracts::MirrorCadence::cmp(&self, &ratatoskr_backup_contracts::MirrorCadence) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::MirrorCadence::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_backup_contracts::MirrorCadence::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::MirrorCadence::eq(&self, &ratatoskr_backup_contracts::MirrorCadence) -> bool
+pub fn ratatoskr_backup_contracts::MirrorCadence::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::MirrorCadence::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::MirrorCadence::from(T) -> T
 pub fn ratatoskr_backup_contracts::MirrorCadence::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_backup_contracts::MirrorCadence::inline_schema() -> bool
 pub fn ratatoskr_backup_contracts::MirrorCadence::into(self) -> U
 pub fn ratatoskr_backup_contracts::MirrorCadence::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_backup_contracts::MirrorCadence::partial_cmp(&self, &ratatoskr_backup_contracts::MirrorCadence) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::MirrorCadence::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_backup_contracts::MirrorCadence::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::MirrorCadence::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::MirrorCadence::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::MirrorCadence::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::MirrorCadence::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::MirrorCadence::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::MirrorCadence::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::MirrorCadence::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::PolicyAcknowledged::clone(&self) -> ratatoskr_backup_contracts::PolicyAcknowledged
+pub fn ratatoskr_backup_contracts::PolicyAcknowledged::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::clone_into(&self, &mut T)
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::PolicyAcknowledged::eq(&self, &ratatoskr_backup_contracts::PolicyAcknowledged) -> bool
+pub fn ratatoskr_backup_contracts::PolicyAcknowledged::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::from(T) -> T
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::inline_schema() -> bool
@@ -522,62 +548,62 @@ pub fn ratatoskr_backup_contracts::PolicyAcknowledged::schema_id() -> alloc::bor
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::PolicyAcknowledged::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::PolicyAcknowledged::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::PolicyAcknowledged::validate(&self) -> core::result::Result<(), ratatoskr_backup_contracts::BackupContractError>
 pub fn ratatoskr_backup_contracts::PolicyOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::PolicyOutcome::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::PolicyOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::PolicyOutcome::clone(&self) -> ratatoskr_backup_contracts::PolicyOutcome
+pub fn ratatoskr_backup_contracts::PolicyOutcome::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::PolicyOutcome::clone_into(&self, &mut T)
-pub fn ratatoskr_backup_contracts::PolicyOutcome::cmp(&self, &ratatoskr_backup_contracts::PolicyOutcome) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::PolicyOutcome::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_backup_contracts::PolicyOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::PolicyOutcome::eq(&self, &ratatoskr_backup_contracts::PolicyOutcome) -> bool
+pub fn ratatoskr_backup_contracts::PolicyOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::PolicyOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::PolicyOutcome::from(T) -> T
 pub fn ratatoskr_backup_contracts::PolicyOutcome::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_backup_contracts::PolicyOutcome::inline_schema() -> bool
 pub fn ratatoskr_backup_contracts::PolicyOutcome::into(self) -> U
 pub fn ratatoskr_backup_contracts::PolicyOutcome::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_backup_contracts::PolicyOutcome::partial_cmp(&self, &ratatoskr_backup_contracts::PolicyOutcome) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::PolicyOutcome::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_backup_contracts::PolicyOutcome::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::PolicyOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::PolicyOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::PolicyOutcome::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::PolicyOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::PolicyOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::PolicyOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::PolicyOutcome::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::as_str(self) -> &'static str
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::PolicyRejectionCode::clone(&self) -> ratatoskr_backup_contracts::PolicyRejectionCode
+pub fn ratatoskr_backup_contracts::PolicyRejectionCode::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::clone_into(&self, &mut T)
-pub fn ratatoskr_backup_contracts::PolicyRejectionCode::cmp(&self, &ratatoskr_backup_contracts::PolicyRejectionCode) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::PolicyRejectionCode::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::PolicyRejectionCode::eq(&self, &ratatoskr_backup_contracts::PolicyRejectionCode) -> bool
+pub fn ratatoskr_backup_contracts::PolicyRejectionCode::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::from(T) -> T
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::inline_schema() -> bool
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::into(self) -> U
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_backup_contracts::PolicyRejectionCode::partial_cmp(&self, &ratatoskr_backup_contracts::PolicyRejectionCode) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::PolicyRejectionCode::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::PolicyRejectionCode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::PolicyRejectionCode::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::PolicyRejectionCode::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::PolicyRejectionReason::clone(&self) -> ratatoskr_backup_contracts::PolicyRejectionReason
+pub fn ratatoskr_backup_contracts::PolicyRejectionReason::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::clone_into(&self, &mut T)
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::PolicyRejectionReason::eq(&self, &ratatoskr_backup_contracts::PolicyRejectionReason) -> bool
+pub fn ratatoskr_backup_contracts::PolicyRejectionReason::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::from(T) -> T
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::inline_schema() -> bool
@@ -587,16 +613,16 @@ pub fn ratatoskr_backup_contracts::PolicyRejectionReason::schema_id() -> alloc::
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::PolicyRejectionReason::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::PolicyRejectionReason::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::PolicyRejectionReason::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::clone(&self) -> ratatoskr_backup_contracts::RepositoryBackupEntry
+pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::clone_into(&self, &mut T)
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::eq(&self, &ratatoskr_backup_contracts::RepositoryBackupEntry) -> bool
+pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::from(T) -> T
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::inline_schema() -> bool
@@ -606,16 +632,16 @@ pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::schema_id() -> alloc::
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::RepositoryBackupEntry::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::clone(&self) -> ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
+pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::clone(&self) -> Self
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::eq(&self, &ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested) -> bool
+pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::from(T) -> T
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::inline_schema() -> bool
@@ -625,7 +651,7 @@ pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::schema_id() 
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::to_owned(&self) -> T
-pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::apply_exclusions<'a, T>(&'a [T], &[ratatoskr_backup_contracts::BackupExclusion], impl core::ops::function::FnMut(&T, &ratatoskr_backup_contracts::BackupExclusion) -> bool) -> alloc::vec::Vec<&'a T>
@@ -695,44 +721,44 @@ pub struct ratatoskr_backup_contracts::PolicyRejectionReason
 pub struct ratatoskr_backup_contracts::RepositoryBackupEntry
 pub struct ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
 pub type ratatoskr_backup_contracts::BackupContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::BackupContractError::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::BackupContractError::Error = never
 pub type ratatoskr_backup_contracts::BackupExclusion::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::BackupExclusion::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::BackupExclusion::Error = never
 pub type ratatoskr_backup_contracts::BackupExclusion::Owned = T
 pub type ratatoskr_backup_contracts::BackupExclusionScope::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::BackupExclusionScope::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::BackupExclusionScope::Error = never
 pub type ratatoskr_backup_contracts::BackupExclusionScope::Owned = T
 pub type ratatoskr_backup_contracts::BackupPriorityHint::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::BackupPriorityHint::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::BackupPriorityHint::Error = never
 pub type ratatoskr_backup_contracts::BackupPriorityHint::Owned = T
 pub type ratatoskr_backup_contracts::DesiredBackupPolicy::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::DesiredBackupPolicy::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::DesiredBackupPolicy::Error = never
 pub type ratatoskr_backup_contracts::DesiredBackupPolicy::Owned = T
 pub type ratatoskr_backup_contracts::ExclusionExpression::Err = ratatoskr_backup_contracts::BackupContractError
 pub type ratatoskr_backup_contracts::ExclusionExpression::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::ExclusionExpression::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::ExclusionExpression::Error = never
 pub type ratatoskr_backup_contracts::ExclusionExpression::Error = ratatoskr_backup_contracts::BackupContractError
 pub type ratatoskr_backup_contracts::ExclusionExpression::Owned = T
 pub type ratatoskr_backup_contracts::MirrorCadence::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::MirrorCadence::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::MirrorCadence::Error = never
 pub type ratatoskr_backup_contracts::MirrorCadence::Owned = T
 pub type ratatoskr_backup_contracts::PolicyAcknowledged::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::PolicyAcknowledged::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::PolicyAcknowledged::Error = never
 pub type ratatoskr_backup_contracts::PolicyAcknowledged::Owned = T
 pub type ratatoskr_backup_contracts::PolicyOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::PolicyOutcome::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::PolicyOutcome::Error = never
 pub type ratatoskr_backup_contracts::PolicyOutcome::Owned = T
 pub type ratatoskr_backup_contracts::PolicyRejectionCode::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::PolicyRejectionCode::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::PolicyRejectionCode::Error = never
 pub type ratatoskr_backup_contracts::PolicyRejectionCode::Owned = T
 pub type ratatoskr_backup_contracts::PolicyRejectionReason::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::PolicyRejectionReason::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::PolicyRejectionReason::Error = never
 pub type ratatoskr_backup_contracts::PolicyRejectionReason::Owned = T
 pub type ratatoskr_backup_contracts::RepositoryBackupEntry::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::RepositoryBackupEntry::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::RepositoryBackupEntry::Error = never
 pub type ratatoskr_backup_contracts::RepositoryBackupEntry::Owned = T
 pub type ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::Error = core::convert::Infallible
+pub type ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::Error = never
 pub type ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::Owned = T
 pub unsafe fn ratatoskr_backup_contracts::BackupExclusion::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_backup_contracts::BackupExclusionScope::clone_to_uninit(&self, *mut u8)

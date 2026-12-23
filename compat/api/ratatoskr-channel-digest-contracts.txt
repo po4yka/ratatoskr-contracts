@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-channel-digest-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily
@@ -244,6 +244,44 @@ impl core::marker::Copy for ratatoskr_channel_digest_contracts::DigestSourceCoun
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::DigestWindow
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::OutputLanguage
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::SubscriptionDesiredState
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestContractError
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestFailureClass
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestManifest
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestManifestRef
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestManifestSource
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestOutcome
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestResultId
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestResultPage
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestResultRef
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestResultSummary
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestResultView
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestRunId
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestRunRequested
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelUsername
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestChannelCount
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestScheduleRef
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestSourceCount
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestWindow
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::OutputLanguage
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::SubscriptionDesiredState
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestContractError
@@ -282,6 +320,44 @@ impl core::marker::Freeze for ratatoskr_channel_digest_contracts::KnowledgeChann
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::OutputLanguage
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::SubscriptionDesiredState
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestContractError
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestFailureClass
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestManifest
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestManifestRef
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestManifestSource
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestOutcome
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestResultId
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestResultPage
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestResultRef
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestResultSummary
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestResultView
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestRunId
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestRunRequested
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelUsername
+impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestChannelCount
+impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
+impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestScheduleRef
+impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestSourceCount
+impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestWindow
+impl core::marker::Move for ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef
+impl core::marker::Move for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted
+impl core::marker::Move for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed
+impl core::marker::Move for ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested
+impl core::marker::Move for ratatoskr_channel_digest_contracts::OutputLanguage
+impl core::marker::Move for ratatoskr_channel_digest_contracts::SubscriptionDesiredState
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestContractError
@@ -1228,10 +1304,10 @@ pub fn alloc::string::String::from(ratatoskr_channel_digest_contracts::Knowledge
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::inline_schema() -> bool
@@ -1241,16 +1317,16 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::inline_schema() -> bool
@@ -1260,32 +1336,32 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::schema_i
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestContractError
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestContractError) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestFailureClass
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestFailureClass) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestFailureClass) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1293,13 +1369,13 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::hash<__H: 
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestFailureClass) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::type_id(&self) -> core::any::TypeId
@@ -1307,11 +1383,11 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::__clone_
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1319,23 +1395,23 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::hash<__H
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestManifest
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifest) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::from_canonical_bytes(&[u8]) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
@@ -1347,7 +1423,7 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::schema_name() 
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::to_canonical_bytes(&self) -> core::result::Result<alloc::vec::Vec<u8>, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifest::validate(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
@@ -1355,11 +1431,11 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::__clone_box
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestManifestRef
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestRef) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestRef) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1367,45 +1443,45 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::hash<__H: c
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::inline_schema() -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestManifestSource
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestManifestSource) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::inline_schema() -> bool
@@ -1415,38 +1491,38 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::schema_i
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestOutcome
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestOutcome) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestOutcome) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::inline_schema() -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestOutcome) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestOutcome::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::inline_schema() -> bool
@@ -1456,17 +1532,17 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::schema_id
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::validate(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::inline_schema() -> bool
@@ -1476,16 +1552,16 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::schema_id
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::inline_schema() -> bool
@@ -1495,17 +1571,17 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestResultId
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultId) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultId) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1513,21 +1589,21 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::hash<__H: core
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::parse(&str) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultId::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestResultPage
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultPage) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::inline_schema() -> bool
@@ -1537,18 +1613,18 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::schema_id() 
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultPage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestResultRef
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultRef) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultRef) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1556,23 +1632,23 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::hash<__H: cor
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestResultSummary
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultSummary) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::inline_schema() -> bool
@@ -1582,16 +1658,16 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::schema_id
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestResultView
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestResultView) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::inline_schema() -> bool
@@ -1601,17 +1677,17 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::schema_id() 
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestResultView::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestRunId
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRunId) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRunId) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1619,21 +1695,21 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::hash<__H: core::h
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::parse(&str) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRunId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunId::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestRunRequested
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRunRequested) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::inline_schema() -> bool
@@ -1643,7 +1719,7 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::schema_id(
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::validate(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
@@ -1651,10 +1727,10 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::validate_f
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::inline_schema() -> bool
@@ -1664,16 +1740,16 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::schema_id() 
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::inline_schema() -> bool
@@ -1683,18 +1759,18 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceReques
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::validate_for_publish(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1702,21 +1778,21 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::hash<__H
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::parse(&str) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::inline_schema() -> bool
@@ -1726,16 +1802,16 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::inline_schema() -> bool
@@ -1745,17 +1821,17 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::validate_for_publish(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::eq(&self, &ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::inline_schema() -> bool
@@ -1765,18 +1841,18 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::schema
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelUsername::clone(&self) -> ratatoskr_channel_digest_contracts::ChannelUsername
+pub fn ratatoskr_channel_digest_contracts::ChannelUsername::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelUsername::cmp(&self, &ratatoskr_channel_digest_contracts::ChannelUsername) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelUsername::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelUsername::eq(&self, &ratatoskr_channel_digest_contracts::ChannelUsername) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelUsername::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1784,33 +1860,33 @@ pub fn ratatoskr_channel_digest_contracts::ChannelUsername::hash<__H: core::hash
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::parse(&str) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
-pub fn ratatoskr_channel_digest_contracts::ChannelUsername::partial_cmp(&self, &ratatoskr_channel_digest_contracts::ChannelUsername) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelUsername::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::ChannelUsername::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelUsername::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::clone(&self) -> ratatoskr_channel_digest_contracts::DigestChannelCount
+pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::cmp(&self, &ratatoskr_channel_digest_contracts::DigestChannelCount) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::eq(&self, &ratatoskr_channel_digest_contracts::DigestChannelCount) -> bool
+pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::new(u16) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
-pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::partial_cmp(&self, &ratatoskr_channel_digest_contracts::DigestChannelCount) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::try_from(u16) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestChannelCount::type_id(&self) -> core::any::TypeId
@@ -1818,11 +1894,11 @@ pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::__clone_box(&sel
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::clone(&self) -> ratatoskr_channel_digest_contracts::DigestOccurrenceRef
+pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::cmp(&self, &ratatoskr_channel_digest_contracts::DigestOccurrenceRef) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::eq(&self, &ratatoskr_channel_digest_contracts::DigestOccurrenceRef) -> bool
+pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1830,13 +1906,13 @@ pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::hash<__H: core::
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::partial_cmp(&self, &ratatoskr_channel_digest_contracts::DigestOccurrenceRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::type_id(&self) -> core::any::TypeId
@@ -1844,11 +1920,11 @@ pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::__clone_box(&self,
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::clone(&self) -> ratatoskr_channel_digest_contracts::DigestScheduleRef
+pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::cmp(&self, &ratatoskr_channel_digest_contracts::DigestScheduleRef) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::eq(&self, &ratatoskr_channel_digest_contracts::DigestScheduleRef) -> bool
+pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1856,45 +1932,45 @@ pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::hash<__H: core::ha
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::partial_cmp(&self, &ratatoskr_channel_digest_contracts::DigestScheduleRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestScheduleRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::clone(&self) -> ratatoskr_channel_digest_contracts::DigestSourceCount
+pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::cmp(&self, &ratatoskr_channel_digest_contracts::DigestSourceCount) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::eq(&self, &ratatoskr_channel_digest_contracts::DigestSourceCount) -> bool
+pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::new(u16) -> core::result::Result<Self, ratatoskr_channel_digest_contracts::ChannelDigestContractError>
-pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::partial_cmp(&self, &ratatoskr_channel_digest_contracts::DigestSourceCount) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::try_from(u16) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestSourceCount::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::DigestWindow::clone(&self) -> ratatoskr_channel_digest_contracts::DigestWindow
+pub fn ratatoskr_channel_digest_contracts::DigestWindow::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::DigestWindow::eq(&self, &ratatoskr_channel_digest_contracts::DigestWindow) -> bool
+pub fn ratatoskr_channel_digest_contracts::DigestWindow::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::inline_schema() -> bool
@@ -1905,18 +1981,18 @@ pub fn ratatoskr_channel_digest_contracts::DigestWindow::schema_id() -> alloc::b
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::DigestWindow::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::DigestWindow::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::DigestWindow::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::clone(&self) -> ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef
+pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::cmp(&self, &ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::eq(&self, &ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef) -> bool
+pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1924,23 +2000,23 @@ pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::hash<__H: core:
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::into(self) -> U
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::partial_cmp(&self, &ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::to_owned(&self) -> T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::clone(&self) -> ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::eq(&self, &ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted) -> bool
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::inline_schema() -> bool
@@ -1950,7 +2026,7 @@ pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted:
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::validate(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
@@ -1958,10 +2034,10 @@ pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted:
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::clone(&self) -> ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::eq(&self, &ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed) -> bool
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::inline_schema() -> bool
@@ -1971,17 +2047,17 @@ pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::sc
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::validate_for_publish(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::clone(&self) -> ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::eq(&self, &ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested) -> bool
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::inline_schema() -> bool
@@ -1991,7 +2067,7 @@ pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested:
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::validate(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
@@ -1999,10 +2075,10 @@ pub fn ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested:
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::OutputLanguage::clone(&self) -> ratatoskr_channel_digest_contracts::OutputLanguage
+pub fn ratatoskr_channel_digest_contracts::OutputLanguage::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::OutputLanguage::eq(&self, &ratatoskr_channel_digest_contracts::OutputLanguage) -> bool
+pub fn ratatoskr_channel_digest_contracts::OutputLanguage::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::inline_schema() -> bool
@@ -2012,16 +2088,16 @@ pub fn ratatoskr_channel_digest_contracts::OutputLanguage::schema_id() -> alloc:
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::OutputLanguage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::OutputLanguage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::OutputLanguage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::borrow(&self) -> &T
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::clone(&self) -> ratatoskr_channel_digest_contracts::SubscriptionDesiredState
+pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::clone_into(&self, &mut T)
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::eq(&self, &ratatoskr_channel_digest_contracts::SubscriptionDesiredState) -> bool
+pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::from(T) -> T
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::inline_schema() -> bool
@@ -2031,7 +2107,7 @@ pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::schema_id()
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::SubscriptionDesiredState::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::manifest_path(&ratatoskr_channel_digest_contracts::ChannelDigestManifestRef) -> alloc::string::String
@@ -2203,175 +2279,175 @@ pub struct ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapComple
 pub struct ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed
 pub struct ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested
 pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestAnalysisFamily::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestContractError::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestContractError::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestContractError::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestContractError::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestFailureClass::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifest::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestManifest::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestManifest::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifest::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifest::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestRef::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestOutcome::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestOutcome::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestOutcome::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestOutcome::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapCoverage::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultId::Err = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestResultId::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestResultId::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultId::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultId::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultPage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestResultPage::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestResultPage::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultPage::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultPage::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultRef::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultView::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestResultView::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestResultView::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultView::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestResultView::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunId::Err = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestRunId::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestRunId::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunId::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunId::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::Err = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Err = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelUsername::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::ChannelUsername::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Owned = T
 pub type ratatoskr_channel_digest_contracts::DigestChannelCount::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::DigestChannelCount::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::DigestChannelCount::Error = never
 pub type ratatoskr_channel_digest_contracts::DigestChannelCount::Error = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::DigestChannelCount::Output = T
 pub type ratatoskr_channel_digest_contracts::DigestChannelCount::Owned = T
 pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Error = never
 pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Output = T
 pub type ratatoskr_channel_digest_contracts::DigestOccurrenceRef::Owned = T
 pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Error = never
 pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Output = T
 pub type ratatoskr_channel_digest_contracts::DigestScheduleRef::Owned = T
 pub type ratatoskr_channel_digest_contracts::DigestSourceCount::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::DigestSourceCount::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::DigestSourceCount::Error = never
 pub type ratatoskr_channel_digest_contracts::DigestSourceCount::Error = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::DigestSourceCount::Output = T
 pub type ratatoskr_channel_digest_contracts::DigestSourceCount::Owned = T
 pub type ratatoskr_channel_digest_contracts::DigestWindow::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::DigestWindow::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::DigestWindow::Error = never
 pub type ratatoskr_channel_digest_contracts::DigestWindow::Output = T
 pub type ratatoskr_channel_digest_contracts::DigestWindow::Owned = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Error = never
 pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Output = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef::Owned = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::Error = never
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::Output = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::Owned = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::Error = never
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::Output = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapFailed::Owned = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::Error = never
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::Output = T
 pub type ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapRequested::Owned = T
 pub type ratatoskr_channel_digest_contracts::OutputLanguage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::OutputLanguage::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::OutputLanguage::Error = never
 pub type ratatoskr_channel_digest_contracts::OutputLanguage::Output = T
 pub type ratatoskr_channel_digest_contracts::OutputLanguage::Owned = T
 pub type ratatoskr_channel_digest_contracts::SubscriptionDesiredState::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::SubscriptionDesiredState::Error = core::convert::Infallible
+pub type ratatoskr_channel_digest_contracts::SubscriptionDesiredState::Error = never
 pub type ratatoskr_channel_digest_contracts::SubscriptionDesiredState::Output = T
 pub type ratatoskr_channel_digest_contracts::SubscriptionDesiredState::Owned = T
 pub unsafe fn ratatoskr_channel_digest_contracts::ChannelDigestAnalysisContract::clone_to_uninit(&self, *mut u8)

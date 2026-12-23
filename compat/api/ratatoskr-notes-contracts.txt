@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-notes-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_notes_contracts::ConflictRaised
 impl core::clone::Clone for ratatoskr_notes_contracts::ConflictResolved
@@ -141,6 +141,30 @@ impl core::hash::Hash for ratatoskr_notes_contracts::WriteOrigin
 impl core::marker::Copy for ratatoskr_notes_contracts::FileChangeKind
 impl core::marker::Copy for ratatoskr_notes_contracts::ResolutionChoice
 impl core::marker::Copy for ratatoskr_notes_contracts::VaultChannel
+impl core::marker::Forget for ratatoskr_notes_contracts::ConflictRaised
+impl core::marker::Forget for ratatoskr_notes_contracts::ConflictResolved
+impl core::marker::Forget for ratatoskr_notes_contracts::CreateFile
+impl core::marker::Forget for ratatoskr_notes_contracts::DeleteFile
+impl core::marker::Forget for ratatoskr_notes_contracts::FileChangeKind
+impl core::marker::Forget for ratatoskr_notes_contracts::FileChanged
+impl core::marker::Forget for ratatoskr_notes_contracts::FileWriteRequested
+impl core::marker::Forget for ratatoskr_notes_contracts::MergeProposal
+impl core::marker::Forget for ratatoskr_notes_contracts::NotesContractError
+impl core::marker::Forget for ratatoskr_notes_contracts::PropertyChange
+impl core::marker::Forget for ratatoskr_notes_contracts::PropertyKey
+impl core::marker::Forget for ratatoskr_notes_contracts::RelocateFile
+impl core::marker::Forget for ratatoskr_notes_contracts::ResolutionChoice
+impl core::marker::Forget for ratatoskr_notes_contracts::ResolveConflict
+impl core::marker::Forget for ratatoskr_notes_contracts::SetFileProperty
+impl core::marker::Forget for ratatoskr_notes_contracts::UpdateFile
+impl core::marker::Forget for ratatoskr_notes_contracts::VaultChannel
+impl core::marker::Forget for ratatoskr_notes_contracts::VaultConnected
+impl core::marker::Forget for ratatoskr_notes_contracts::VaultDisconnected
+impl core::marker::Forget for ratatoskr_notes_contracts::VaultDisplayName
+impl core::marker::Forget for ratatoskr_notes_contracts::VaultPath
+impl core::marker::Forget for ratatoskr_notes_contracts::VaultWritePath
+impl core::marker::Forget for ratatoskr_notes_contracts::WriteOperation
+impl core::marker::Forget for ratatoskr_notes_contracts::WriteOrigin
 impl core::marker::Freeze for ratatoskr_notes_contracts::ConflictRaised
 impl core::marker::Freeze for ratatoskr_notes_contracts::ConflictResolved
 impl core::marker::Freeze for ratatoskr_notes_contracts::CreateFile
@@ -165,6 +189,30 @@ impl core::marker::Freeze for ratatoskr_notes_contracts::VaultPath
 impl core::marker::Freeze for ratatoskr_notes_contracts::VaultWritePath
 impl core::marker::Freeze for ratatoskr_notes_contracts::WriteOperation
 impl core::marker::Freeze for ratatoskr_notes_contracts::WriteOrigin
+impl core::marker::Move for ratatoskr_notes_contracts::ConflictRaised
+impl core::marker::Move for ratatoskr_notes_contracts::ConflictResolved
+impl core::marker::Move for ratatoskr_notes_contracts::CreateFile
+impl core::marker::Move for ratatoskr_notes_contracts::DeleteFile
+impl core::marker::Move for ratatoskr_notes_contracts::FileChangeKind
+impl core::marker::Move for ratatoskr_notes_contracts::FileChanged
+impl core::marker::Move for ratatoskr_notes_contracts::FileWriteRequested
+impl core::marker::Move for ratatoskr_notes_contracts::MergeProposal
+impl core::marker::Move for ratatoskr_notes_contracts::NotesContractError
+impl core::marker::Move for ratatoskr_notes_contracts::PropertyChange
+impl core::marker::Move for ratatoskr_notes_contracts::PropertyKey
+impl core::marker::Move for ratatoskr_notes_contracts::RelocateFile
+impl core::marker::Move for ratatoskr_notes_contracts::ResolutionChoice
+impl core::marker::Move for ratatoskr_notes_contracts::ResolveConflict
+impl core::marker::Move for ratatoskr_notes_contracts::SetFileProperty
+impl core::marker::Move for ratatoskr_notes_contracts::UpdateFile
+impl core::marker::Move for ratatoskr_notes_contracts::VaultChannel
+impl core::marker::Move for ratatoskr_notes_contracts::VaultConnected
+impl core::marker::Move for ratatoskr_notes_contracts::VaultDisconnected
+impl core::marker::Move for ratatoskr_notes_contracts::VaultDisplayName
+impl core::marker::Move for ratatoskr_notes_contracts::VaultPath
+impl core::marker::Move for ratatoskr_notes_contracts::VaultWritePath
+impl core::marker::Move for ratatoskr_notes_contracts::WriteOperation
+impl core::marker::Move for ratatoskr_notes_contracts::WriteOrigin
 impl core::marker::Send for ratatoskr_notes_contracts::ConflictRaised
 impl core::marker::Send for ratatoskr_notes_contracts::ConflictResolved
 impl core::marker::Send for ratatoskr_notes_contracts::CreateFile
@@ -723,10 +771,10 @@ pub fn alloc::string::String::from(ratatoskr_notes_contracts::WriteOrigin) -> Se
 pub fn ratatoskr_notes_contracts::ConflictRaised::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::ConflictRaised::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::ConflictRaised::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::ConflictRaised::clone(&self) -> ratatoskr_notes_contracts::ConflictRaised
+pub fn ratatoskr_notes_contracts::ConflictRaised::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::ConflictRaised::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::ConflictRaised::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::ConflictRaised::eq(&self, &ratatoskr_notes_contracts::ConflictRaised) -> bool
+pub fn ratatoskr_notes_contracts::ConflictRaised::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::ConflictRaised::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::ConflictRaised::from(T) -> T
 pub fn ratatoskr_notes_contracts::ConflictRaised::inline_schema() -> bool
@@ -736,17 +784,17 @@ pub fn ratatoskr_notes_contracts::ConflictRaised::schema_id() -> alloc::borrow::
 pub fn ratatoskr_notes_contracts::ConflictRaised::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::ConflictRaised::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::ConflictRaised::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::ConflictRaised::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::ConflictRaised::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::ConflictRaised::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::ConflictRaised::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::ConflictRaised::validate(&self) -> core::result::Result<(), ratatoskr_notes_contracts::NotesContractError>
 pub fn ratatoskr_notes_contracts::ConflictResolved::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::ConflictResolved::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::ConflictResolved::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::ConflictResolved::clone(&self) -> ratatoskr_notes_contracts::ConflictResolved
+pub fn ratatoskr_notes_contracts::ConflictResolved::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::ConflictResolved::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::ConflictResolved::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::ConflictResolved::eq(&self, &ratatoskr_notes_contracts::ConflictResolved) -> bool
+pub fn ratatoskr_notes_contracts::ConflictResolved::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::ConflictResolved::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::ConflictResolved::from(T) -> T
 pub fn ratatoskr_notes_contracts::ConflictResolved::inline_schema() -> bool
@@ -756,16 +804,16 @@ pub fn ratatoskr_notes_contracts::ConflictResolved::schema_id() -> alloc::borrow
 pub fn ratatoskr_notes_contracts::ConflictResolved::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::ConflictResolved::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::ConflictResolved::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::ConflictResolved::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::ConflictResolved::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::ConflictResolved::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::ConflictResolved::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::CreateFile::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::CreateFile::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::CreateFile::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::CreateFile::clone(&self) -> ratatoskr_notes_contracts::CreateFile
+pub fn ratatoskr_notes_contracts::CreateFile::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::CreateFile::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::CreateFile::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::CreateFile::eq(&self, &ratatoskr_notes_contracts::CreateFile) -> bool
+pub fn ratatoskr_notes_contracts::CreateFile::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::CreateFile::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::CreateFile::from(T) -> T
 pub fn ratatoskr_notes_contracts::CreateFile::inline_schema() -> bool
@@ -775,16 +823,16 @@ pub fn ratatoskr_notes_contracts::CreateFile::schema_id() -> alloc::borrow::Cow<
 pub fn ratatoskr_notes_contracts::CreateFile::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::CreateFile::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::CreateFile::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::CreateFile::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::CreateFile::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::CreateFile::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::CreateFile::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::DeleteFile::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::DeleteFile::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::DeleteFile::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::DeleteFile::clone(&self) -> ratatoskr_notes_contracts::DeleteFile
+pub fn ratatoskr_notes_contracts::DeleteFile::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::DeleteFile::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::DeleteFile::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::DeleteFile::eq(&self, &ratatoskr_notes_contracts::DeleteFile) -> bool
+pub fn ratatoskr_notes_contracts::DeleteFile::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::DeleteFile::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::DeleteFile::from(T) -> T
 pub fn ratatoskr_notes_contracts::DeleteFile::inline_schema() -> bool
@@ -794,39 +842,39 @@ pub fn ratatoskr_notes_contracts::DeleteFile::schema_id() -> alloc::borrow::Cow<
 pub fn ratatoskr_notes_contracts::DeleteFile::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::DeleteFile::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::DeleteFile::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::DeleteFile::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::DeleteFile::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::DeleteFile::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::DeleteFile::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::FileChangeKind::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::FileChangeKind::as_str(self) -> &'static str
 pub fn ratatoskr_notes_contracts::FileChangeKind::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::FileChangeKind::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::FileChangeKind::clone(&self) -> ratatoskr_notes_contracts::FileChangeKind
+pub fn ratatoskr_notes_contracts::FileChangeKind::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::FileChangeKind::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::FileChangeKind::cmp(&self, &ratatoskr_notes_contracts::FileChangeKind) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::FileChangeKind::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::FileChangeKind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::FileChangeKind::eq(&self, &ratatoskr_notes_contracts::FileChangeKind) -> bool
+pub fn ratatoskr_notes_contracts::FileChangeKind::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::FileChangeKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::FileChangeKind::from(T) -> T
 pub fn ratatoskr_notes_contracts::FileChangeKind::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_notes_contracts::FileChangeKind::inline_schema() -> bool
 pub fn ratatoskr_notes_contracts::FileChangeKind::into(self) -> U
 pub fn ratatoskr_notes_contracts::FileChangeKind::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_notes_contracts::FileChangeKind::partial_cmp(&self, &ratatoskr_notes_contracts::FileChangeKind) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::FileChangeKind::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::FileChangeKind::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::FileChangeKind::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::FileChangeKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::FileChangeKind::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::FileChangeKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::FileChangeKind::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::FileChangeKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::FileChangeKind::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::FileChanged::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::FileChanged::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::FileChanged::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::FileChanged::clone(&self) -> ratatoskr_notes_contracts::FileChanged
+pub fn ratatoskr_notes_contracts::FileChanged::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::FileChanged::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::FileChanged::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::FileChanged::eq(&self, &ratatoskr_notes_contracts::FileChanged) -> bool
+pub fn ratatoskr_notes_contracts::FileChanged::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::FileChanged::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::FileChanged::from(T) -> T
 pub fn ratatoskr_notes_contracts::FileChanged::inline_schema() -> bool
@@ -836,17 +884,17 @@ pub fn ratatoskr_notes_contracts::FileChanged::schema_id() -> alloc::borrow::Cow
 pub fn ratatoskr_notes_contracts::FileChanged::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::FileChanged::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::FileChanged::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::FileChanged::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::FileChanged::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::FileChanged::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::FileChanged::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::FileChanged::validate(&self) -> core::result::Result<(), ratatoskr_notes_contracts::NotesContractError>
 pub fn ratatoskr_notes_contracts::FileWriteRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::FileWriteRequested::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::FileWriteRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::FileWriteRequested::clone(&self) -> ratatoskr_notes_contracts::FileWriteRequested
+pub fn ratatoskr_notes_contracts::FileWriteRequested::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::FileWriteRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::FileWriteRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::FileWriteRequested::eq(&self, &ratatoskr_notes_contracts::FileWriteRequested) -> bool
+pub fn ratatoskr_notes_contracts::FileWriteRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::FileWriteRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::FileWriteRequested::from(T) -> T
 pub fn ratatoskr_notes_contracts::FileWriteRequested::inline_schema() -> bool
@@ -856,17 +904,17 @@ pub fn ratatoskr_notes_contracts::FileWriteRequested::schema_id() -> alloc::borr
 pub fn ratatoskr_notes_contracts::FileWriteRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::FileWriteRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::FileWriteRequested::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::FileWriteRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::FileWriteRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::FileWriteRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::FileWriteRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::FileWriteRequested::validate(&self) -> core::result::Result<(), ratatoskr_notes_contracts::NotesContractError>
 pub fn ratatoskr_notes_contracts::MergeProposal::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::MergeProposal::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::MergeProposal::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::MergeProposal::clone(&self) -> ratatoskr_notes_contracts::MergeProposal
+pub fn ratatoskr_notes_contracts::MergeProposal::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::MergeProposal::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::MergeProposal::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::MergeProposal::eq(&self, &ratatoskr_notes_contracts::MergeProposal) -> bool
+pub fn ratatoskr_notes_contracts::MergeProposal::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::MergeProposal::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::MergeProposal::from(T) -> T
 pub fn ratatoskr_notes_contracts::MergeProposal::inline_schema() -> bool
@@ -876,30 +924,30 @@ pub fn ratatoskr_notes_contracts::MergeProposal::schema_id() -> alloc::borrow::C
 pub fn ratatoskr_notes_contracts::MergeProposal::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::MergeProposal::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::MergeProposal::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::MergeProposal::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::MergeProposal::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::MergeProposal::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::MergeProposal::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::NotesContractError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::NotesContractError::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::NotesContractError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::NotesContractError::clone(&self) -> ratatoskr_notes_contracts::NotesContractError
+pub fn ratatoskr_notes_contracts::NotesContractError::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::NotesContractError::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::NotesContractError::eq(&self, &ratatoskr_notes_contracts::NotesContractError) -> bool
+pub fn ratatoskr_notes_contracts::NotesContractError::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::NotesContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::NotesContractError::from(T) -> T
 pub fn ratatoskr_notes_contracts::NotesContractError::into(self) -> U
 pub fn ratatoskr_notes_contracts::NotesContractError::to_owned(&self) -> T
 pub fn ratatoskr_notes_contracts::NotesContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_notes_contracts::NotesContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::NotesContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::NotesContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::NotesContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::PropertyChange::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::PropertyChange::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::PropertyChange::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::PropertyChange::clone(&self) -> ratatoskr_notes_contracts::PropertyChange
+pub fn ratatoskr_notes_contracts::PropertyChange::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::PropertyChange::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::PropertyChange::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::PropertyChange::eq(&self, &ratatoskr_notes_contracts::PropertyChange) -> bool
+pub fn ratatoskr_notes_contracts::PropertyChange::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::PropertyChange::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::PropertyChange::from(T) -> T
 pub fn ratatoskr_notes_contracts::PropertyChange::into(self) -> U
@@ -908,18 +956,18 @@ pub fn ratatoskr_notes_contracts::PropertyChange::schema_id() -> alloc::borrow::
 pub fn ratatoskr_notes_contracts::PropertyChange::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::PropertyChange::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::PropertyChange::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::PropertyChange::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::PropertyChange::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::PropertyChange::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::PropertyChange::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::PropertyKey::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::PropertyKey::as_str(&self) -> &str
 pub fn ratatoskr_notes_contracts::PropertyKey::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::PropertyKey::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::PropertyKey::clone(&self) -> ratatoskr_notes_contracts::PropertyKey
+pub fn ratatoskr_notes_contracts::PropertyKey::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::PropertyKey::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::PropertyKey::cmp(&self, &ratatoskr_notes_contracts::PropertyKey) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::PropertyKey::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::PropertyKey::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::PropertyKey::eq(&self, &ratatoskr_notes_contracts::PropertyKey) -> bool
+pub fn ratatoskr_notes_contracts::PropertyKey::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::PropertyKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::PropertyKey::from(T) -> T
 pub fn ratatoskr_notes_contracts::PropertyKey::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -927,23 +975,23 @@ pub fn ratatoskr_notes_contracts::PropertyKey::hash<__H: core::hash::Hasher>(&se
 pub fn ratatoskr_notes_contracts::PropertyKey::into(self) -> U
 pub fn ratatoskr_notes_contracts::PropertyKey::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_notes_contracts::PropertyKey::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_notes_contracts::PropertyKey::partial_cmp(&self, &ratatoskr_notes_contracts::PropertyKey) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::PropertyKey::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::PropertyKey::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::PropertyKey::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::PropertyKey::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::PropertyKey::to_owned(&self) -> T
 pub fn ratatoskr_notes_contracts::PropertyKey::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_notes_contracts::PropertyKey::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::PropertyKey::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::PropertyKey::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_notes_contracts::PropertyKey::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::PropertyKey::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::RelocateFile::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::RelocateFile::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::RelocateFile::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::RelocateFile::clone(&self) -> ratatoskr_notes_contracts::RelocateFile
+pub fn ratatoskr_notes_contracts::RelocateFile::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::RelocateFile::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::RelocateFile::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::RelocateFile::eq(&self, &ratatoskr_notes_contracts::RelocateFile) -> bool
+pub fn ratatoskr_notes_contracts::RelocateFile::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::RelocateFile::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::RelocateFile::from(T) -> T
 pub fn ratatoskr_notes_contracts::RelocateFile::inline_schema() -> bool
@@ -953,39 +1001,39 @@ pub fn ratatoskr_notes_contracts::RelocateFile::schema_id() -> alloc::borrow::Co
 pub fn ratatoskr_notes_contracts::RelocateFile::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::RelocateFile::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::RelocateFile::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::RelocateFile::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::RelocateFile::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::RelocateFile::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::RelocateFile::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::ResolutionChoice::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::ResolutionChoice::as_str(self) -> &'static str
 pub fn ratatoskr_notes_contracts::ResolutionChoice::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::ResolutionChoice::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::ResolutionChoice::clone(&self) -> ratatoskr_notes_contracts::ResolutionChoice
+pub fn ratatoskr_notes_contracts::ResolutionChoice::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::ResolutionChoice::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::ResolutionChoice::cmp(&self, &ratatoskr_notes_contracts::ResolutionChoice) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::ResolutionChoice::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::ResolutionChoice::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::ResolutionChoice::eq(&self, &ratatoskr_notes_contracts::ResolutionChoice) -> bool
+pub fn ratatoskr_notes_contracts::ResolutionChoice::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::ResolutionChoice::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::ResolutionChoice::from(T) -> T
 pub fn ratatoskr_notes_contracts::ResolutionChoice::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_notes_contracts::ResolutionChoice::inline_schema() -> bool
 pub fn ratatoskr_notes_contracts::ResolutionChoice::into(self) -> U
 pub fn ratatoskr_notes_contracts::ResolutionChoice::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_notes_contracts::ResolutionChoice::partial_cmp(&self, &ratatoskr_notes_contracts::ResolutionChoice) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::ResolutionChoice::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::ResolutionChoice::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::ResolutionChoice::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::ResolutionChoice::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::ResolutionChoice::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::ResolutionChoice::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::ResolutionChoice::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::ResolutionChoice::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::ResolutionChoice::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::ResolveConflict::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::ResolveConflict::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::ResolveConflict::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::ResolveConflict::clone(&self) -> ratatoskr_notes_contracts::ResolveConflict
+pub fn ratatoskr_notes_contracts::ResolveConflict::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::ResolveConflict::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::ResolveConflict::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::ResolveConflict::eq(&self, &ratatoskr_notes_contracts::ResolveConflict) -> bool
+pub fn ratatoskr_notes_contracts::ResolveConflict::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::ResolveConflict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::ResolveConflict::from(T) -> T
 pub fn ratatoskr_notes_contracts::ResolveConflict::into(self) -> U
@@ -994,17 +1042,17 @@ pub fn ratatoskr_notes_contracts::ResolveConflict::schema_id() -> alloc::borrow:
 pub fn ratatoskr_notes_contracts::ResolveConflict::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::ResolveConflict::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::ResolveConflict::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::ResolveConflict::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::ResolveConflict::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::ResolveConflict::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::ResolveConflict::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::ResolveConflict::validate(&self) -> core::result::Result<(), ratatoskr_notes_contracts::NotesContractError>
 pub fn ratatoskr_notes_contracts::SetFileProperty::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::SetFileProperty::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::SetFileProperty::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::SetFileProperty::clone(&self) -> ratatoskr_notes_contracts::SetFileProperty
+pub fn ratatoskr_notes_contracts::SetFileProperty::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::SetFileProperty::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::SetFileProperty::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::SetFileProperty::eq(&self, &ratatoskr_notes_contracts::SetFileProperty) -> bool
+pub fn ratatoskr_notes_contracts::SetFileProperty::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::SetFileProperty::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::SetFileProperty::from(T) -> T
 pub fn ratatoskr_notes_contracts::SetFileProperty::inline_schema() -> bool
@@ -1014,16 +1062,16 @@ pub fn ratatoskr_notes_contracts::SetFileProperty::schema_id() -> alloc::borrow:
 pub fn ratatoskr_notes_contracts::SetFileProperty::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::SetFileProperty::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::SetFileProperty::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::SetFileProperty::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::SetFileProperty::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::SetFileProperty::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::SetFileProperty::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::UpdateFile::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::UpdateFile::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::UpdateFile::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::UpdateFile::clone(&self) -> ratatoskr_notes_contracts::UpdateFile
+pub fn ratatoskr_notes_contracts::UpdateFile::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::UpdateFile::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::UpdateFile::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::UpdateFile::eq(&self, &ratatoskr_notes_contracts::UpdateFile) -> bool
+pub fn ratatoskr_notes_contracts::UpdateFile::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::UpdateFile::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::UpdateFile::from(T) -> T
 pub fn ratatoskr_notes_contracts::UpdateFile::inline_schema() -> bool
@@ -1033,38 +1081,38 @@ pub fn ratatoskr_notes_contracts::UpdateFile::schema_id() -> alloc::borrow::Cow<
 pub fn ratatoskr_notes_contracts::UpdateFile::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::UpdateFile::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::UpdateFile::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::UpdateFile::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::UpdateFile::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::UpdateFile::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::UpdateFile::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::VaultChannel::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::VaultChannel::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::VaultChannel::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::VaultChannel::clone(&self) -> ratatoskr_notes_contracts::VaultChannel
+pub fn ratatoskr_notes_contracts::VaultChannel::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::VaultChannel::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::VaultChannel::cmp(&self, &ratatoskr_notes_contracts::VaultChannel) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::VaultChannel::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::VaultChannel::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::VaultChannel::eq(&self, &ratatoskr_notes_contracts::VaultChannel) -> bool
+pub fn ratatoskr_notes_contracts::VaultChannel::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::VaultChannel::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::VaultChannel::from(T) -> T
 pub fn ratatoskr_notes_contracts::VaultChannel::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_notes_contracts::VaultChannel::inline_schema() -> bool
 pub fn ratatoskr_notes_contracts::VaultChannel::into(self) -> U
 pub fn ratatoskr_notes_contracts::VaultChannel::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_notes_contracts::VaultChannel::partial_cmp(&self, &ratatoskr_notes_contracts::VaultChannel) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::VaultChannel::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::VaultChannel::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultChannel::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultChannel::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::VaultChannel::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::VaultChannel::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::VaultChannel::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::VaultChannel::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::VaultChannel::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::VaultConnected::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::VaultConnected::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::VaultConnected::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::VaultConnected::clone(&self) -> ratatoskr_notes_contracts::VaultConnected
+pub fn ratatoskr_notes_contracts::VaultConnected::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::VaultConnected::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::VaultConnected::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::VaultConnected::eq(&self, &ratatoskr_notes_contracts::VaultConnected) -> bool
+pub fn ratatoskr_notes_contracts::VaultConnected::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::VaultConnected::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::VaultConnected::from(T) -> T
 pub fn ratatoskr_notes_contracts::VaultConnected::inline_schema() -> bool
@@ -1074,16 +1122,16 @@ pub fn ratatoskr_notes_contracts::VaultConnected::schema_id() -> alloc::borrow::
 pub fn ratatoskr_notes_contracts::VaultConnected::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultConnected::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::VaultConnected::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::VaultConnected::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::VaultConnected::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::VaultConnected::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::VaultConnected::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::VaultDisconnected::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::VaultDisconnected::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::VaultDisconnected::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::VaultDisconnected::clone(&self) -> ratatoskr_notes_contracts::VaultDisconnected
+pub fn ratatoskr_notes_contracts::VaultDisconnected::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::VaultDisconnected::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::VaultDisconnected::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::VaultDisconnected::eq(&self, &ratatoskr_notes_contracts::VaultDisconnected) -> bool
+pub fn ratatoskr_notes_contracts::VaultDisconnected::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::VaultDisconnected::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::VaultDisconnected::from(T) -> T
 pub fn ratatoskr_notes_contracts::VaultDisconnected::inline_schema() -> bool
@@ -1093,18 +1141,18 @@ pub fn ratatoskr_notes_contracts::VaultDisconnected::schema_id() -> alloc::borro
 pub fn ratatoskr_notes_contracts::VaultDisconnected::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultDisconnected::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::VaultDisconnected::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::VaultDisconnected::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::VaultDisconnected::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::VaultDisconnected::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::VaultDisconnected::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::VaultDisplayName::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::VaultDisplayName::as_str(&self) -> &str
 pub fn ratatoskr_notes_contracts::VaultDisplayName::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::VaultDisplayName::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::VaultDisplayName::clone(&self) -> ratatoskr_notes_contracts::VaultDisplayName
+pub fn ratatoskr_notes_contracts::VaultDisplayName::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::VaultDisplayName::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::VaultDisplayName::cmp(&self, &ratatoskr_notes_contracts::VaultDisplayName) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::VaultDisplayName::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::VaultDisplayName::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::VaultDisplayName::eq(&self, &ratatoskr_notes_contracts::VaultDisplayName) -> bool
+pub fn ratatoskr_notes_contracts::VaultDisplayName::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::VaultDisplayName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::VaultDisplayName::from(T) -> T
 pub fn ratatoskr_notes_contracts::VaultDisplayName::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1112,13 +1160,13 @@ pub fn ratatoskr_notes_contracts::VaultDisplayName::hash<__H: core::hash::Hasher
 pub fn ratatoskr_notes_contracts::VaultDisplayName::into(self) -> U
 pub fn ratatoskr_notes_contracts::VaultDisplayName::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_notes_contracts::VaultDisplayName::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_notes_contracts::VaultDisplayName::partial_cmp(&self, &ratatoskr_notes_contracts::VaultDisplayName) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::VaultDisplayName::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::VaultDisplayName::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultDisplayName::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultDisplayName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::VaultDisplayName::to_owned(&self) -> T
 pub fn ratatoskr_notes_contracts::VaultDisplayName::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_notes_contracts::VaultDisplayName::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::VaultDisplayName::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::VaultDisplayName::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_notes_contracts::VaultDisplayName::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::VaultDisplayName::type_id(&self) -> core::any::TypeId
@@ -1126,11 +1174,11 @@ pub fn ratatoskr_notes_contracts::VaultPath::__clone_box(&self, dyn_clone::seale
 pub fn ratatoskr_notes_contracts::VaultPath::as_str(&self) -> &str
 pub fn ratatoskr_notes_contracts::VaultPath::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::VaultPath::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::VaultPath::clone(&self) -> ratatoskr_notes_contracts::VaultPath
+pub fn ratatoskr_notes_contracts::VaultPath::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::VaultPath::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::VaultPath::cmp(&self, &ratatoskr_notes_contracts::VaultPath) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::VaultPath::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::VaultPath::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::VaultPath::eq(&self, &ratatoskr_notes_contracts::VaultPath) -> bool
+pub fn ratatoskr_notes_contracts::VaultPath::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::VaultPath::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::VaultPath::from(T) -> T
 pub fn ratatoskr_notes_contracts::VaultPath::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1138,13 +1186,13 @@ pub fn ratatoskr_notes_contracts::VaultPath::hash<__H: core::hash::Hasher>(&self
 pub fn ratatoskr_notes_contracts::VaultPath::into(self) -> U
 pub fn ratatoskr_notes_contracts::VaultPath::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_notes_contracts::VaultPath::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_notes_contracts::VaultPath::partial_cmp(&self, &ratatoskr_notes_contracts::VaultPath) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::VaultPath::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::VaultPath::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultPath::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultPath::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::VaultPath::to_owned(&self) -> T
 pub fn ratatoskr_notes_contracts::VaultPath::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_notes_contracts::VaultPath::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::VaultPath::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::VaultPath::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_notes_contracts::VaultPath::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::VaultPath::type_id(&self) -> core::any::TypeId
@@ -1152,11 +1200,11 @@ pub fn ratatoskr_notes_contracts::VaultWritePath::__clone_box(&self, dyn_clone::
 pub fn ratatoskr_notes_contracts::VaultWritePath::as_str(&self) -> &str
 pub fn ratatoskr_notes_contracts::VaultWritePath::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::VaultWritePath::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::VaultWritePath::clone(&self) -> ratatoskr_notes_contracts::VaultWritePath
+pub fn ratatoskr_notes_contracts::VaultWritePath::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::VaultWritePath::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::VaultWritePath::cmp(&self, &ratatoskr_notes_contracts::VaultWritePath) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::VaultWritePath::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::VaultWritePath::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::VaultWritePath::eq(&self, &ratatoskr_notes_contracts::VaultWritePath) -> bool
+pub fn ratatoskr_notes_contracts::VaultWritePath::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::VaultWritePath::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::VaultWritePath::from(T) -> T
 pub fn ratatoskr_notes_contracts::VaultWritePath::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1164,23 +1212,23 @@ pub fn ratatoskr_notes_contracts::VaultWritePath::hash<__H: core::hash::Hasher>(
 pub fn ratatoskr_notes_contracts::VaultWritePath::into(self) -> U
 pub fn ratatoskr_notes_contracts::VaultWritePath::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_notes_contracts::VaultWritePath::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_notes_contracts::VaultWritePath::partial_cmp(&self, &ratatoskr_notes_contracts::VaultWritePath) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::VaultWritePath::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::VaultWritePath::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultWritePath::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::VaultWritePath::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::VaultWritePath::to_owned(&self) -> T
 pub fn ratatoskr_notes_contracts::VaultWritePath::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_notes_contracts::VaultWritePath::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::VaultWritePath::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::VaultWritePath::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_notes_contracts::VaultWritePath::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::VaultWritePath::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::WriteOperation::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::WriteOperation::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::WriteOperation::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::WriteOperation::clone(&self) -> ratatoskr_notes_contracts::WriteOperation
+pub fn ratatoskr_notes_contracts::WriteOperation::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::WriteOperation::clone_into(&self, &mut T)
 pub fn ratatoskr_notes_contracts::WriteOperation::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::WriteOperation::eq(&self, &ratatoskr_notes_contracts::WriteOperation) -> bool
+pub fn ratatoskr_notes_contracts::WriteOperation::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::WriteOperation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::WriteOperation::from(T) -> T
 pub fn ratatoskr_notes_contracts::WriteOperation::inline_schema() -> bool
@@ -1191,18 +1239,18 @@ pub fn ratatoskr_notes_contracts::WriteOperation::schema_id() -> alloc::borrow::
 pub fn ratatoskr_notes_contracts::WriteOperation::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::WriteOperation::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::WriteOperation::to_owned(&self) -> T
-pub fn ratatoskr_notes_contracts::WriteOperation::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::WriteOperation::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::WriteOperation::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::WriteOperation::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_notes_contracts::WriteOrigin::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_notes_contracts::WriteOrigin::as_str(&self) -> &str
 pub fn ratatoskr_notes_contracts::WriteOrigin::borrow(&self) -> &T
 pub fn ratatoskr_notes_contracts::WriteOrigin::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_notes_contracts::WriteOrigin::clone(&self) -> ratatoskr_notes_contracts::WriteOrigin
+pub fn ratatoskr_notes_contracts::WriteOrigin::clone(&self) -> Self
 pub fn ratatoskr_notes_contracts::WriteOrigin::clone_into(&self, &mut T)
-pub fn ratatoskr_notes_contracts::WriteOrigin::cmp(&self, &ratatoskr_notes_contracts::WriteOrigin) -> core::cmp::Ordering
+pub fn ratatoskr_notes_contracts::WriteOrigin::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_notes_contracts::WriteOrigin::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_notes_contracts::WriteOrigin::eq(&self, &ratatoskr_notes_contracts::WriteOrigin) -> bool
+pub fn ratatoskr_notes_contracts::WriteOrigin::eq(&self, &Self) -> bool
 pub fn ratatoskr_notes_contracts::WriteOrigin::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_notes_contracts::WriteOrigin::from(T) -> T
 pub fn ratatoskr_notes_contracts::WriteOrigin::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1210,13 +1258,13 @@ pub fn ratatoskr_notes_contracts::WriteOrigin::hash<__H: core::hash::Hasher>(&se
 pub fn ratatoskr_notes_contracts::WriteOrigin::into(self) -> U
 pub fn ratatoskr_notes_contracts::WriteOrigin::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_notes_contracts::WriteOrigin::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_notes_contracts::WriteOrigin::partial_cmp(&self, &ratatoskr_notes_contracts::WriteOrigin) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_notes_contracts::WriteOrigin::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_notes_contracts::WriteOrigin::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::WriteOrigin::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_notes_contracts::WriteOrigin::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_notes_contracts::WriteOrigin::to_owned(&self) -> T
 pub fn ratatoskr_notes_contracts::WriteOrigin::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_notes_contracts::WriteOrigin::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_notes_contracts::WriteOrigin::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_notes_contracts::WriteOrigin::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_notes_contracts::WriteOrigin::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_notes_contracts::WriteOrigin::type_id(&self) -> core::any::TypeId
@@ -1335,85 +1383,85 @@ pub struct ratatoskr_notes_contracts::VaultPath(_)
 pub struct ratatoskr_notes_contracts::VaultWritePath(_)
 pub struct ratatoskr_notes_contracts::WriteOrigin(_)
 pub type ratatoskr_notes_contracts::ConflictRaised::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::ConflictRaised::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::ConflictRaised::Error = never
 pub type ratatoskr_notes_contracts::ConflictRaised::Owned = T
 pub type ratatoskr_notes_contracts::ConflictResolved::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::ConflictResolved::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::ConflictResolved::Error = never
 pub type ratatoskr_notes_contracts::ConflictResolved::Owned = T
 pub type ratatoskr_notes_contracts::CreateFile::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::CreateFile::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::CreateFile::Error = never
 pub type ratatoskr_notes_contracts::CreateFile::Owned = T
 pub type ratatoskr_notes_contracts::DeleteFile::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::DeleteFile::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::DeleteFile::Error = never
 pub type ratatoskr_notes_contracts::DeleteFile::Owned = T
 pub type ratatoskr_notes_contracts::FileChangeKind::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::FileChangeKind::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::FileChangeKind::Error = never
 pub type ratatoskr_notes_contracts::FileChangeKind::Owned = T
 pub type ratatoskr_notes_contracts::FileChanged::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::FileChanged::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::FileChanged::Error = never
 pub type ratatoskr_notes_contracts::FileChanged::Owned = T
 pub type ratatoskr_notes_contracts::FileWriteRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::FileWriteRequested::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::FileWriteRequested::Error = never
 pub type ratatoskr_notes_contracts::FileWriteRequested::Owned = T
 pub type ratatoskr_notes_contracts::MergeProposal::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::MergeProposal::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::MergeProposal::Error = never
 pub type ratatoskr_notes_contracts::MergeProposal::Owned = T
 pub type ratatoskr_notes_contracts::NotesContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::NotesContractError::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::NotesContractError::Error = never
 pub type ratatoskr_notes_contracts::NotesContractError::Owned = T
 pub type ratatoskr_notes_contracts::PropertyChange::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::PropertyChange::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::PropertyChange::Error = never
 pub type ratatoskr_notes_contracts::PropertyChange::Owned = T
 pub type ratatoskr_notes_contracts::PropertyKey::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::PropertyKey::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::PropertyKey::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::PropertyKey::Error = never
 pub type ratatoskr_notes_contracts::PropertyKey::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::PropertyKey::Owned = T
 pub type ratatoskr_notes_contracts::RelocateFile::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::RelocateFile::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::RelocateFile::Error = never
 pub type ratatoskr_notes_contracts::RelocateFile::Owned = T
 pub type ratatoskr_notes_contracts::ResolutionChoice::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::ResolutionChoice::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::ResolutionChoice::Error = never
 pub type ratatoskr_notes_contracts::ResolutionChoice::Owned = T
 pub type ratatoskr_notes_contracts::ResolveConflict::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::ResolveConflict::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::ResolveConflict::Error = never
 pub type ratatoskr_notes_contracts::ResolveConflict::Owned = T
 pub type ratatoskr_notes_contracts::SetFileProperty::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::SetFileProperty::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::SetFileProperty::Error = never
 pub type ratatoskr_notes_contracts::SetFileProperty::Owned = T
 pub type ratatoskr_notes_contracts::UpdateFile::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::UpdateFile::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::UpdateFile::Error = never
 pub type ratatoskr_notes_contracts::UpdateFile::Owned = T
 pub type ratatoskr_notes_contracts::VaultChannel::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::VaultChannel::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::VaultChannel::Error = never
 pub type ratatoskr_notes_contracts::VaultChannel::Owned = T
 pub type ratatoskr_notes_contracts::VaultConnected::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::VaultConnected::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::VaultConnected::Error = never
 pub type ratatoskr_notes_contracts::VaultConnected::Owned = T
 pub type ratatoskr_notes_contracts::VaultDisconnected::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::VaultDisconnected::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::VaultDisconnected::Error = never
 pub type ratatoskr_notes_contracts::VaultDisconnected::Owned = T
 pub type ratatoskr_notes_contracts::VaultDisplayName::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::VaultDisplayName::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::VaultDisplayName::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::VaultDisplayName::Error = never
 pub type ratatoskr_notes_contracts::VaultDisplayName::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::VaultDisplayName::Owned = T
 pub type ratatoskr_notes_contracts::VaultPath::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::VaultPath::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::VaultPath::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::VaultPath::Error = never
 pub type ratatoskr_notes_contracts::VaultPath::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::VaultPath::Owned = T
 pub type ratatoskr_notes_contracts::VaultWritePath::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::VaultWritePath::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::VaultWritePath::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::VaultWritePath::Error = never
 pub type ratatoskr_notes_contracts::VaultWritePath::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::VaultWritePath::Owned = T
 pub type ratatoskr_notes_contracts::WriteOperation::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::WriteOperation::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::WriteOperation::Error = never
 pub type ratatoskr_notes_contracts::WriteOperation::Owned = T
 pub type ratatoskr_notes_contracts::WriteOrigin::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::WriteOrigin::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_notes_contracts::WriteOrigin::Error = core::convert::Infallible
+pub type ratatoskr_notes_contracts::WriteOrigin::Error = never
 pub type ratatoskr_notes_contracts::WriteOrigin::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_notes_contracts::WriteOrigin::Owned = T
 pub unsafe fn ratatoskr_notes_contracts::ConflictRaised::clone_to_uninit(&self, *mut u8)

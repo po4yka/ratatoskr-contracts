@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-github-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::clone::Clone for ratatoskr_github_contracts::ConfirmationEvidenceRef
@@ -202,6 +202,37 @@ impl core::marker::Copy for ratatoskr_github_contracts::RepositoryActionRefusalR
 impl core::marker::Copy for ratatoskr_github_contracts::RepositoryActionSkipReason
 impl core::marker::Copy for ratatoskr_github_contracts::RepositoryAnalysisContract
 impl core::marker::Copy for ratatoskr_github_contracts::RepositoryInteractionContractError
+impl core::marker::Forget for ratatoskr_github_contracts::AnalysisFailureCode
+impl core::marker::Forget for ratatoskr_github_contracts::ConfirmationEvidenceRef
+impl core::marker::Forget for ratatoskr_github_contracts::GitHubAccountRef
+impl core::marker::Forget for ratatoskr_github_contracts::GitHubRepositoryNumericId
+impl core::marker::Forget for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Forget for ratatoskr_github_contracts::ReadmeAbsenceReason
+impl core::marker::Forget for ratatoskr_github_contracts::ReadmeRevision
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionAggregate
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionCapability
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionFailureReason
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionIdempotencyKey
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionRefusalReason
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionRequest
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionResult
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionSkipReason
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryAnalysisAttributes
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryAnalysisCompleted
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryAnalysisContract
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryAnalysisFailed
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryAnalysisRequested
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryAnalysisRevision
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryDescription
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryDesiredBackupOutcome
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryFullName
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryInteractionContractError
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryLanguage
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryMetadataOutcome
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryPreviewRequest
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryPreviewResponse
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryPreviewTarget
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryProviderStarOutcome
 impl core::marker::Freeze for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Freeze for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Freeze for ratatoskr_github_contracts::GitHubAccountRef
@@ -233,6 +264,37 @@ impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryPreviewReque
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Move for ratatoskr_github_contracts::AnalysisFailureCode
+impl core::marker::Move for ratatoskr_github_contracts::ConfirmationEvidenceRef
+impl core::marker::Move for ratatoskr_github_contracts::GitHubAccountRef
+impl core::marker::Move for ratatoskr_github_contracts::GitHubRepositoryNumericId
+impl core::marker::Move for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Move for ratatoskr_github_contracts::ReadmeAbsenceReason
+impl core::marker::Move for ratatoskr_github_contracts::ReadmeRevision
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionAggregate
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionCapability
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionFailureReason
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionIdempotencyKey
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionRefusalReason
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionRequest
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionResult
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionSkipReason
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryAnalysisAttributes
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryAnalysisCompleted
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryAnalysisContract
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryAnalysisFailed
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryAnalysisRequested
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryAnalysisRevision
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryDescription
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryDesiredBackupOutcome
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryFullName
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryInteractionContractError
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryLanguage
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryMetadataOutcome
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryPreviewRequest
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryPreviewResponse
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryPreviewTarget
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryProviderStarOutcome
 impl core::marker::Send for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Send for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Send for ratatoskr_github_contracts::GitHubAccountRef
@@ -944,34 +1006,34 @@ pub fn alloc::string::String::from(ratatoskr_github_contracts::RepositoryLanguag
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::AnalysisFailureCode::clone(&self) -> ratatoskr_github_contracts::AnalysisFailureCode
+pub fn ratatoskr_github_contracts::AnalysisFailureCode::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::AnalysisFailureCode::cmp(&self, &ratatoskr_github_contracts::AnalysisFailureCode) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::AnalysisFailureCode::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::AnalysisFailureCode::eq(&self, &ratatoskr_github_contracts::AnalysisFailureCode) -> bool
+pub fn ratatoskr_github_contracts::AnalysisFailureCode::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::from(T) -> T
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::into(self) -> U
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::AnalysisFailureCode::partial_cmp(&self, &ratatoskr_github_contracts::AnalysisFailureCode) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::AnalysisFailureCode::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::AnalysisFailureCode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::AnalysisFailureCode::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::AnalysisFailureCode::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::clone(&self) -> ratatoskr_github_contracts::ConfirmationEvidenceRef
+pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::cmp(&self, &ratatoskr_github_contracts::ConfirmationEvidenceRef) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::eq(&self, &ratatoskr_github_contracts::ConfirmationEvidenceRef) -> bool
+pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::from(T) -> T
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -979,13 +1041,13 @@ pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::hash<__H: core::hash
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::into(self) -> U
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::partial_cmp(&self, &ratatoskr_github_contracts::ConfirmationEvidenceRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::ConfirmationEvidenceRef::type_id(&self) -> core::any::TypeId
@@ -993,11 +1055,11 @@ pub fn ratatoskr_github_contracts::GitHubAccountRef::__clone_box(&self, dyn_clon
 pub fn ratatoskr_github_contracts::GitHubAccountRef::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::GitHubAccountRef::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::GitHubAccountRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::GitHubAccountRef::clone(&self) -> ratatoskr_github_contracts::GitHubAccountRef
+pub fn ratatoskr_github_contracts::GitHubAccountRef::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::GitHubAccountRef::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::GitHubAccountRef::cmp(&self, &ratatoskr_github_contracts::GitHubAccountRef) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::GitHubAccountRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::GitHubAccountRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::GitHubAccountRef::eq(&self, &ratatoskr_github_contracts::GitHubAccountRef) -> bool
+pub fn ratatoskr_github_contracts::GitHubAccountRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::GitHubAccountRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::GitHubAccountRef::from(T) -> T
 pub fn ratatoskr_github_contracts::GitHubAccountRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1005,36 +1067,36 @@ pub fn ratatoskr_github_contracts::GitHubAccountRef::hash<__H: core::hash::Hashe
 pub fn ratatoskr_github_contracts::GitHubAccountRef::into(self) -> U
 pub fn ratatoskr_github_contracts::GitHubAccountRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::GitHubAccountRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::GitHubAccountRef::partial_cmp(&self, &ratatoskr_github_contracts::GitHubAccountRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::GitHubAccountRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::GitHubAccountRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::GitHubAccountRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::GitHubAccountRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::GitHubAccountRef::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::GitHubAccountRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::GitHubAccountRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::GitHubAccountRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::GitHubAccountRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::GitHubAccountRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::GitHubAccountRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::clone(&self) -> ratatoskr_github_contracts::GitHubRepositoryNumericId
+pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::cmp(&self, &ratatoskr_github_contracts::GitHubRepositoryNumericId) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::eq(&self, &ratatoskr_github_contracts::GitHubRepositoryNumericId) -> bool
+pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::from(T) -> T
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::into(self) -> U
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::new(u64) -> core::result::Result<Self, ratatoskr_github_contracts::RepositoryInteractionContractError>
-pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::partial_cmp(&self, &ratatoskr_github_contracts::GitHubRepositoryNumericId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::try_from(u64) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::GitHubRepositoryNumericId::type_id(&self) -> core::any::TypeId
@@ -1042,11 +1104,11 @@ pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::__clone_box(&self, dyn_c
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::clone(&self) -> ratatoskr_github_contracts::GitHubRepositoryUrl
+pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::cmp(&self, &ratatoskr_github_contracts::GitHubRepositoryUrl) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::eq(&self, &ratatoskr_github_contracts::GitHubRepositoryUrl) -> bool
+pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::from(T) -> T
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1054,45 +1116,45 @@ pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::hash<__H: core::hash::Ha
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::into(self) -> U
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::partial_cmp(&self, &ratatoskr_github_contracts::GitHubRepositoryUrl) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::clone(&self) -> ratatoskr_github_contracts::ReadmeAbsenceReason
+pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::cmp(&self, &ratatoskr_github_contracts::ReadmeAbsenceReason) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::eq(&self, &ratatoskr_github_contracts::ReadmeAbsenceReason) -> bool
+pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::from(T) -> T
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::into(self) -> U
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::partial_cmp(&self, &ratatoskr_github_contracts::ReadmeAbsenceReason) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::ReadmeRevision::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::ReadmeRevision::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::ReadmeRevision::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::ReadmeRevision::clone(&self) -> ratatoskr_github_contracts::ReadmeRevision
+pub fn ratatoskr_github_contracts::ReadmeRevision::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::ReadmeRevision::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::ReadmeRevision::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::ReadmeRevision::eq(&self, &ratatoskr_github_contracts::ReadmeRevision) -> bool
+pub fn ratatoskr_github_contracts::ReadmeRevision::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::ReadmeRevision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::ReadmeRevision::from(T) -> T
 pub fn ratatoskr_github_contracts::ReadmeRevision::inline_schema() -> bool
@@ -1102,84 +1164,84 @@ pub fn ratatoskr_github_contracts::ReadmeRevision::schema_id() -> alloc::borrow:
 pub fn ratatoskr_github_contracts::ReadmeRevision::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::ReadmeRevision::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::ReadmeRevision::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::ReadmeRevision::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::ReadmeRevision::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::ReadmeRevision::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::ReadmeRevision::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionAggregate::clone(&self) -> ratatoskr_github_contracts::RepositoryActionAggregate
+pub fn ratatoskr_github_contracts::RepositoryActionAggregate::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryActionAggregate::cmp(&self, &ratatoskr_github_contracts::RepositoryActionAggregate) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryActionAggregate::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionAggregate::eq(&self, &ratatoskr_github_contracts::RepositoryActionAggregate) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionAggregate::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryActionAggregate::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryActionAggregate) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryActionAggregate::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionAggregate::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionAggregate::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionAggregate::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionCapability::clone(&self) -> ratatoskr_github_contracts::RepositoryActionCapability
+pub fn ratatoskr_github_contracts::RepositoryActionCapability::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryActionCapability::cmp(&self, &ratatoskr_github_contracts::RepositoryActionCapability) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryActionCapability::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionCapability::eq(&self, &ratatoskr_github_contracts::RepositoryActionCapability) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionCapability::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryActionCapability::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryActionCapability) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryActionCapability::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionCapability::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionCapability::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionCapability::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::clone(&self) -> ratatoskr_github_contracts::RepositoryActionFailureReason
+pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::cmp(&self, &ratatoskr_github_contracts::RepositoryActionFailureReason) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::eq(&self, &ratatoskr_github_contracts::RepositoryActionFailureReason) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryActionFailureReason) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionFailureReason::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::clone(&self) -> ratatoskr_github_contracts::RepositoryActionIdempotencyKey
+pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::cmp(&self, &ratatoskr_github_contracts::RepositoryActionIdempotencyKey) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::eq(&self, &ratatoskr_github_contracts::RepositoryActionIdempotencyKey) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1187,45 +1249,45 @@ pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::hash<__H: cor
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryActionIdempotencyKey) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionIdempotencyKey::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::clone(&self) -> ratatoskr_github_contracts::RepositoryActionRefusalReason
+pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::cmp(&self, &ratatoskr_github_contracts::RepositoryActionRefusalReason) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::eq(&self, &ratatoskr_github_contracts::RepositoryActionRefusalReason) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryActionRefusalReason) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionRefusalReason::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionRequest::clone(&self) -> ratatoskr_github_contracts::RepositoryActionRequest
+pub fn ratatoskr_github_contracts::RepositoryActionRequest::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionRequest::eq(&self, &ratatoskr_github_contracts::RepositoryActionRequest) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionRequest::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::into(self) -> U
@@ -1235,16 +1297,16 @@ pub fn ratatoskr_github_contracts::RepositoryActionRequest::schema_id() -> alloc
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionRequest::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionRequest::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionResult::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionResult::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionResult::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionResult::clone(&self) -> ratatoskr_github_contracts::RepositoryActionResult
+pub fn ratatoskr_github_contracts::RepositoryActionResult::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionResult::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryActionResult::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionResult::eq(&self, &ratatoskr_github_contracts::RepositoryActionResult) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionResult::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionResult::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionResult::into(self) -> U
@@ -1254,38 +1316,38 @@ pub fn ratatoskr_github_contracts::RepositoryActionResult::schema_id() -> alloc:
 pub fn ratatoskr_github_contracts::RepositoryActionResult::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionResult::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionResult::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionResult::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionResult::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionResult::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionResult::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::clone(&self) -> ratatoskr_github_contracts::RepositoryActionSkipReason
+pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::cmp(&self, &ratatoskr_github_contracts::RepositoryActionSkipReason) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::eq(&self, &ratatoskr_github_contracts::RepositoryActionSkipReason) -> bool
+pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryActionSkipReason) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::clone(&self) -> ratatoskr_github_contracts::RepositoryAnalysisAttributes
+pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::eq(&self, &ratatoskr_github_contracts::RepositoryAnalysisAttributes) -> bool
+pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::inline_schema() -> bool
@@ -1295,16 +1357,16 @@ pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::schema_id() -> 
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisAttributes::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::clone(&self) -> ratatoskr_github_contracts::RepositoryAnalysisCompleted
+pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::eq(&self, &ratatoskr_github_contracts::RepositoryAnalysisCompleted) -> bool
+pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::inline_schema() -> bool
@@ -1314,38 +1376,38 @@ pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::schema_id() -> a
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisCompleted::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::clone(&self) -> ratatoskr_github_contracts::RepositoryAnalysisContract
+pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::cmp(&self, &ratatoskr_github_contracts::RepositoryAnalysisContract) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::eq(&self, &ratatoskr_github_contracts::RepositoryAnalysisContract) -> bool
+pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::inline_schema() -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryAnalysisContract) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisContract::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::clone(&self) -> ratatoskr_github_contracts::RepositoryAnalysisFailed
+pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::eq(&self, &ratatoskr_github_contracts::RepositoryAnalysisFailed) -> bool
+pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::inline_schema() -> bool
@@ -1355,16 +1417,16 @@ pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::schema_id() -> allo
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisFailed::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::clone(&self) -> ratatoskr_github_contracts::RepositoryAnalysisRequested
+pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::eq(&self, &ratatoskr_github_contracts::RepositoryAnalysisRequested) -> bool
+pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::inline_schema() -> bool
@@ -1374,16 +1436,16 @@ pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::schema_id() -> a
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::clone(&self) -> ratatoskr_github_contracts::RepositoryAnalysisRevision
+pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::eq(&self, &ratatoskr_github_contracts::RepositoryAnalysisRevision) -> bool
+pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::inline_schema() -> bool
@@ -1393,18 +1455,18 @@ pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::schema_id() -> al
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryAnalysisRevision::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryDescription::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryDescription::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::RepositoryDescription::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryDescription::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryDescription::clone(&self) -> ratatoskr_github_contracts::RepositoryDescription
+pub fn ratatoskr_github_contracts::RepositoryDescription::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryDescription::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryDescription::cmp(&self, &ratatoskr_github_contracts::RepositoryDescription) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryDescription::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryDescription::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryDescription::eq(&self, &ratatoskr_github_contracts::RepositoryDescription) -> bool
+pub fn ratatoskr_github_contracts::RepositoryDescription::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryDescription::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryDescription::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryDescription::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1412,23 +1474,23 @@ pub fn ratatoskr_github_contracts::RepositoryDescription::hash<__H: core::hash::
 pub fn ratatoskr_github_contracts::RepositoryDescription::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryDescription::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::RepositoryDescription::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::RepositoryDescription::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryDescription) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryDescription::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryDescription::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryDescription::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryDescription::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryDescription::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::RepositoryDescription::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::RepositoryDescription::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryDescription::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryDescription::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::RepositoryDescription::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryDescription::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::clone(&self) -> ratatoskr_github_contracts::RepositoryDesiredBackupOutcome
+pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::eq(&self, &ratatoskr_github_contracts::RepositoryDesiredBackupOutcome) -> bool
+pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::inline_schema() -> bool
@@ -1438,18 +1500,18 @@ pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::schema_id() -
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryFullName::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryFullName::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::RepositoryFullName::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryFullName::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryFullName::clone(&self) -> ratatoskr_github_contracts::RepositoryFullName
+pub fn ratatoskr_github_contracts::RepositoryFullName::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryFullName::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryFullName::cmp(&self, &ratatoskr_github_contracts::RepositoryFullName) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryFullName::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryFullName::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryFullName::eq(&self, &ratatoskr_github_contracts::RepositoryFullName) -> bool
+pub fn ratatoskr_github_contracts::RepositoryFullName::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryFullName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryFullName::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryFullName::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1457,39 +1519,39 @@ pub fn ratatoskr_github_contracts::RepositoryFullName::hash<__H: core::hash::Has
 pub fn ratatoskr_github_contracts::RepositoryFullName::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryFullName::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::RepositoryFullName::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::RepositoryFullName::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryFullName) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryFullName::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryFullName::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryFullName::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryFullName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryFullName::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::RepositoryFullName::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::RepositoryFullName::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryFullName::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryFullName::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::RepositoryFullName::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryFullName::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::clone(&self) -> ratatoskr_github_contracts::RepositoryInteractionContractError
+pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::eq(&self, &ratatoskr_github_contracts::RepositoryInteractionContractError) -> bool
+pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryInteractionContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryLanguage::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryLanguage::as_str(&self) -> &str
 pub fn ratatoskr_github_contracts::RepositoryLanguage::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryLanguage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryLanguage::clone(&self) -> ratatoskr_github_contracts::RepositoryLanguage
+pub fn ratatoskr_github_contracts::RepositoryLanguage::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryLanguage::clone_into(&self, &mut T)
-pub fn ratatoskr_github_contracts::RepositoryLanguage::cmp(&self, &ratatoskr_github_contracts::RepositoryLanguage) -> core::cmp::Ordering
+pub fn ratatoskr_github_contracts::RepositoryLanguage::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_github_contracts::RepositoryLanguage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryLanguage::eq(&self, &ratatoskr_github_contracts::RepositoryLanguage) -> bool
+pub fn ratatoskr_github_contracts::RepositoryLanguage::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryLanguage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryLanguage::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryLanguage::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1497,23 +1559,23 @@ pub fn ratatoskr_github_contracts::RepositoryLanguage::hash<__H: core::hash::Has
 pub fn ratatoskr_github_contracts::RepositoryLanguage::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryLanguage::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_github_contracts::RepositoryLanguage::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_github_contracts::RepositoryLanguage::partial_cmp(&self, &ratatoskr_github_contracts::RepositoryLanguage) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_github_contracts::RepositoryLanguage::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_github_contracts::RepositoryLanguage::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryLanguage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryLanguage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryLanguage::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::RepositoryLanguage::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_github_contracts::RepositoryLanguage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryLanguage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryLanguage::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::RepositoryLanguage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryLanguage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::clone(&self) -> ratatoskr_github_contracts::RepositoryMetadataOutcome
+pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::eq(&self, &ratatoskr_github_contracts::RepositoryMetadataOutcome) -> bool
+pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::inline_schema() -> bool
@@ -1523,16 +1585,16 @@ pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::schema_id() -> all
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryMetadataOutcome::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::clone(&self) -> ratatoskr_github_contracts::RepositoryPreviewRequest
+pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::eq(&self, &ratatoskr_github_contracts::RepositoryPreviewRequest) -> bool
+pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::inline_schema() -> bool
@@ -1542,16 +1604,16 @@ pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::schema_id() -> allo
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryPreviewRequest::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::clone(&self) -> ratatoskr_github_contracts::RepositoryPreviewResponse
+pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::eq(&self, &ratatoskr_github_contracts::RepositoryPreviewResponse) -> bool
+pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::inline_schema() -> bool
@@ -1561,16 +1623,16 @@ pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::schema_id() -> all
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryPreviewResponse::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::clone(&self) -> ratatoskr_github_contracts::RepositoryPreviewTarget
+pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::eq(&self, &ratatoskr_github_contracts::RepositoryPreviewTarget) -> bool
+pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::inline_schema() -> bool
@@ -1580,16 +1642,16 @@ pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::schema_id() -> alloc
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryPreviewTarget::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::clone(&self) -> ratatoskr_github_contracts::RepositoryProviderStarOutcome
+pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::clone(&self) -> Self
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::clone_into(&self, &mut T)
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::eq(&self, &ratatoskr_github_contracts::RepositoryProviderStarOutcome) -> bool
+pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::inline_schema() -> bool
@@ -1599,7 +1661,7 @@ pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::schema_id() ->
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::to_owned(&self) -> T
-pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::type_id(&self) -> core::any::TypeId
 pub fn u64::from(ratatoskr_github_contracts::GitHubRepositoryNumericId) -> Self
@@ -1731,112 +1793,112 @@ pub struct ratatoskr_github_contracts::RepositoryPreviewRequest
 pub struct ratatoskr_github_contracts::RepositoryPreviewResponse
 pub struct ratatoskr_github_contracts::RepositoryPreviewTarget
 pub type ratatoskr_github_contracts::AnalysisFailureCode::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::AnalysisFailureCode::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::AnalysisFailureCode::Error = never
 pub type ratatoskr_github_contracts::AnalysisFailureCode::Owned = T
 pub type ratatoskr_github_contracts::ConfirmationEvidenceRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::ConfirmationEvidenceRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::ConfirmationEvidenceRef::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::ConfirmationEvidenceRef::Error = never
 pub type ratatoskr_github_contracts::ConfirmationEvidenceRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::ConfirmationEvidenceRef::Owned = T
 pub type ratatoskr_github_contracts::GitHubAccountRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::GitHubAccountRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::GitHubAccountRef::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::GitHubAccountRef::Error = never
 pub type ratatoskr_github_contracts::GitHubAccountRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::GitHubAccountRef::Owned = T
 pub type ratatoskr_github_contracts::GitHubRepositoryNumericId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::GitHubRepositoryNumericId::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::GitHubRepositoryNumericId::Error = never
 pub type ratatoskr_github_contracts::GitHubRepositoryNumericId::Error = ratatoskr_github_contracts::RepositoryInteractionContractError
 pub type ratatoskr_github_contracts::GitHubRepositoryNumericId::Owned = T
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = never
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Owned = T
 pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Error = never
 pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Owned = T
 pub type ratatoskr_github_contracts::ReadmeRevision::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::ReadmeRevision::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::ReadmeRevision::Error = never
 pub type ratatoskr_github_contracts::ReadmeRevision::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionAggregate::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionAggregate::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionAggregate::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionAggregate::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionCapability::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionCapability::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionCapability::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionCapability::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionFailureReason::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionFailureReason::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionFailureReason::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionFailureReason::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionIdempotencyKey::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryActionIdempotencyKey::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionIdempotencyKey::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionIdempotencyKey::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionIdempotencyKey::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryActionIdempotencyKey::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionRefusalReason::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionRefusalReason::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionRefusalReason::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionRefusalReason::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionRequest::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionRequest::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionRequest::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionRequest::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionResult::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionResult::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionResult::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionResult::Owned = T
 pub type ratatoskr_github_contracts::RepositoryActionSkipReason::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryActionSkipReason::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryActionSkipReason::Error = never
 pub type ratatoskr_github_contracts::RepositoryActionSkipReason::Owned = T
 pub type ratatoskr_github_contracts::RepositoryAnalysisAttributes::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryAnalysisAttributes::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryAnalysisAttributes::Error = never
 pub type ratatoskr_github_contracts::RepositoryAnalysisAttributes::Owned = T
 pub type ratatoskr_github_contracts::RepositoryAnalysisCompleted::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryAnalysisCompleted::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryAnalysisCompleted::Error = never
 pub type ratatoskr_github_contracts::RepositoryAnalysisCompleted::Owned = T
 pub type ratatoskr_github_contracts::RepositoryAnalysisContract::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryAnalysisContract::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryAnalysisContract::Error = never
 pub type ratatoskr_github_contracts::RepositoryAnalysisContract::Owned = T
 pub type ratatoskr_github_contracts::RepositoryAnalysisFailed::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryAnalysisFailed::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryAnalysisFailed::Error = never
 pub type ratatoskr_github_contracts::RepositoryAnalysisFailed::Owned = T
 pub type ratatoskr_github_contracts::RepositoryAnalysisRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryAnalysisRequested::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryAnalysisRequested::Error = never
 pub type ratatoskr_github_contracts::RepositoryAnalysisRequested::Owned = T
 pub type ratatoskr_github_contracts::RepositoryAnalysisRevision::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryAnalysisRevision::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryAnalysisRevision::Error = never
 pub type ratatoskr_github_contracts::RepositoryAnalysisRevision::Owned = T
 pub type ratatoskr_github_contracts::RepositoryDescription::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryDescription::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryDescription::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryDescription::Error = never
 pub type ratatoskr_github_contracts::RepositoryDescription::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryDescription::Owned = T
 pub type ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Error = never
 pub type ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Owned = T
 pub type ratatoskr_github_contracts::RepositoryFullName::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryFullName::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryFullName::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryFullName::Error = never
 pub type ratatoskr_github_contracts::RepositoryFullName::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryFullName::Owned = T
 pub type ratatoskr_github_contracts::RepositoryInteractionContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryInteractionContractError::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryInteractionContractError::Error = never
 pub type ratatoskr_github_contracts::RepositoryInteractionContractError::Owned = T
 pub type ratatoskr_github_contracts::RepositoryLanguage::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryLanguage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryLanguage::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryLanguage::Error = never
 pub type ratatoskr_github_contracts::RepositoryLanguage::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::RepositoryLanguage::Owned = T
 pub type ratatoskr_github_contracts::RepositoryMetadataOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryMetadataOutcome::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryMetadataOutcome::Error = never
 pub type ratatoskr_github_contracts::RepositoryMetadataOutcome::Owned = T
 pub type ratatoskr_github_contracts::RepositoryPreviewRequest::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryPreviewRequest::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryPreviewRequest::Error = never
 pub type ratatoskr_github_contracts::RepositoryPreviewRequest::Owned = T
 pub type ratatoskr_github_contracts::RepositoryPreviewResponse::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryPreviewResponse::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryPreviewResponse::Error = never
 pub type ratatoskr_github_contracts::RepositoryPreviewResponse::Owned = T
 pub type ratatoskr_github_contracts::RepositoryPreviewTarget::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryPreviewTarget::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryPreviewTarget::Error = never
 pub type ratatoskr_github_contracts::RepositoryPreviewTarget::Owned = T
 pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Error = core::convert::Infallible
+pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Error = never
 pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Owned = T
 pub unsafe fn ratatoskr_github_contracts::AnalysisFailureCode::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::ConfirmationEvidenceRef::clone_to_uninit(&self, *mut u8)

@@ -68,10 +68,10 @@ asks for the implementation.
 
 | Step | Claude Code | Codex | OpenCode |
 |---|---|---|---|
-| Explore an unclear shape | `/opsx:explore` | `$openspec-explore` | `/opsx-explore` |
-| Write the plan in `openspec/changes/<id>/` | `/opsx:propose` | `$openspec-propose` | `/opsx-propose` |
-| Build it | `/opsx:apply` | `$openspec-apply-change` | `/opsx-apply` |
-| Fold the deltas into `openspec/specs/` | `/opsx:archive` | `$openspec-archive-change` | `/opsx-archive` |
+| Explore an unclear shape | `/openspec-explore` | `$openspec-explore` | `/openspec-explore` |
+| Write the plan in `openspec/changes/<id>/` | `/openspec-propose` | `$openspec-propose` | `/openspec-propose` |
+| Build it | `/openspec-apply-change` | `$openspec-apply-change` | `/openspec-apply-change` |
+| Fold the deltas into `openspec/specs/` | `/openspec-archive-change` | `$openspec-archive-change` | `/openspec-archive-change` |
 
 `openspec/specs/` holds the behaviour that is true today, and it grows only from changes. Do not
 convert the documents in `docs/` into specs in bulk: such a set is stale on the day it lands.

@@ -140,7 +140,10 @@ fn new_builds_the_minimal_envelope() {
             r#""message":"The requested operation does not exist.","retryable":false}"#
         )
     );
-    assert!(envelope.field_violations.is_empty());
+    assert_eq!(
+        envelope.field_violations,
+        [] as [ratatoskr_error_contracts::FieldViolation; 0]
+    );
     assert_eq!(envelope.correlation_id, None);
     assert_eq!(envelope.trace_id, None);
     assert!(envelope.extensions.is_empty());

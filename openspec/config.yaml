@@ -44,3 +44,4 @@ operations:
     guidance:
       - Do not archive while any task is unticked. The openspec workflow fails on that in CI, and
         finding it there costs a round trip.
+skillsScope: project

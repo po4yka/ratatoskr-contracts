@@ -63,7 +63,10 @@ fn partial_with_a_warning_parses_and_keeps_the_warning() {
 fn complete_with_warnings_is_accepted() {
     let snapshot = snapshot_carrying_every_field();
     assert_eq!(snapshot.completeness, CaptureCompleteness::Complete);
-    assert!(!snapshot.warnings.is_empty());
+    assert_ne!(
+        snapshot.warnings,
+        [] as [ratatoskr_error_contracts::WarningEnvelope; 0]
+    );
 
     let rendered = serde_json::to_string(&snapshot).expect("serializes");
     let decoded: SocialSourceSnapshot =

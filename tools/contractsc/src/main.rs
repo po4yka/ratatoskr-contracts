@@ -245,7 +245,8 @@ fn public_api_text(root: &Path, crate_name: &str) -> anyhow::Result<String> {
 ///
 /// The repository pins stable as its only supported toolchain, so `resolve_toolchain` inside
 /// cargo-public-api hands the doc build to the `nightly` channel; the version recorded here is
-/// that compiler's, read through the same resolution, never the active stable's.
+/// that compiler's, read through the same resolution, never the active stable's. A dated nightly
+/// in `RUSTUP_TOOLCHAIN` is the compiler that builds the docs, so it is the one recorded.
 fn producer_versions() -> anyhow::Result<String> {
     let tool = std::process::Command::new("cargo")
         .args(["public-api", "--version"])
@@ -253,8 +254,12 @@ fn producer_versions() -> anyhow::Result<String> {
         .context(
             "cannot run cargo public-api; install it with: cargo install cargo-public-api --locked",
         )?;
+    let nightly = std::env::var("RUSTUP_TOOLCHAIN")
+        .ok()
+        .filter(|name| name.starts_with("nightly"))
+        .unwrap_or_else(|| "nightly".to_owned());
     let compiler = std::process::Command::new("rustup")
-        .args(["run", "nightly", "rustc", "--version"])
+        .args(["run", &nightly, "rustc", "--version"])
         .output()
         .context("cannot ask the nightly toolchain for its rustc version")?;
     anyhow::ensure!(

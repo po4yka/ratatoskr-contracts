@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-error-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_error_contracts::ErrorCode
 impl core::clone::Clone for ratatoskr_error_contracts::ErrorEnvelope
@@ -40,12 +40,24 @@ impl core::fmt::Display for ratatoskr_error_contracts::TraceId
 impl core::hash::Hash for ratatoskr_error_contracts::ErrorCode
 impl core::hash::Hash for ratatoskr_error_contracts::FieldPath
 impl core::hash::Hash for ratatoskr_error_contracts::TraceId
+impl core::marker::Forget for ratatoskr_error_contracts::ErrorCode
+impl core::marker::Forget for ratatoskr_error_contracts::ErrorEnvelope
+impl core::marker::Forget for ratatoskr_error_contracts::FieldPath
+impl core::marker::Forget for ratatoskr_error_contracts::FieldViolation
+impl core::marker::Forget for ratatoskr_error_contracts::TraceId
+impl core::marker::Forget for ratatoskr_error_contracts::WarningEnvelope
 impl core::marker::Freeze for ratatoskr_error_contracts::ErrorCode
 impl core::marker::Freeze for ratatoskr_error_contracts::ErrorEnvelope
 impl core::marker::Freeze for ratatoskr_error_contracts::FieldPath
 impl core::marker::Freeze for ratatoskr_error_contracts::FieldViolation
 impl core::marker::Freeze for ratatoskr_error_contracts::TraceId
 impl core::marker::Freeze for ratatoskr_error_contracts::WarningEnvelope
+impl core::marker::Move for ratatoskr_error_contracts::ErrorCode
+impl core::marker::Move for ratatoskr_error_contracts::ErrorEnvelope
+impl core::marker::Move for ratatoskr_error_contracts::FieldPath
+impl core::marker::Move for ratatoskr_error_contracts::FieldViolation
+impl core::marker::Move for ratatoskr_error_contracts::TraceId
+impl core::marker::Move for ratatoskr_error_contracts::WarningEnvelope
 impl core::marker::Send for ratatoskr_error_contracts::ErrorCode
 impl core::marker::Send for ratatoskr_error_contracts::ErrorEnvelope
 impl core::marker::Send for ratatoskr_error_contracts::FieldPath
@@ -199,11 +211,11 @@ pub fn ratatoskr_error_contracts::ErrorCode::as_str(&self) -> &str
 pub fn ratatoskr_error_contracts::ErrorCode::borrow(&self) -> &T
 pub fn ratatoskr_error_contracts::ErrorCode::borrow_mut(&mut self) -> &mut T
 pub fn ratatoskr_error_contracts::ErrorCode::bounded_context(&self) -> &str
-pub fn ratatoskr_error_contracts::ErrorCode::clone(&self) -> ratatoskr_error_contracts::ErrorCode
+pub fn ratatoskr_error_contracts::ErrorCode::clone(&self) -> Self
 pub fn ratatoskr_error_contracts::ErrorCode::clone_into(&self, &mut T)
-pub fn ratatoskr_error_contracts::ErrorCode::cmp(&self, &ratatoskr_error_contracts::ErrorCode) -> core::cmp::Ordering
+pub fn ratatoskr_error_contracts::ErrorCode::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_error_contracts::ErrorCode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_error_contracts::ErrorCode::eq(&self, &ratatoskr_error_contracts::ErrorCode) -> bool
+pub fn ratatoskr_error_contracts::ErrorCode::eq(&self, &Self) -> bool
 pub fn ratatoskr_error_contracts::ErrorCode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_error_contracts::ErrorCode::from(T) -> T
 pub fn ratatoskr_error_contracts::ErrorCode::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -211,23 +223,23 @@ pub fn ratatoskr_error_contracts::ErrorCode::hash<__H: core::hash::Hasher>(&self
 pub fn ratatoskr_error_contracts::ErrorCode::into(self) -> U
 pub fn ratatoskr_error_contracts::ErrorCode::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_error_contracts::ErrorCode::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_error_contracts::ErrorCode::partial_cmp(&self, &ratatoskr_error_contracts::ErrorCode) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_error_contracts::ErrorCode::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_error_contracts::ErrorCode::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::ErrorCode::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::ErrorCode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_error_contracts::ErrorCode::to_owned(&self) -> T
 pub fn ratatoskr_error_contracts::ErrorCode::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_error_contracts::ErrorCode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_error_contracts::ErrorCode::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_error_contracts::ErrorCode::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_error_contracts::ErrorCode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_error_contracts::ErrorCode::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_error_contracts::ErrorEnvelope::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_error_contracts::ErrorEnvelope::borrow(&self) -> &T
 pub fn ratatoskr_error_contracts::ErrorEnvelope::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_error_contracts::ErrorEnvelope::clone(&self) -> ratatoskr_error_contracts::ErrorEnvelope
+pub fn ratatoskr_error_contracts::ErrorEnvelope::clone(&self) -> Self
 pub fn ratatoskr_error_contracts::ErrorEnvelope::clone_into(&self, &mut T)
 pub fn ratatoskr_error_contracts::ErrorEnvelope::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_error_contracts::ErrorEnvelope::eq(&self, &ratatoskr_error_contracts::ErrorEnvelope) -> bool
+pub fn ratatoskr_error_contracts::ErrorEnvelope::eq(&self, &Self) -> bool
 pub fn ratatoskr_error_contracts::ErrorEnvelope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_error_contracts::ErrorEnvelope::from(T) -> T
 pub fn ratatoskr_error_contracts::ErrorEnvelope::inline_schema() -> bool
@@ -238,18 +250,18 @@ pub fn ratatoskr_error_contracts::ErrorEnvelope::schema_id() -> alloc::borrow::C
 pub fn ratatoskr_error_contracts::ErrorEnvelope::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::ErrorEnvelope::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_error_contracts::ErrorEnvelope::to_owned(&self) -> T
-pub fn ratatoskr_error_contracts::ErrorEnvelope::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_error_contracts::ErrorEnvelope::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_error_contracts::ErrorEnvelope::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_error_contracts::ErrorEnvelope::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_error_contracts::FieldPath::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_error_contracts::FieldPath::as_str(&self) -> &str
 pub fn ratatoskr_error_contracts::FieldPath::borrow(&self) -> &T
 pub fn ratatoskr_error_contracts::FieldPath::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_error_contracts::FieldPath::clone(&self) -> ratatoskr_error_contracts::FieldPath
+pub fn ratatoskr_error_contracts::FieldPath::clone(&self) -> Self
 pub fn ratatoskr_error_contracts::FieldPath::clone_into(&self, &mut T)
-pub fn ratatoskr_error_contracts::FieldPath::cmp(&self, &ratatoskr_error_contracts::FieldPath) -> core::cmp::Ordering
+pub fn ratatoskr_error_contracts::FieldPath::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_error_contracts::FieldPath::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_error_contracts::FieldPath::eq(&self, &ratatoskr_error_contracts::FieldPath) -> bool
+pub fn ratatoskr_error_contracts::FieldPath::eq(&self, &Self) -> bool
 pub fn ratatoskr_error_contracts::FieldPath::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_error_contracts::FieldPath::from(T) -> T
 pub fn ratatoskr_error_contracts::FieldPath::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -257,23 +269,23 @@ pub fn ratatoskr_error_contracts::FieldPath::hash<__H: core::hash::Hasher>(&self
 pub fn ratatoskr_error_contracts::FieldPath::into(self) -> U
 pub fn ratatoskr_error_contracts::FieldPath::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_error_contracts::FieldPath::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_error_contracts::FieldPath::partial_cmp(&self, &ratatoskr_error_contracts::FieldPath) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_error_contracts::FieldPath::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_error_contracts::FieldPath::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::FieldPath::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::FieldPath::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_error_contracts::FieldPath::to_owned(&self) -> T
 pub fn ratatoskr_error_contracts::FieldPath::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_error_contracts::FieldPath::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_error_contracts::FieldPath::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_error_contracts::FieldPath::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_error_contracts::FieldPath::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_error_contracts::FieldPath::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_error_contracts::FieldViolation::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_error_contracts::FieldViolation::borrow(&self) -> &T
 pub fn ratatoskr_error_contracts::FieldViolation::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_error_contracts::FieldViolation::clone(&self) -> ratatoskr_error_contracts::FieldViolation
+pub fn ratatoskr_error_contracts::FieldViolation::clone(&self) -> Self
 pub fn ratatoskr_error_contracts::FieldViolation::clone_into(&self, &mut T)
 pub fn ratatoskr_error_contracts::FieldViolation::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_error_contracts::FieldViolation::eq(&self, &ratatoskr_error_contracts::FieldViolation) -> bool
+pub fn ratatoskr_error_contracts::FieldViolation::eq(&self, &Self) -> bool
 pub fn ratatoskr_error_contracts::FieldViolation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_error_contracts::FieldViolation::from(T) -> T
 pub fn ratatoskr_error_contracts::FieldViolation::inline_schema() -> bool
@@ -283,18 +295,18 @@ pub fn ratatoskr_error_contracts::FieldViolation::schema_id() -> alloc::borrow::
 pub fn ratatoskr_error_contracts::FieldViolation::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::FieldViolation::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_error_contracts::FieldViolation::to_owned(&self) -> T
-pub fn ratatoskr_error_contracts::FieldViolation::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_error_contracts::FieldViolation::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_error_contracts::FieldViolation::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_error_contracts::FieldViolation::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_error_contracts::TraceId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_error_contracts::TraceId::as_str(&self) -> &str
 pub fn ratatoskr_error_contracts::TraceId::borrow(&self) -> &T
 pub fn ratatoskr_error_contracts::TraceId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_error_contracts::TraceId::clone(&self) -> ratatoskr_error_contracts::TraceId
+pub fn ratatoskr_error_contracts::TraceId::clone(&self) -> Self
 pub fn ratatoskr_error_contracts::TraceId::clone_into(&self, &mut T)
-pub fn ratatoskr_error_contracts::TraceId::cmp(&self, &ratatoskr_error_contracts::TraceId) -> core::cmp::Ordering
+pub fn ratatoskr_error_contracts::TraceId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_error_contracts::TraceId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_error_contracts::TraceId::eq(&self, &ratatoskr_error_contracts::TraceId) -> bool
+pub fn ratatoskr_error_contracts::TraceId::eq(&self, &Self) -> bool
 pub fn ratatoskr_error_contracts::TraceId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_error_contracts::TraceId::from(T) -> T
 pub fn ratatoskr_error_contracts::TraceId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -302,23 +314,23 @@ pub fn ratatoskr_error_contracts::TraceId::hash<__H: core::hash::Hasher>(&self, 
 pub fn ratatoskr_error_contracts::TraceId::into(self) -> U
 pub fn ratatoskr_error_contracts::TraceId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_error_contracts::TraceId::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_error_contracts::TraceId::partial_cmp(&self, &ratatoskr_error_contracts::TraceId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_error_contracts::TraceId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_error_contracts::TraceId::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::TraceId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::TraceId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_error_contracts::TraceId::to_owned(&self) -> T
 pub fn ratatoskr_error_contracts::TraceId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_error_contracts::TraceId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_error_contracts::TraceId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_error_contracts::TraceId::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_error_contracts::TraceId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_error_contracts::TraceId::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_error_contracts::WarningEnvelope::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_error_contracts::WarningEnvelope::borrow(&self) -> &T
 pub fn ratatoskr_error_contracts::WarningEnvelope::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_error_contracts::WarningEnvelope::clone(&self) -> ratatoskr_error_contracts::WarningEnvelope
+pub fn ratatoskr_error_contracts::WarningEnvelope::clone(&self) -> Self
 pub fn ratatoskr_error_contracts::WarningEnvelope::clone_into(&self, &mut T)
 pub fn ratatoskr_error_contracts::WarningEnvelope::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_error_contracts::WarningEnvelope::eq(&self, &ratatoskr_error_contracts::WarningEnvelope) -> bool
+pub fn ratatoskr_error_contracts::WarningEnvelope::eq(&self, &Self) -> bool
 pub fn ratatoskr_error_contracts::WarningEnvelope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_error_contracts::WarningEnvelope::from(T) -> T
 pub fn ratatoskr_error_contracts::WarningEnvelope::inline_schema() -> bool
@@ -328,7 +340,7 @@ pub fn ratatoskr_error_contracts::WarningEnvelope::schema_id() -> alloc::borrow:
 pub fn ratatoskr_error_contracts::WarningEnvelope::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_error_contracts::WarningEnvelope::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_error_contracts::WarningEnvelope::to_owned(&self) -> T
-pub fn ratatoskr_error_contracts::WarningEnvelope::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_error_contracts::WarningEnvelope::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_error_contracts::WarningEnvelope::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_error_contracts::WarningEnvelope::type_id(&self) -> core::any::TypeId
 pub mod ratatoskr_error_contracts
@@ -355,27 +367,27 @@ pub struct ratatoskr_error_contracts::TraceId(_)
 pub struct ratatoskr_error_contracts::WarningEnvelope
 pub type ratatoskr_error_contracts::ErrorCode::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_error_contracts::ErrorCode::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_error_contracts::ErrorCode::Error = core::convert::Infallible
+pub type ratatoskr_error_contracts::ErrorCode::Error = never
 pub type ratatoskr_error_contracts::ErrorCode::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_error_contracts::ErrorCode::Owned = T
 pub type ratatoskr_error_contracts::ErrorEnvelope::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_error_contracts::ErrorEnvelope::Error = core::convert::Infallible
+pub type ratatoskr_error_contracts::ErrorEnvelope::Error = never
 pub type ratatoskr_error_contracts::ErrorEnvelope::Owned = T
 pub type ratatoskr_error_contracts::FieldPath::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_error_contracts::FieldPath::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_error_contracts::FieldPath::Error = core::convert::Infallible
+pub type ratatoskr_error_contracts::FieldPath::Error = never
 pub type ratatoskr_error_contracts::FieldPath::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_error_contracts::FieldPath::Owned = T
 pub type ratatoskr_error_contracts::FieldViolation::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_error_contracts::FieldViolation::Error = core::convert::Infallible
+pub type ratatoskr_error_contracts::FieldViolation::Error = never
 pub type ratatoskr_error_contracts::FieldViolation::Owned = T
 pub type ratatoskr_error_contracts::TraceId::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_error_contracts::TraceId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_error_contracts::TraceId::Error = core::convert::Infallible
+pub type ratatoskr_error_contracts::TraceId::Error = never
 pub type ratatoskr_error_contracts::TraceId::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_error_contracts::TraceId::Owned = T
 pub type ratatoskr_error_contracts::WarningEnvelope::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_error_contracts::WarningEnvelope::Error = core::convert::Infallible
+pub type ratatoskr_error_contracts::WarningEnvelope::Error = never
 pub type ratatoskr_error_contracts::WarningEnvelope::Owned = T
 pub unsafe fn ratatoskr_error_contracts::ErrorCode::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_error_contracts::ErrorEnvelope::clone_to_uninit(&self, *mut u8)

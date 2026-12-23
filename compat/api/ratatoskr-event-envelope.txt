@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-event-envelope, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl !core::panic::unwind_safe::RefUnwindSafe for ratatoskr_event_envelope::CommandError
 impl !core::panic::unwind_safe::RefUnwindSafe for ratatoskr_event_envelope::EnvelopeError
@@ -65,6 +65,15 @@ impl core::hash::Hash for ratatoskr_event_envelope::EnvelopeSchemaVersion
 impl core::hash::Hash for ratatoskr_event_envelope::EventType
 impl core::hash::Hash for ratatoskr_event_envelope::ProducerName
 impl core::marker::Copy for ratatoskr_event_envelope::EnvelopeSchemaVersion
+impl core::marker::Forget for ratatoskr_event_envelope::CommandEnvelope
+impl core::marker::Forget for ratatoskr_event_envelope::CommandError
+impl core::marker::Forget for ratatoskr_event_envelope::CommandType
+impl core::marker::Forget for ratatoskr_event_envelope::EnvelopeError
+impl core::marker::Forget for ratatoskr_event_envelope::EnvelopeSchemaVersion
+impl core::marker::Forget for ratatoskr_event_envelope::EventEnvelope
+impl core::marker::Forget for ratatoskr_event_envelope::EventType
+impl core::marker::Forget for ratatoskr_event_envelope::EventTypeError
+impl core::marker::Forget for ratatoskr_event_envelope::ProducerName
 impl core::marker::Freeze for ratatoskr_event_envelope::CommandEnvelope
 impl core::marker::Freeze for ratatoskr_event_envelope::CommandError
 impl core::marker::Freeze for ratatoskr_event_envelope::CommandType
@@ -74,6 +83,15 @@ impl core::marker::Freeze for ratatoskr_event_envelope::EventEnvelope
 impl core::marker::Freeze for ratatoskr_event_envelope::EventType
 impl core::marker::Freeze for ratatoskr_event_envelope::EventTypeError
 impl core::marker::Freeze for ratatoskr_event_envelope::ProducerName
+impl core::marker::Move for ratatoskr_event_envelope::CommandEnvelope
+impl core::marker::Move for ratatoskr_event_envelope::CommandError
+impl core::marker::Move for ratatoskr_event_envelope::CommandType
+impl core::marker::Move for ratatoskr_event_envelope::EnvelopeError
+impl core::marker::Move for ratatoskr_event_envelope::EnvelopeSchemaVersion
+impl core::marker::Move for ratatoskr_event_envelope::EventEnvelope
+impl core::marker::Move for ratatoskr_event_envelope::EventType
+impl core::marker::Move for ratatoskr_event_envelope::EventTypeError
+impl core::marker::Move for ratatoskr_event_envelope::ProducerName
 impl core::marker::Send for ratatoskr_event_envelope::CommandEnvelope
 impl core::marker::Send for ratatoskr_event_envelope::CommandError
 impl core::marker::Send for ratatoskr_event_envelope::CommandType
@@ -272,10 +290,10 @@ pub fn alloc::string::String::from(ratatoskr_event_envelope::ProducerName) -> Se
 pub fn ratatoskr_event_envelope::CommandEnvelope::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_event_envelope::CommandEnvelope::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::CommandEnvelope::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_event_envelope::CommandEnvelope::clone(&self) -> ratatoskr_event_envelope::CommandEnvelope
+pub fn ratatoskr_event_envelope::CommandEnvelope::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::CommandEnvelope::clone_into(&self, &mut T)
 pub fn ratatoskr_event_envelope::CommandEnvelope::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_event_envelope::CommandEnvelope::eq(&self, &ratatoskr_event_envelope::CommandEnvelope) -> bool
+pub fn ratatoskr_event_envelope::CommandEnvelope::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::CommandEnvelope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::CommandEnvelope::from(T) -> T
 pub fn ratatoskr_event_envelope::CommandEnvelope::from_json(&[u8]) -> core::result::Result<Self, ratatoskr_event_envelope::CommandError>
@@ -289,7 +307,7 @@ pub fn ratatoskr_event_envelope::CommandEnvelope::serialize<__S>(&self, __S) -> 
 pub fn ratatoskr_event_envelope::CommandEnvelope::set_payload<P: ratatoskr_event_envelope::CommandPayload>(&mut self, &P) -> core::result::Result<(), ratatoskr_event_envelope::CommandError>
 pub fn ratatoskr_event_envelope::CommandEnvelope::to_canonical_json(&self) -> core::result::Result<alloc::string::String, ratatoskr_event_envelope::CommandError>
 pub fn ratatoskr_event_envelope::CommandEnvelope::to_owned(&self) -> T
-pub fn ratatoskr_event_envelope::CommandEnvelope::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::CommandEnvelope::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::CommandEnvelope::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::CommandEnvelope::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_event_envelope::CommandError::borrow(&self) -> &T
@@ -300,18 +318,18 @@ pub fn ratatoskr_event_envelope::CommandError::from(serde_json::error::Error) ->
 pub fn ratatoskr_event_envelope::CommandError::into(self) -> U
 pub fn ratatoskr_event_envelope::CommandError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
 pub fn ratatoskr_event_envelope::CommandError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_event_envelope::CommandError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::CommandError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::CommandError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::CommandError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_event_envelope::CommandPayload::command_type() -> ratatoskr_event_envelope::CommandType
 pub fn ratatoskr_event_envelope::CommandType::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_event_envelope::CommandType::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::CommandType::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_event_envelope::CommandType::clone(&self) -> ratatoskr_event_envelope::CommandType
+pub fn ratatoskr_event_envelope::CommandType::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::CommandType::clone_into(&self, &mut T)
-pub fn ratatoskr_event_envelope::CommandType::cmp(&self, &ratatoskr_event_envelope::CommandType) -> core::cmp::Ordering
+pub fn ratatoskr_event_envelope::CommandType::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_event_envelope::CommandType::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_event_envelope::CommandType::eq(&self, &ratatoskr_event_envelope::CommandType) -> bool
+pub fn ratatoskr_event_envelope::CommandType::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::CommandType::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::CommandType::from(T) -> T
 pub fn ratatoskr_event_envelope::CommandType::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -319,14 +337,14 @@ pub fn ratatoskr_event_envelope::CommandType::hash<__H: core::hash::Hasher>(&sel
 pub fn ratatoskr_event_envelope::CommandType::into(self) -> U
 pub fn ratatoskr_event_envelope::CommandType::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_event_envelope::CommandType::parse(&str) -> core::result::Result<Self, ratatoskr_event_envelope::EventTypeError>
-pub fn ratatoskr_event_envelope::CommandType::partial_cmp(&self, &ratatoskr_event_envelope::CommandType) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_event_envelope::CommandType::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_event_envelope::CommandType::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::CommandType::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::CommandType::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_event_envelope::CommandType::to_owned(&self) -> T
 pub fn ratatoskr_event_envelope::CommandType::to_string(&self) -> alloc::string::String
 pub fn ratatoskr_event_envelope::CommandType::to_wire(&self) -> alloc::string::String
-pub fn ratatoskr_event_envelope::CommandType::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::CommandType::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::CommandType::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_event_envelope::CommandType::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::CommandType::type_id(&self) -> core::any::TypeId
@@ -338,38 +356,38 @@ pub fn ratatoskr_event_envelope::EnvelopeError::from(serde_json::error::Error) -
 pub fn ratatoskr_event_envelope::EnvelopeError::into(self) -> U
 pub fn ratatoskr_event_envelope::EnvelopeError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
 pub fn ratatoskr_event_envelope::EnvelopeError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_event_envelope::EnvelopeError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::EnvelopeError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::EnvelopeError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::EnvelopeError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::clone(&self) -> ratatoskr_event_envelope::EnvelopeSchemaVersion
+pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::clone_into(&self, &mut T)
-pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::cmp(&self, &ratatoskr_event_envelope::EnvelopeSchemaVersion) -> core::cmp::Ordering
+pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::eq(&self, &ratatoskr_event_envelope::EnvelopeSchemaVersion) -> bool
+pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::from(T) -> T
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::into(self) -> U
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::partial_cmp(&self, &ratatoskr_event_envelope::EnvelopeSchemaVersion) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::to_owned(&self) -> T
-pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::try_from(u32) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::EnvelopeSchemaVersion::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_event_envelope::EventEnvelope::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_event_envelope::EventEnvelope::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::EventEnvelope::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_event_envelope::EventEnvelope::clone(&self) -> ratatoskr_event_envelope::EventEnvelope
+pub fn ratatoskr_event_envelope::EventEnvelope::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::EventEnvelope::clone_into(&self, &mut T)
 pub fn ratatoskr_event_envelope::EventEnvelope::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_event_envelope::EventEnvelope::eq(&self, &ratatoskr_event_envelope::EventEnvelope) -> bool
+pub fn ratatoskr_event_envelope::EventEnvelope::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::EventEnvelope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::EventEnvelope::from(T) -> T
 pub fn ratatoskr_event_envelope::EventEnvelope::from_json(&[u8]) -> core::result::Result<Self, ratatoskr_event_envelope::EnvelopeError>
@@ -383,7 +401,7 @@ pub fn ratatoskr_event_envelope::EventEnvelope::serialize<__S>(&self, __S) -> co
 pub fn ratatoskr_event_envelope::EventEnvelope::set_payload<P: ratatoskr_event_envelope::EventPayload>(&mut self, &P) -> core::result::Result<(), ratatoskr_event_envelope::EnvelopeError>
 pub fn ratatoskr_event_envelope::EventEnvelope::to_canonical_json(&self) -> core::result::Result<alloc::string::String, ratatoskr_event_envelope::EnvelopeError>
 pub fn ratatoskr_event_envelope::EventEnvelope::to_owned(&self) -> T
-pub fn ratatoskr_event_envelope::EventEnvelope::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::EventEnvelope::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::EventEnvelope::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::EventEnvelope::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_event_envelope::EventPayload::event_type() -> ratatoskr_event_envelope::EventType
@@ -394,11 +412,11 @@ pub fn ratatoskr_event_envelope::EventType::aggregate(&self) -> &str
 pub fn ratatoskr_event_envelope::EventType::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::EventType::borrow_mut(&mut self) -> &mut T
 pub fn ratatoskr_event_envelope::EventType::bounded_context(&self) -> &str
-pub fn ratatoskr_event_envelope::EventType::clone(&self) -> ratatoskr_event_envelope::EventType
+pub fn ratatoskr_event_envelope::EventType::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::EventType::clone_into(&self, &mut T)
-pub fn ratatoskr_event_envelope::EventType::cmp(&self, &ratatoskr_event_envelope::EventType) -> core::cmp::Ordering
+pub fn ratatoskr_event_envelope::EventType::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_event_envelope::EventType::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_event_envelope::EventType::eq(&self, &ratatoskr_event_envelope::EventType) -> bool
+pub fn ratatoskr_event_envelope::EventType::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::EventType::family(&self) -> alloc::string::String
 pub fn ratatoskr_event_envelope::EventType::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::EventType::from(T) -> T
@@ -408,14 +426,14 @@ pub fn ratatoskr_event_envelope::EventType::into(self) -> U
 pub fn ratatoskr_event_envelope::EventType::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_event_envelope::EventType::new(&str, &str, &str, u32) -> core::result::Result<Self, ratatoskr_event_envelope::EventTypeError>
 pub fn ratatoskr_event_envelope::EventType::parse(&str) -> core::result::Result<Self, ratatoskr_event_envelope::EventTypeError>
-pub fn ratatoskr_event_envelope::EventType::partial_cmp(&self, &ratatoskr_event_envelope::EventType) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_event_envelope::EventType::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_event_envelope::EventType::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::EventType::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::EventType::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_event_envelope::EventType::to_owned(&self) -> T
 pub fn ratatoskr_event_envelope::EventType::to_string(&self) -> alloc::string::String
 pub fn ratatoskr_event_envelope::EventType::to_wire(&self) -> alloc::string::String
-pub fn ratatoskr_event_envelope::EventType::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::EventType::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::EventType::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_event_envelope::EventType::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::EventType::type_id(&self) -> core::any::TypeId
@@ -423,26 +441,26 @@ pub fn ratatoskr_event_envelope::EventType::with_major(&self, u32) -> Self
 pub fn ratatoskr_event_envelope::EventTypeError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_event_envelope::EventTypeError::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::EventTypeError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_event_envelope::EventTypeError::clone(&self) -> ratatoskr_event_envelope::EventTypeError
+pub fn ratatoskr_event_envelope::EventTypeError::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::EventTypeError::clone_into(&self, &mut T)
-pub fn ratatoskr_event_envelope::EventTypeError::eq(&self, &ratatoskr_event_envelope::EventTypeError) -> bool
+pub fn ratatoskr_event_envelope::EventTypeError::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::EventTypeError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::EventTypeError::from(T) -> T
 pub fn ratatoskr_event_envelope::EventTypeError::into(self) -> U
 pub fn ratatoskr_event_envelope::EventTypeError::to_owned(&self) -> T
 pub fn ratatoskr_event_envelope::EventTypeError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_event_envelope::EventTypeError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::EventTypeError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::EventTypeError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::EventTypeError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_event_envelope::ProducerName::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_event_envelope::ProducerName::as_str(&self) -> &str
 pub fn ratatoskr_event_envelope::ProducerName::borrow(&self) -> &T
 pub fn ratatoskr_event_envelope::ProducerName::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_event_envelope::ProducerName::clone(&self) -> ratatoskr_event_envelope::ProducerName
+pub fn ratatoskr_event_envelope::ProducerName::clone(&self) -> Self
 pub fn ratatoskr_event_envelope::ProducerName::clone_into(&self, &mut T)
-pub fn ratatoskr_event_envelope::ProducerName::cmp(&self, &ratatoskr_event_envelope::ProducerName) -> core::cmp::Ordering
+pub fn ratatoskr_event_envelope::ProducerName::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_event_envelope::ProducerName::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_event_envelope::ProducerName::eq(&self, &ratatoskr_event_envelope::ProducerName) -> bool
+pub fn ratatoskr_event_envelope::ProducerName::eq(&self, &Self) -> bool
 pub fn ratatoskr_event_envelope::ProducerName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_event_envelope::ProducerName::from(T) -> T
 pub fn ratatoskr_event_envelope::ProducerName::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -450,13 +468,13 @@ pub fn ratatoskr_event_envelope::ProducerName::hash<__H: core::hash::Hasher>(&se
 pub fn ratatoskr_event_envelope::ProducerName::into(self) -> U
 pub fn ratatoskr_event_envelope::ProducerName::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_event_envelope::ProducerName::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_event_envelope::ProducerName::partial_cmp(&self, &ratatoskr_event_envelope::ProducerName) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_event_envelope::ProducerName::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_event_envelope::ProducerName::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::ProducerName::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_event_envelope::ProducerName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_event_envelope::ProducerName::to_owned(&self) -> T
 pub fn ratatoskr_event_envelope::ProducerName::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_event_envelope::ProducerName::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_event_envelope::ProducerName::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_event_envelope::ProducerName::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_event_envelope::ProducerName::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_event_envelope::ProducerName::type_id(&self) -> core::any::TypeId
@@ -516,35 +534,35 @@ pub struct ratatoskr_event_envelope::ProducerName(_)
 pub trait ratatoskr_event_envelope::CommandPayload: serde_core::ser::Serialize + serde_core::de::DeserializeOwned + schemars::JsonSchema
 pub trait ratatoskr_event_envelope::EventPayload: serde_core::ser::Serialize + serde_core::de::DeserializeOwned + schemars::JsonSchema
 pub type ratatoskr_event_envelope::CommandEnvelope::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::CommandEnvelope::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::CommandEnvelope::Error = never
 pub type ratatoskr_event_envelope::CommandEnvelope::Owned = T
 pub type ratatoskr_event_envelope::CommandError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::CommandError::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::CommandError::Error = never
 pub type ratatoskr_event_envelope::CommandType::Err = ratatoskr_event_envelope::EventTypeError
 pub type ratatoskr_event_envelope::CommandType::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::CommandType::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::CommandType::Error = never
 pub type ratatoskr_event_envelope::CommandType::Error = ratatoskr_event_envelope::EventTypeError
 pub type ratatoskr_event_envelope::CommandType::Owned = T
 pub type ratatoskr_event_envelope::EnvelopeError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::EnvelopeError::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::EnvelopeError::Error = never
 pub type ratatoskr_event_envelope::EnvelopeSchemaVersion::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::EnvelopeSchemaVersion::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::EnvelopeSchemaVersion::Error = never
 pub type ratatoskr_event_envelope::EnvelopeSchemaVersion::Error = ratatoskr_event_envelope::EnvelopeError
 pub type ratatoskr_event_envelope::EnvelopeSchemaVersion::Owned = T
 pub type ratatoskr_event_envelope::EventEnvelope::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::EventEnvelope::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::EventEnvelope::Error = never
 pub type ratatoskr_event_envelope::EventEnvelope::Owned = T
 pub type ratatoskr_event_envelope::EventType::Err = ratatoskr_event_envelope::EventTypeError
 pub type ratatoskr_event_envelope::EventType::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::EventType::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::EventType::Error = never
 pub type ratatoskr_event_envelope::EventType::Error = ratatoskr_event_envelope::EventTypeError
 pub type ratatoskr_event_envelope::EventType::Owned = T
 pub type ratatoskr_event_envelope::EventTypeError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::EventTypeError::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::EventTypeError::Error = never
 pub type ratatoskr_event_envelope::EventTypeError::Owned = T
 pub type ratatoskr_event_envelope::ProducerName::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_event_envelope::ProducerName::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_event_envelope::ProducerName::Error = core::convert::Infallible
+pub type ratatoskr_event_envelope::ProducerName::Error = never
 pub type ratatoskr_event_envelope::ProducerName::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_event_envelope::ProducerName::Owned = T
 pub unsafe fn ratatoskr_event_envelope::CommandEnvelope::clone_to_uninit(&self, *mut u8)

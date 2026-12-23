@@ -22,7 +22,7 @@ members = [
 [workspace.package]
 version      = "0.1.0"
 edition      = "2024"
-rust-version = "1.97"                 # equals the pinned toolchain; no MSRV promise we cannot check
+rust-version = "1.100"                 # equals the pinned toolchain; no MSRV promise we cannot check
 license      = "BSD-3-Clause"
 repository   = "https://github.com/po4yka/ratatoskr-contracts"
 

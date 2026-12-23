@@ -343,7 +343,10 @@ fn generator_version_bump_is_not_a_contract_change() {
         .insert("generator_version".to_owned(), serde_json::json!("9.9.9"));
     assert_ne!(baseline, current, "the mutation landed");
 
-    assert!(compat::classify(&baseline, &current).is_empty());
+    assert_eq!(
+        compat::classify(&baseline, &current),
+        [] as [ratatoskr_contractsc::compat::Finding; 0]
+    );
 }
 
 /// B-18. The **gate** fires, not merely the library: the real binary over a real mutated file

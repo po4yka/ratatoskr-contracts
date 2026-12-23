@@ -801,8 +801,7 @@ fn object_or<'a>(
 fn string_set(value: Option<&serde_json::Value>) -> BTreeSet<&str> {
     value
         .and_then(serde_json::Value::as_array)
-        .map(|names| names.iter().filter_map(serde_json::Value::as_str).collect())
-        .unwrap_or_default()
+        .map_or_default(|names| names.iter().filter_map(serde_json::Value::as_str).collect())
 }
 
 /// A `type` keyword as a set, whether it is a string or an array of strings.

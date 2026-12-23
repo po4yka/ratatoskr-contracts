@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-document-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_document_contracts::CaptureContractError
 impl core::clone::Clone for ratatoskr_document_contracts::CaptureUrl
@@ -76,6 +76,18 @@ impl core::hash::Hash for ratatoskr_document_contracts::DocumentAddress
 impl core::hash::Hash for ratatoskr_document_contracts::ExtractionStrategy
 impl core::hash::Hash for ratatoskr_document_contracts::LanguageTag
 impl core::marker::Copy for ratatoskr_document_contracts::CaptureContractError
+impl core::marker::Forget for ratatoskr_document_contracts::CaptureContractError
+impl core::marker::Forget for ratatoskr_document_contracts::CaptureUrl
+impl core::marker::Forget for ratatoskr_document_contracts::ContentCaptureRequested
+impl core::marker::Forget for ratatoskr_document_contracts::ContentDocumentExtracted
+impl core::marker::Forget for ratatoskr_document_contracts::Document
+impl core::marker::Forget for ratatoskr_document_contracts::DocumentAddress
+impl core::marker::Forget for ratatoskr_document_contracts::DocumentBlock
+impl core::marker::Forget for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Forget for ratatoskr_document_contracts::DocumentProvenance
+impl core::marker::Forget for ratatoskr_document_contracts::DocumentValidationError
+impl core::marker::Forget for ratatoskr_document_contracts::ExtractionStrategy
+impl core::marker::Forget for ratatoskr_document_contracts::LanguageTag
 impl core::marker::Freeze for ratatoskr_document_contracts::CaptureContractError
 impl core::marker::Freeze for ratatoskr_document_contracts::CaptureUrl
 impl core::marker::Freeze for ratatoskr_document_contracts::ContentCaptureRequested
@@ -88,6 +100,18 @@ impl core::marker::Freeze for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Freeze for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Freeze for ratatoskr_document_contracts::ExtractionStrategy
 impl core::marker::Freeze for ratatoskr_document_contracts::LanguageTag
+impl core::marker::Move for ratatoskr_document_contracts::CaptureContractError
+impl core::marker::Move for ratatoskr_document_contracts::CaptureUrl
+impl core::marker::Move for ratatoskr_document_contracts::ContentCaptureRequested
+impl core::marker::Move for ratatoskr_document_contracts::ContentDocumentExtracted
+impl core::marker::Move for ratatoskr_document_contracts::Document
+impl core::marker::Move for ratatoskr_document_contracts::DocumentAddress
+impl core::marker::Move for ratatoskr_document_contracts::DocumentBlock
+impl core::marker::Move for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Move for ratatoskr_document_contracts::DocumentProvenance
+impl core::marker::Move for ratatoskr_document_contracts::DocumentValidationError
+impl core::marker::Move for ratatoskr_document_contracts::ExtractionStrategy
+impl core::marker::Move for ratatoskr_document_contracts::LanguageTag
 impl core::marker::Send for ratatoskr_document_contracts::CaptureContractError
 impl core::marker::Send for ratatoskr_document_contracts::CaptureUrl
 impl core::marker::Send for ratatoskr_document_contracts::ContentCaptureRequested
@@ -371,26 +395,26 @@ pub fn alloc::string::String::from(ratatoskr_document_contracts::LanguageTag) ->
 pub fn ratatoskr_document_contracts::CaptureContractError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::CaptureContractError::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::CaptureContractError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::CaptureContractError::clone(&self) -> ratatoskr_document_contracts::CaptureContractError
+pub fn ratatoskr_document_contracts::CaptureContractError::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::CaptureContractError::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::CaptureContractError::eq(&self, &ratatoskr_document_contracts::CaptureContractError) -> bool
+pub fn ratatoskr_document_contracts::CaptureContractError::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::CaptureContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::CaptureContractError::from(T) -> T
 pub fn ratatoskr_document_contracts::CaptureContractError::into(self) -> U
 pub fn ratatoskr_document_contracts::CaptureContractError::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::CaptureContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::CaptureContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::CaptureContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::CaptureContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::CaptureContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::CaptureUrl::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::CaptureUrl::as_str(&self) -> &str
 pub fn ratatoskr_document_contracts::CaptureUrl::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::CaptureUrl::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::CaptureUrl::clone(&self) -> ratatoskr_document_contracts::CaptureUrl
+pub fn ratatoskr_document_contracts::CaptureUrl::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::CaptureUrl::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::CaptureUrl::cmp(&self, &ratatoskr_document_contracts::CaptureUrl) -> core::cmp::Ordering
+pub fn ratatoskr_document_contracts::CaptureUrl::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_document_contracts::CaptureUrl::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::CaptureUrl::eq(&self, &ratatoskr_document_contracts::CaptureUrl) -> bool
+pub fn ratatoskr_document_contracts::CaptureUrl::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::CaptureUrl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::CaptureUrl::from(T) -> T
 pub fn ratatoskr_document_contracts::CaptureUrl::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -398,23 +422,23 @@ pub fn ratatoskr_document_contracts::CaptureUrl::hash<__H: core::hash::Hasher>(&
 pub fn ratatoskr_document_contracts::CaptureUrl::into(self) -> U
 pub fn ratatoskr_document_contracts::CaptureUrl::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_document_contracts::CaptureUrl::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_document_contracts::CaptureUrl::partial_cmp(&self, &ratatoskr_document_contracts::CaptureUrl) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_document_contracts::CaptureUrl::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_document_contracts::CaptureUrl::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::CaptureUrl::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::CaptureUrl::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::CaptureUrl::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::CaptureUrl::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::CaptureUrl::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::CaptureUrl::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::CaptureUrl::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_document_contracts::CaptureUrl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::CaptureUrl::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::ContentCaptureRequested::clone(&self) -> ratatoskr_document_contracts::ContentCaptureRequested
+pub fn ratatoskr_document_contracts::ContentCaptureRequested::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::ContentCaptureRequested::eq(&self, &ratatoskr_document_contracts::ContentCaptureRequested) -> bool
+pub fn ratatoskr_document_contracts::ContentCaptureRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::from(T) -> T
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::inline_schema() -> bool
@@ -424,17 +448,17 @@ pub fn ratatoskr_document_contracts::ContentCaptureRequested::schema_id() -> all
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::to_owned(&self) -> T
-pub fn ratatoskr_document_contracts::ContentCaptureRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::ContentCaptureRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::ContentCaptureRequested::validate(&self) -> core::result::Result<(), ratatoskr_document_contracts::CaptureContractError>
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::ContentDocumentExtracted::clone(&self) -> ratatoskr_document_contracts::ContentDocumentExtracted
+pub fn ratatoskr_document_contracts::ContentDocumentExtracted::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::clone_into(&self, &mut T)
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::ContentDocumentExtracted::eq(&self, &ratatoskr_document_contracts::ContentDocumentExtracted) -> bool
+pub fn ratatoskr_document_contracts::ContentDocumentExtracted::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::from(T) -> T
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::inline_schema() -> bool
@@ -444,17 +468,17 @@ pub fn ratatoskr_document_contracts::ContentDocumentExtracted::schema_id() -> al
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::to_owned(&self) -> T
-pub fn ratatoskr_document_contracts::ContentDocumentExtracted::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::ContentDocumentExtracted::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::ContentDocumentExtracted::validate(&self) -> core::result::Result<(), ratatoskr_document_contracts::DocumentExtractedError>
 pub fn ratatoskr_document_contracts::Document::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::Document::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::Document::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::Document::clone(&self) -> ratatoskr_document_contracts::Document
+pub fn ratatoskr_document_contracts::Document::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::Document::clone_into(&self, &mut T)
 pub fn ratatoskr_document_contracts::Document::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::Document::eq(&self, &ratatoskr_document_contracts::Document) -> bool
+pub fn ratatoskr_document_contracts::Document::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::Document::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::Document::from(T) -> T
 pub fn ratatoskr_document_contracts::Document::inline_schema() -> bool
@@ -464,7 +488,7 @@ pub fn ratatoskr_document_contracts::Document::schema_id() -> alloc::borrow::Cow
 pub fn ratatoskr_document_contracts::Document::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::Document::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::Document::to_owned(&self) -> T
-pub fn ratatoskr_document_contracts::Document::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::Document::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::Document::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::Document::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::Document::validate(&self) -> core::result::Result<(), ratatoskr_document_contracts::DocumentValidationError>
@@ -472,11 +496,11 @@ pub fn ratatoskr_document_contracts::DocumentAddress::__clone_box(&self, dyn_clo
 pub fn ratatoskr_document_contracts::DocumentAddress::as_str(&self) -> &str
 pub fn ratatoskr_document_contracts::DocumentAddress::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::DocumentAddress::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::DocumentAddress::clone(&self) -> ratatoskr_document_contracts::DocumentAddress
+pub fn ratatoskr_document_contracts::DocumentAddress::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::DocumentAddress::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::DocumentAddress::cmp(&self, &ratatoskr_document_contracts::DocumentAddress) -> core::cmp::Ordering
+pub fn ratatoskr_document_contracts::DocumentAddress::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_document_contracts::DocumentAddress::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::DocumentAddress::eq(&self, &ratatoskr_document_contracts::DocumentAddress) -> bool
+pub fn ratatoskr_document_contracts::DocumentAddress::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::DocumentAddress::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::DocumentAddress::from(T) -> T
 pub fn ratatoskr_document_contracts::DocumentAddress::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -484,23 +508,23 @@ pub fn ratatoskr_document_contracts::DocumentAddress::hash<__H: core::hash::Hash
 pub fn ratatoskr_document_contracts::DocumentAddress::into(self) -> U
 pub fn ratatoskr_document_contracts::DocumentAddress::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_document_contracts::DocumentAddress::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_document_contracts::DocumentAddress::partial_cmp(&self, &ratatoskr_document_contracts::DocumentAddress) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_document_contracts::DocumentAddress::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_document_contracts::DocumentAddress::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::DocumentAddress::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::DocumentAddress::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::DocumentAddress::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::DocumentAddress::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::DocumentAddress::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::DocumentAddress::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::DocumentAddress::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_document_contracts::DocumentAddress::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::DocumentAddress::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::DocumentBlock::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::DocumentBlock::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::DocumentBlock::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::DocumentBlock::clone(&self) -> ratatoskr_document_contracts::DocumentBlock
+pub fn ratatoskr_document_contracts::DocumentBlock::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::DocumentBlock::clone_into(&self, &mut T)
 pub fn ratatoskr_document_contracts::DocumentBlock::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::DocumentBlock::eq(&self, &ratatoskr_document_contracts::DocumentBlock) -> bool
+pub fn ratatoskr_document_contracts::DocumentBlock::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::DocumentBlock::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::DocumentBlock::from(T) -> T
 pub fn ratatoskr_document_contracts::DocumentBlock::inline_schema() -> bool
@@ -510,15 +534,15 @@ pub fn ratatoskr_document_contracts::DocumentBlock::schema_id() -> alloc::borrow
 pub fn ratatoskr_document_contracts::DocumentBlock::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::DocumentBlock::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::DocumentBlock::to_owned(&self) -> T
-pub fn ratatoskr_document_contracts::DocumentBlock::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::DocumentBlock::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::DocumentBlock::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::DocumentBlock::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::DocumentExtractedError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::DocumentExtractedError::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::DocumentExtractedError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::DocumentExtractedError::clone(&self) -> ratatoskr_document_contracts::DocumentExtractedError
+pub fn ratatoskr_document_contracts::DocumentExtractedError::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::DocumentExtractedError::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::DocumentExtractedError::eq(&self, &ratatoskr_document_contracts::DocumentExtractedError) -> bool
+pub fn ratatoskr_document_contracts::DocumentExtractedError::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::DocumentExtractedError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::DocumentExtractedError::from(T) -> T
 pub fn ratatoskr_document_contracts::DocumentExtractedError::from(ratatoskr_document_contracts::DocumentValidationError) -> Self
@@ -526,16 +550,16 @@ pub fn ratatoskr_document_contracts::DocumentExtractedError::into(self) -> U
 pub fn ratatoskr_document_contracts::DocumentExtractedError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
 pub fn ratatoskr_document_contracts::DocumentExtractedError::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::DocumentExtractedError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::DocumentExtractedError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::DocumentExtractedError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::DocumentExtractedError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::DocumentExtractedError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::DocumentProvenance::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::DocumentProvenance::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::DocumentProvenance::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::DocumentProvenance::clone(&self) -> ratatoskr_document_contracts::DocumentProvenance
+pub fn ratatoskr_document_contracts::DocumentProvenance::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::DocumentProvenance::clone_into(&self, &mut T)
 pub fn ratatoskr_document_contracts::DocumentProvenance::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::DocumentProvenance::eq(&self, &ratatoskr_document_contracts::DocumentProvenance) -> bool
+pub fn ratatoskr_document_contracts::DocumentProvenance::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::DocumentProvenance::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::DocumentProvenance::from(T) -> T
 pub fn ratatoskr_document_contracts::DocumentProvenance::inline_schema() -> bool
@@ -545,32 +569,32 @@ pub fn ratatoskr_document_contracts::DocumentProvenance::schema_id() -> alloc::b
 pub fn ratatoskr_document_contracts::DocumentProvenance::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::DocumentProvenance::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::DocumentProvenance::to_owned(&self) -> T
-pub fn ratatoskr_document_contracts::DocumentProvenance::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::DocumentProvenance::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::DocumentProvenance::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::DocumentProvenance::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::DocumentValidationError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::DocumentValidationError::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::DocumentValidationError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::DocumentValidationError::clone(&self) -> ratatoskr_document_contracts::DocumentValidationError
+pub fn ratatoskr_document_contracts::DocumentValidationError::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::DocumentValidationError::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::DocumentValidationError::eq(&self, &ratatoskr_document_contracts::DocumentValidationError) -> bool
+pub fn ratatoskr_document_contracts::DocumentValidationError::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::DocumentValidationError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::DocumentValidationError::from(T) -> T
 pub fn ratatoskr_document_contracts::DocumentValidationError::into(self) -> U
 pub fn ratatoskr_document_contracts::DocumentValidationError::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::DocumentValidationError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::DocumentValidationError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::DocumentValidationError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::DocumentValidationError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::DocumentValidationError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::ExtractionStrategy::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::ExtractionStrategy::as_str(&self) -> &str
 pub fn ratatoskr_document_contracts::ExtractionStrategy::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::ExtractionStrategy::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::ExtractionStrategy::clone(&self) -> ratatoskr_document_contracts::ExtractionStrategy
+pub fn ratatoskr_document_contracts::ExtractionStrategy::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::ExtractionStrategy::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::ExtractionStrategy::cmp(&self, &ratatoskr_document_contracts::ExtractionStrategy) -> core::cmp::Ordering
+pub fn ratatoskr_document_contracts::ExtractionStrategy::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_document_contracts::ExtractionStrategy::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::ExtractionStrategy::eq(&self, &ratatoskr_document_contracts::ExtractionStrategy) -> bool
+pub fn ratatoskr_document_contracts::ExtractionStrategy::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::ExtractionStrategy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::ExtractionStrategy::from(T) -> T
 pub fn ratatoskr_document_contracts::ExtractionStrategy::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -578,13 +602,13 @@ pub fn ratatoskr_document_contracts::ExtractionStrategy::hash<__H: core::hash::H
 pub fn ratatoskr_document_contracts::ExtractionStrategy::into(self) -> U
 pub fn ratatoskr_document_contracts::ExtractionStrategy::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_document_contracts::ExtractionStrategy::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_document_contracts::ExtractionStrategy::partial_cmp(&self, &ratatoskr_document_contracts::ExtractionStrategy) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_document_contracts::ExtractionStrategy::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_document_contracts::ExtractionStrategy::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::ExtractionStrategy::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::ExtractionStrategy::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::ExtractionStrategy::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::ExtractionStrategy::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::ExtractionStrategy::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::ExtractionStrategy::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::ExtractionStrategy::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_document_contracts::ExtractionStrategy::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::ExtractionStrategy::type_id(&self) -> core::any::TypeId
@@ -592,11 +616,11 @@ pub fn ratatoskr_document_contracts::LanguageTag::__clone_box(&self, dyn_clone::
 pub fn ratatoskr_document_contracts::LanguageTag::as_str(&self) -> &str
 pub fn ratatoskr_document_contracts::LanguageTag::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::LanguageTag::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_document_contracts::LanguageTag::clone(&self) -> ratatoskr_document_contracts::LanguageTag
+pub fn ratatoskr_document_contracts::LanguageTag::clone(&self) -> Self
 pub fn ratatoskr_document_contracts::LanguageTag::clone_into(&self, &mut T)
-pub fn ratatoskr_document_contracts::LanguageTag::cmp(&self, &ratatoskr_document_contracts::LanguageTag) -> core::cmp::Ordering
+pub fn ratatoskr_document_contracts::LanguageTag::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_document_contracts::LanguageTag::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_document_contracts::LanguageTag::eq(&self, &ratatoskr_document_contracts::LanguageTag) -> bool
+pub fn ratatoskr_document_contracts::LanguageTag::eq(&self, &Self) -> bool
 pub fn ratatoskr_document_contracts::LanguageTag::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_document_contracts::LanguageTag::from(T) -> T
 pub fn ratatoskr_document_contracts::LanguageTag::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -604,13 +628,13 @@ pub fn ratatoskr_document_contracts::LanguageTag::hash<__H: core::hash::Hasher>(
 pub fn ratatoskr_document_contracts::LanguageTag::into(self) -> U
 pub fn ratatoskr_document_contracts::LanguageTag::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_document_contracts::LanguageTag::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_document_contracts::LanguageTag::partial_cmp(&self, &ratatoskr_document_contracts::LanguageTag) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_document_contracts::LanguageTag::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_document_contracts::LanguageTag::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::LanguageTag::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_document_contracts::LanguageTag::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_document_contracts::LanguageTag::to_owned(&self) -> T
 pub fn ratatoskr_document_contracts::LanguageTag::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_document_contracts::LanguageTag::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_document_contracts::LanguageTag::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::LanguageTag::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_document_contracts::LanguageTag::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::LanguageTag::type_id(&self) -> core::any::TypeId
@@ -655,47 +679,47 @@ pub struct ratatoskr_document_contracts::DocumentProvenance
 pub struct ratatoskr_document_contracts::ExtractionStrategy(_)
 pub struct ratatoskr_document_contracts::LanguageTag(_)
 pub type ratatoskr_document_contracts::CaptureContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::CaptureContractError::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::CaptureContractError::Error = never
 pub type ratatoskr_document_contracts::CaptureContractError::Owned = T
 pub type ratatoskr_document_contracts::CaptureUrl::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::CaptureUrl::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::CaptureUrl::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::CaptureUrl::Error = never
 pub type ratatoskr_document_contracts::CaptureUrl::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::CaptureUrl::Owned = T
 pub type ratatoskr_document_contracts::ContentCaptureRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::ContentCaptureRequested::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::ContentCaptureRequested::Error = never
 pub type ratatoskr_document_contracts::ContentCaptureRequested::Owned = T
 pub type ratatoskr_document_contracts::ContentDocumentExtracted::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::ContentDocumentExtracted::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::ContentDocumentExtracted::Error = never
 pub type ratatoskr_document_contracts::ContentDocumentExtracted::Owned = T
 pub type ratatoskr_document_contracts::Document::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::Document::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::Document::Error = never
 pub type ratatoskr_document_contracts::Document::Owned = T
 pub type ratatoskr_document_contracts::DocumentAddress::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::DocumentAddress::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::DocumentAddress::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::DocumentAddress::Error = never
 pub type ratatoskr_document_contracts::DocumentAddress::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::DocumentAddress::Owned = T
 pub type ratatoskr_document_contracts::DocumentBlock::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::DocumentBlock::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::DocumentBlock::Error = never
 pub type ratatoskr_document_contracts::DocumentBlock::Owned = T
 pub type ratatoskr_document_contracts::DocumentExtractedError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::DocumentExtractedError::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::DocumentExtractedError::Error = never
 pub type ratatoskr_document_contracts::DocumentExtractedError::Owned = T
 pub type ratatoskr_document_contracts::DocumentProvenance::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::DocumentProvenance::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::DocumentProvenance::Error = never
 pub type ratatoskr_document_contracts::DocumentProvenance::Owned = T
 pub type ratatoskr_document_contracts::DocumentValidationError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::DocumentValidationError::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::DocumentValidationError::Error = never
 pub type ratatoskr_document_contracts::DocumentValidationError::Owned = T
 pub type ratatoskr_document_contracts::ExtractionStrategy::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::ExtractionStrategy::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::ExtractionStrategy::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::ExtractionStrategy::Error = never
 pub type ratatoskr_document_contracts::ExtractionStrategy::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::ExtractionStrategy::Owned = T
 pub type ratatoskr_document_contracts::LanguageTag::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::LanguageTag::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_document_contracts::LanguageTag::Error = core::convert::Infallible
+pub type ratatoskr_document_contracts::LanguageTag::Error = never
 pub type ratatoskr_document_contracts::LanguageTag::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_document_contracts::LanguageTag::Owned = T
 pub unsafe fn ratatoskr_document_contracts::CaptureContractError::clone_to_uninit(&self, *mut u8)

@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-sites-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_sites_contracts::Anchor
 impl core::clone::Clone for ratatoskr_sites_contracts::ApprovalState
@@ -298,6 +298,53 @@ impl core::marker::Copy for ratatoskr_sites_contracts::CalloutFold
 impl core::marker::Copy for ratatoskr_sites_contracts::PageRootType
 impl core::marker::Copy for ratatoskr_sites_contracts::SiteCapability
 impl core::marker::Copy for ratatoskr_sites_contracts::TableAlign
+impl core::marker::Forget for ratatoskr_sites_contracts::Anchor
+impl core::marker::Forget for ratatoskr_sites_contracts::ApprovalState
+impl core::marker::Forget for ratatoskr_sites_contracts::AssetRef
+impl core::marker::Forget for ratatoskr_sites_contracts::BundleFile
+impl core::marker::Forget for ratatoskr_sites_contracts::BundleManifest
+impl core::marker::Forget for ratatoskr_sites_contracts::BundlePath
+impl core::marker::Forget for ratatoskr_sites_contracts::CalloutFold
+impl core::marker::Forget for ratatoskr_sites_contracts::CalloutKind
+impl core::marker::Forget for ratatoskr_sites_contracts::CommitSha
+impl core::marker::Forget for ratatoskr_sites_contracts::DeployActivated
+impl core::marker::Forget for ratatoskr_sites_contracts::DeployRequest
+impl core::marker::Forget for ratatoskr_sites_contracts::DeployStored
+impl core::marker::Forget for ratatoskr_sites_contracts::DraftChanged
+impl core::marker::Forget for ratatoskr_sites_contracts::DraftNotice
+impl core::marker::Forget for ratatoskr_sites_contracts::EditCompletedNotice
+impl core::marker::Forget for ratatoskr_sites_contracts::EditConflictedNotice
+impl core::marker::Forget for ratatoskr_sites_contracts::EmbedTarget
+impl core::marker::Forget for ratatoskr_sites_contracts::FrontmatterKey
+impl core::marker::Forget for ratatoskr_sites_contracts::GitHubRepositoryBinding
+impl core::marker::Forget for ratatoskr_sites_contracts::GitHubRepositoryId
+impl core::marker::Forget for ratatoskr_sites_contracts::GitHubRepositoryName
+impl core::marker::Forget for ratatoskr_sites_contracts::Hostname
+impl core::marker::Forget for ratatoskr_sites_contracts::ImageUrl
+impl core::marker::Forget for ratatoskr_sites_contracts::LinkUrl
+impl core::marker::Forget for ratatoskr_sites_contracts::NavigationEntry
+impl core::marker::Forget for ratatoskr_sites_contracts::Page
+impl core::marker::Forget for ratatoskr_sites_contracts::PageNode
+impl core::marker::Forget for ratatoskr_sites_contracts::PageRoot
+impl core::marker::Forget for ratatoskr_sites_contracts::PageRootType
+impl core::marker::Forget for ratatoskr_sites_contracts::PageTitle
+impl core::marker::Forget for ratatoskr_sites_contracts::PublicationId
+impl core::marker::Forget for ratatoskr_sites_contracts::Release
+impl core::marker::Forget for ratatoskr_sites_contracts::ReleaseAsset
+impl core::marker::Forget for ratatoskr_sites_contracts::ReleaseBuildRequested
+impl core::marker::Forget for ratatoskr_sites_contracts::ReleaseNotice
+impl core::marker::Forget for ratatoskr_sites_contracts::ReleasePage
+impl core::marker::Forget for ratatoskr_sites_contracts::ReleasePublished
+impl core::marker::Forget for ratatoskr_sites_contracts::RepositoryName
+impl core::marker::Forget for ratatoskr_sites_contracts::SiteApprovalChanged
+impl core::marker::Forget for ratatoskr_sites_contracts::SiteCapability
+impl core::marker::Forget for ratatoskr_sites_contracts::SiteEvent
+impl core::marker::Forget for ratatoskr_sites_contracts::SiteId
+impl core::marker::Forget for ratatoskr_sites_contracts::SiteManifest
+impl core::marker::Forget for ratatoskr_sites_contracts::SitesContractError
+impl core::marker::Forget for ratatoskr_sites_contracts::Slug
+impl core::marker::Forget for ratatoskr_sites_contracts::SourceRef
+impl core::marker::Forget for ratatoskr_sites_contracts::TableAlign
 impl core::marker::Freeze for ratatoskr_sites_contracts::Anchor
 impl core::marker::Freeze for ratatoskr_sites_contracts::ApprovalState
 impl core::marker::Freeze for ratatoskr_sites_contracts::AssetRef
@@ -345,6 +392,53 @@ impl core::marker::Freeze for ratatoskr_sites_contracts::SitesContractError
 impl core::marker::Freeze for ratatoskr_sites_contracts::Slug
 impl core::marker::Freeze for ratatoskr_sites_contracts::SourceRef
 impl core::marker::Freeze for ratatoskr_sites_contracts::TableAlign
+impl core::marker::Move for ratatoskr_sites_contracts::Anchor
+impl core::marker::Move for ratatoskr_sites_contracts::ApprovalState
+impl core::marker::Move for ratatoskr_sites_contracts::AssetRef
+impl core::marker::Move for ratatoskr_sites_contracts::BundleFile
+impl core::marker::Move for ratatoskr_sites_contracts::BundleManifest
+impl core::marker::Move for ratatoskr_sites_contracts::BundlePath
+impl core::marker::Move for ratatoskr_sites_contracts::CalloutFold
+impl core::marker::Move for ratatoskr_sites_contracts::CalloutKind
+impl core::marker::Move for ratatoskr_sites_contracts::CommitSha
+impl core::marker::Move for ratatoskr_sites_contracts::DeployActivated
+impl core::marker::Move for ratatoskr_sites_contracts::DeployRequest
+impl core::marker::Move for ratatoskr_sites_contracts::DeployStored
+impl core::marker::Move for ratatoskr_sites_contracts::DraftChanged
+impl core::marker::Move for ratatoskr_sites_contracts::DraftNotice
+impl core::marker::Move for ratatoskr_sites_contracts::EditCompletedNotice
+impl core::marker::Move for ratatoskr_sites_contracts::EditConflictedNotice
+impl core::marker::Move for ratatoskr_sites_contracts::EmbedTarget
+impl core::marker::Move for ratatoskr_sites_contracts::FrontmatterKey
+impl core::marker::Move for ratatoskr_sites_contracts::GitHubRepositoryBinding
+impl core::marker::Move for ratatoskr_sites_contracts::GitHubRepositoryId
+impl core::marker::Move for ratatoskr_sites_contracts::GitHubRepositoryName
+impl core::marker::Move for ratatoskr_sites_contracts::Hostname
+impl core::marker::Move for ratatoskr_sites_contracts::ImageUrl
+impl core::marker::Move for ratatoskr_sites_contracts::LinkUrl
+impl core::marker::Move for ratatoskr_sites_contracts::NavigationEntry
+impl core::marker::Move for ratatoskr_sites_contracts::Page
+impl core::marker::Move for ratatoskr_sites_contracts::PageNode
+impl core::marker::Move for ratatoskr_sites_contracts::PageRoot
+impl core::marker::Move for ratatoskr_sites_contracts::PageRootType
+impl core::marker::Move for ratatoskr_sites_contracts::PageTitle
+impl core::marker::Move for ratatoskr_sites_contracts::PublicationId
+impl core::marker::Move for ratatoskr_sites_contracts::Release
+impl core::marker::Move for ratatoskr_sites_contracts::ReleaseAsset
+impl core::marker::Move for ratatoskr_sites_contracts::ReleaseBuildRequested
+impl core::marker::Move for ratatoskr_sites_contracts::ReleaseNotice
+impl core::marker::Move for ratatoskr_sites_contracts::ReleasePage
+impl core::marker::Move for ratatoskr_sites_contracts::ReleasePublished
+impl core::marker::Move for ratatoskr_sites_contracts::RepositoryName
+impl core::marker::Move for ratatoskr_sites_contracts::SiteApprovalChanged
+impl core::marker::Move for ratatoskr_sites_contracts::SiteCapability
+impl core::marker::Move for ratatoskr_sites_contracts::SiteEvent
+impl core::marker::Move for ratatoskr_sites_contracts::SiteId
+impl core::marker::Move for ratatoskr_sites_contracts::SiteManifest
+impl core::marker::Move for ratatoskr_sites_contracts::SitesContractError
+impl core::marker::Move for ratatoskr_sites_contracts::Slug
+impl core::marker::Move for ratatoskr_sites_contracts::SourceRef
+impl core::marker::Move for ratatoskr_sites_contracts::TableAlign
 impl core::marker::Send for ratatoskr_sites_contracts::Anchor
 impl core::marker::Send for ratatoskr_sites_contracts::ApprovalState
 impl core::marker::Send for ratatoskr_sites_contracts::AssetRef
@@ -1464,11 +1558,11 @@ pub fn ratatoskr_sites_contracts::Anchor::__clone_box(&self, dyn_clone::sealed::
 pub fn ratatoskr_sites_contracts::Anchor::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::Anchor::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::Anchor::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::Anchor::clone(&self) -> ratatoskr_sites_contracts::Anchor
+pub fn ratatoskr_sites_contracts::Anchor::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::Anchor::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::Anchor::cmp(&self, &ratatoskr_sites_contracts::Anchor) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::Anchor::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::Anchor::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::Anchor::eq(&self, &ratatoskr_sites_contracts::Anchor) -> bool
+pub fn ratatoskr_sites_contracts::Anchor::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::Anchor::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::Anchor::from(T) -> T
 pub fn ratatoskr_sites_contracts::Anchor::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1476,45 +1570,45 @@ pub fn ratatoskr_sites_contracts::Anchor::hash<__H: core::hash::Hasher>(&self, &
 pub fn ratatoskr_sites_contracts::Anchor::into(self) -> U
 pub fn ratatoskr_sites_contracts::Anchor::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::Anchor::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::Anchor::partial_cmp(&self, &ratatoskr_sites_contracts::Anchor) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::Anchor::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::Anchor::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Anchor::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Anchor::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::Anchor::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::Anchor::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::Anchor::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::Anchor::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::Anchor::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::Anchor::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::Anchor::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::ApprovalState::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::ApprovalState::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ApprovalState::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ApprovalState::clone(&self) -> ratatoskr_sites_contracts::ApprovalState
+pub fn ratatoskr_sites_contracts::ApprovalState::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ApprovalState::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::ApprovalState::cmp(&self, &ratatoskr_sites_contracts::ApprovalState) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::ApprovalState::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::ApprovalState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ApprovalState::eq(&self, &ratatoskr_sites_contracts::ApprovalState) -> bool
+pub fn ratatoskr_sites_contracts::ApprovalState::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ApprovalState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ApprovalState::from(T) -> T
 pub fn ratatoskr_sites_contracts::ApprovalState::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_sites_contracts::ApprovalState::inline_schema() -> bool
 pub fn ratatoskr_sites_contracts::ApprovalState::into(self) -> U
 pub fn ratatoskr_sites_contracts::ApprovalState::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_sites_contracts::ApprovalState::partial_cmp(&self, &ratatoskr_sites_contracts::ApprovalState) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::ApprovalState::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::ApprovalState::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ApprovalState::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ApprovalState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ApprovalState::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::ApprovalState::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ApprovalState::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ApprovalState::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ApprovalState::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::AssetRef::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::AssetRef::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::AssetRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::AssetRef::clone(&self) -> ratatoskr_sites_contracts::AssetRef
+pub fn ratatoskr_sites_contracts::AssetRef::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::AssetRef::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::AssetRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::AssetRef::eq(&self, &ratatoskr_sites_contracts::AssetRef) -> bool
+pub fn ratatoskr_sites_contracts::AssetRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::AssetRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::AssetRef::from(T) -> T
 pub fn ratatoskr_sites_contracts::AssetRef::inline_schema() -> bool
@@ -1524,16 +1618,16 @@ pub fn ratatoskr_sites_contracts::AssetRef::schema_id() -> alloc::borrow::Cow<'s
 pub fn ratatoskr_sites_contracts::AssetRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::AssetRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::AssetRef::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::AssetRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::AssetRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::AssetRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::AssetRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::BundleFile::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::BundleFile::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::BundleFile::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::BundleFile::clone(&self) -> ratatoskr_sites_contracts::BundleFile
+pub fn ratatoskr_sites_contracts::BundleFile::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::BundleFile::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::BundleFile::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::BundleFile::eq(&self, &ratatoskr_sites_contracts::BundleFile) -> bool
+pub fn ratatoskr_sites_contracts::BundleFile::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::BundleFile::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::BundleFile::from(T) -> T
 pub fn ratatoskr_sites_contracts::BundleFile::inline_schema() -> bool
@@ -1543,16 +1637,16 @@ pub fn ratatoskr_sites_contracts::BundleFile::schema_id() -> alloc::borrow::Cow<
 pub fn ratatoskr_sites_contracts::BundleFile::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::BundleFile::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::BundleFile::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::BundleFile::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::BundleFile::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::BundleFile::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::BundleFile::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::BundleManifest::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::BundleManifest::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::BundleManifest::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::BundleManifest::clone(&self) -> ratatoskr_sites_contracts::BundleManifest
+pub fn ratatoskr_sites_contracts::BundleManifest::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::BundleManifest::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::BundleManifest::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::BundleManifest::eq(&self, &ratatoskr_sites_contracts::BundleManifest) -> bool
+pub fn ratatoskr_sites_contracts::BundleManifest::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::BundleManifest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::BundleManifest::from(T) -> T
 pub fn ratatoskr_sites_contracts::BundleManifest::inline_schema() -> bool
@@ -1562,7 +1656,7 @@ pub fn ratatoskr_sites_contracts::BundleManifest::schema_id() -> alloc::borrow::
 pub fn ratatoskr_sites_contracts::BundleManifest::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::BundleManifest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::BundleManifest::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::BundleManifest::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::BundleManifest::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::BundleManifest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::BundleManifest::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::BundleManifest::validate(&self) -> core::result::Result<(), ratatoskr_sites_contracts::SitesContractError>
@@ -1570,11 +1664,11 @@ pub fn ratatoskr_sites_contracts::BundlePath::__clone_box(&self, dyn_clone::seal
 pub fn ratatoskr_sites_contracts::BundlePath::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::BundlePath::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::BundlePath::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::BundlePath::clone(&self) -> ratatoskr_sites_contracts::BundlePath
+pub fn ratatoskr_sites_contracts::BundlePath::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::BundlePath::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::BundlePath::cmp(&self, &ratatoskr_sites_contracts::BundlePath) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::BundlePath::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::BundlePath::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::BundlePath::eq(&self, &ratatoskr_sites_contracts::BundlePath) -> bool
+pub fn ratatoskr_sites_contracts::BundlePath::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::BundlePath::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::BundlePath::from(T) -> T
 pub fn ratatoskr_sites_contracts::BundlePath::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1582,23 +1676,23 @@ pub fn ratatoskr_sites_contracts::BundlePath::hash<__H: core::hash::Hasher>(&sel
 pub fn ratatoskr_sites_contracts::BundlePath::into(self) -> U
 pub fn ratatoskr_sites_contracts::BundlePath::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::BundlePath::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::BundlePath::partial_cmp(&self, &ratatoskr_sites_contracts::BundlePath) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::BundlePath::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::BundlePath::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::BundlePath::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::BundlePath::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::BundlePath::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::BundlePath::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::BundlePath::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::BundlePath::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::BundlePath::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::BundlePath::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::BundlePath::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::CalloutFold::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::CalloutFold::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::CalloutFold::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::CalloutFold::clone(&self) -> ratatoskr_sites_contracts::CalloutFold
+pub fn ratatoskr_sites_contracts::CalloutFold::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::CalloutFold::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::CalloutFold::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::CalloutFold::eq(&self, &ratatoskr_sites_contracts::CalloutFold) -> bool
+pub fn ratatoskr_sites_contracts::CalloutFold::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::CalloutFold::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::CalloutFold::from(T) -> T
 pub fn ratatoskr_sites_contracts::CalloutFold::inline_schema() -> bool
@@ -1608,18 +1702,18 @@ pub fn ratatoskr_sites_contracts::CalloutFold::schema_id() -> alloc::borrow::Cow
 pub fn ratatoskr_sites_contracts::CalloutFold::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::CalloutFold::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::CalloutFold::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::CalloutFold::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::CalloutFold::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::CalloutFold::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::CalloutFold::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::CalloutKind::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::CalloutKind::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::CalloutKind::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::CalloutKind::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::CalloutKind::clone(&self) -> ratatoskr_sites_contracts::CalloutKind
+pub fn ratatoskr_sites_contracts::CalloutKind::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::CalloutKind::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::CalloutKind::cmp(&self, &ratatoskr_sites_contracts::CalloutKind) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::CalloutKind::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::CalloutKind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::CalloutKind::eq(&self, &ratatoskr_sites_contracts::CalloutKind) -> bool
+pub fn ratatoskr_sites_contracts::CalloutKind::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::CalloutKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::CalloutKind::from(T) -> T
 pub fn ratatoskr_sites_contracts::CalloutKind::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1627,13 +1721,13 @@ pub fn ratatoskr_sites_contracts::CalloutKind::hash<__H: core::hash::Hasher>(&se
 pub fn ratatoskr_sites_contracts::CalloutKind::into(self) -> U
 pub fn ratatoskr_sites_contracts::CalloutKind::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::CalloutKind::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::CalloutKind::partial_cmp(&self, &ratatoskr_sites_contracts::CalloutKind) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::CalloutKind::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::CalloutKind::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::CalloutKind::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::CalloutKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::CalloutKind::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::CalloutKind::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::CalloutKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::CalloutKind::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::CalloutKind::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::CalloutKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::CalloutKind::type_id(&self) -> core::any::TypeId
@@ -1641,11 +1735,11 @@ pub fn ratatoskr_sites_contracts::CommitSha::__clone_box(&self, dyn_clone::seale
 pub fn ratatoskr_sites_contracts::CommitSha::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::CommitSha::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::CommitSha::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::CommitSha::clone(&self) -> ratatoskr_sites_contracts::CommitSha
+pub fn ratatoskr_sites_contracts::CommitSha::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::CommitSha::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::CommitSha::cmp(&self, &ratatoskr_sites_contracts::CommitSha) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::CommitSha::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::CommitSha::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::CommitSha::eq(&self, &ratatoskr_sites_contracts::CommitSha) -> bool
+pub fn ratatoskr_sites_contracts::CommitSha::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::CommitSha::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::CommitSha::from(T) -> T
 pub fn ratatoskr_sites_contracts::CommitSha::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1653,23 +1747,23 @@ pub fn ratatoskr_sites_contracts::CommitSha::hash<__H: core::hash::Hasher>(&self
 pub fn ratatoskr_sites_contracts::CommitSha::into(self) -> U
 pub fn ratatoskr_sites_contracts::CommitSha::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::CommitSha::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::CommitSha::partial_cmp(&self, &ratatoskr_sites_contracts::CommitSha) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::CommitSha::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::CommitSha::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::CommitSha::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::CommitSha::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::CommitSha::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::CommitSha::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::CommitSha::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::CommitSha::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::CommitSha::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::CommitSha::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::CommitSha::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::DeployActivated::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::DeployActivated::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::DeployActivated::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::DeployActivated::clone(&self) -> ratatoskr_sites_contracts::DeployActivated
+pub fn ratatoskr_sites_contracts::DeployActivated::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::DeployActivated::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::DeployActivated::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::DeployActivated::eq(&self, &ratatoskr_sites_contracts::DeployActivated) -> bool
+pub fn ratatoskr_sites_contracts::DeployActivated::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::DeployActivated::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::DeployActivated::from(T) -> T
 pub fn ratatoskr_sites_contracts::DeployActivated::inline_schema() -> bool
@@ -1679,16 +1773,16 @@ pub fn ratatoskr_sites_contracts::DeployActivated::schema_id() -> alloc::borrow:
 pub fn ratatoskr_sites_contracts::DeployActivated::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::DeployActivated::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::DeployActivated::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::DeployActivated::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::DeployActivated::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::DeployActivated::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::DeployActivated::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::DeployRequest::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::DeployRequest::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::DeployRequest::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::DeployRequest::clone(&self) -> ratatoskr_sites_contracts::DeployRequest
+pub fn ratatoskr_sites_contracts::DeployRequest::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::DeployRequest::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::DeployRequest::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::DeployRequest::eq(&self, &ratatoskr_sites_contracts::DeployRequest) -> bool
+pub fn ratatoskr_sites_contracts::DeployRequest::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::DeployRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::DeployRequest::from(T) -> T
 pub fn ratatoskr_sites_contracts::DeployRequest::inline_schema() -> bool
@@ -1698,16 +1792,16 @@ pub fn ratatoskr_sites_contracts::DeployRequest::schema_id() -> alloc::borrow::C
 pub fn ratatoskr_sites_contracts::DeployRequest::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::DeployRequest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::DeployRequest::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::DeployRequest::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::DeployRequest::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::DeployRequest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::DeployRequest::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::DeployStored::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::DeployStored::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::DeployStored::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::DeployStored::clone(&self) -> ratatoskr_sites_contracts::DeployStored
+pub fn ratatoskr_sites_contracts::DeployStored::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::DeployStored::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::DeployStored::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::DeployStored::eq(&self, &ratatoskr_sites_contracts::DeployStored) -> bool
+pub fn ratatoskr_sites_contracts::DeployStored::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::DeployStored::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::DeployStored::from(T) -> T
 pub fn ratatoskr_sites_contracts::DeployStored::inline_schema() -> bool
@@ -1717,16 +1811,16 @@ pub fn ratatoskr_sites_contracts::DeployStored::schema_id() -> alloc::borrow::Co
 pub fn ratatoskr_sites_contracts::DeployStored::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::DeployStored::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::DeployStored::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::DeployStored::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::DeployStored::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::DeployStored::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::DeployStored::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::DraftChanged::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::DraftChanged::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::DraftChanged::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::DraftChanged::clone(&self) -> ratatoskr_sites_contracts::DraftChanged
+pub fn ratatoskr_sites_contracts::DraftChanged::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::DraftChanged::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::DraftChanged::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::DraftChanged::eq(&self, &ratatoskr_sites_contracts::DraftChanged) -> bool
+pub fn ratatoskr_sites_contracts::DraftChanged::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::DraftChanged::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::DraftChanged::from(T) -> T
 pub fn ratatoskr_sites_contracts::DraftChanged::inline_schema() -> bool
@@ -1736,16 +1830,16 @@ pub fn ratatoskr_sites_contracts::DraftChanged::schema_id() -> alloc::borrow::Co
 pub fn ratatoskr_sites_contracts::DraftChanged::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::DraftChanged::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::DraftChanged::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::DraftChanged::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::DraftChanged::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::DraftChanged::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::DraftChanged::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::DraftNotice::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::DraftNotice::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::DraftNotice::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::DraftNotice::clone(&self) -> ratatoskr_sites_contracts::DraftNotice
+pub fn ratatoskr_sites_contracts::DraftNotice::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::DraftNotice::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::DraftNotice::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::DraftNotice::eq(&self, &ratatoskr_sites_contracts::DraftNotice) -> bool
+pub fn ratatoskr_sites_contracts::DraftNotice::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::DraftNotice::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::DraftNotice::from(T) -> T
 pub fn ratatoskr_sites_contracts::DraftNotice::inline_schema() -> bool
@@ -1755,16 +1849,16 @@ pub fn ratatoskr_sites_contracts::DraftNotice::schema_id() -> alloc::borrow::Cow
 pub fn ratatoskr_sites_contracts::DraftNotice::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::DraftNotice::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::DraftNotice::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::DraftNotice::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::DraftNotice::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::DraftNotice::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::DraftNotice::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::EditCompletedNotice::clone(&self) -> ratatoskr_sites_contracts::EditCompletedNotice
+pub fn ratatoskr_sites_contracts::EditCompletedNotice::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::EditCompletedNotice::eq(&self, &ratatoskr_sites_contracts::EditCompletedNotice) -> bool
+pub fn ratatoskr_sites_contracts::EditCompletedNotice::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::from(T) -> T
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::inline_schema() -> bool
@@ -1774,16 +1868,16 @@ pub fn ratatoskr_sites_contracts::EditCompletedNotice::schema_id() -> alloc::bor
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::EditCompletedNotice::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::EditCompletedNotice::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::EditCompletedNotice::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::EditConflictedNotice::clone(&self) -> ratatoskr_sites_contracts::EditConflictedNotice
+pub fn ratatoskr_sites_contracts::EditConflictedNotice::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::EditConflictedNotice::eq(&self, &ratatoskr_sites_contracts::EditConflictedNotice) -> bool
+pub fn ratatoskr_sites_contracts::EditConflictedNotice::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::from(T) -> T
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::inline_schema() -> bool
@@ -1793,16 +1887,16 @@ pub fn ratatoskr_sites_contracts::EditConflictedNotice::schema_id() -> alloc::bo
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::EditConflictedNotice::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::EditConflictedNotice::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::EditConflictedNotice::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::EmbedTarget::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::EmbedTarget::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::EmbedTarget::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::EmbedTarget::clone(&self) -> ratatoskr_sites_contracts::EmbedTarget
+pub fn ratatoskr_sites_contracts::EmbedTarget::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::EmbedTarget::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::EmbedTarget::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::EmbedTarget::eq(&self, &ratatoskr_sites_contracts::EmbedTarget) -> bool
+pub fn ratatoskr_sites_contracts::EmbedTarget::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::EmbedTarget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::EmbedTarget::from(T) -> T
 pub fn ratatoskr_sites_contracts::EmbedTarget::inline_schema() -> bool
@@ -1812,18 +1906,18 @@ pub fn ratatoskr_sites_contracts::EmbedTarget::schema_id() -> alloc::borrow::Cow
 pub fn ratatoskr_sites_contracts::EmbedTarget::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::EmbedTarget::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::EmbedTarget::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::EmbedTarget::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::EmbedTarget::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::EmbedTarget::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::EmbedTarget::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::FrontmatterKey::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::FrontmatterKey::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::FrontmatterKey::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::FrontmatterKey::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::FrontmatterKey::clone(&self) -> ratatoskr_sites_contracts::FrontmatterKey
+pub fn ratatoskr_sites_contracts::FrontmatterKey::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::FrontmatterKey::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::FrontmatterKey::cmp(&self, &ratatoskr_sites_contracts::FrontmatterKey) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::FrontmatterKey::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::FrontmatterKey::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::FrontmatterKey::eq(&self, &ratatoskr_sites_contracts::FrontmatterKey) -> bool
+pub fn ratatoskr_sites_contracts::FrontmatterKey::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::FrontmatterKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::FrontmatterKey::from(T) -> T
 pub fn ratatoskr_sites_contracts::FrontmatterKey::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1831,23 +1925,23 @@ pub fn ratatoskr_sites_contracts::FrontmatterKey::hash<__H: core::hash::Hasher>(
 pub fn ratatoskr_sites_contracts::FrontmatterKey::into(self) -> U
 pub fn ratatoskr_sites_contracts::FrontmatterKey::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::FrontmatterKey::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::FrontmatterKey::partial_cmp(&self, &ratatoskr_sites_contracts::FrontmatterKey) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::FrontmatterKey::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::FrontmatterKey::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::FrontmatterKey::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::FrontmatterKey::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::FrontmatterKey::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::FrontmatterKey::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::FrontmatterKey::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::FrontmatterKey::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::FrontmatterKey::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::FrontmatterKey::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::FrontmatterKey::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::clone(&self) -> ratatoskr_sites_contracts::GitHubRepositoryBinding
+pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::eq(&self, &ratatoskr_sites_contracts::GitHubRepositoryBinding) -> bool
+pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::from(T) -> T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::inline_schema() -> bool
@@ -1857,18 +1951,18 @@ pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::schema_id() -> alloc:
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryBinding::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::GitHubRepositoryId::clone(&self) -> ratatoskr_sites_contracts::GitHubRepositoryId
+pub fn ratatoskr_sites_contracts::GitHubRepositoryId::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::GitHubRepositoryId::cmp(&self, &ratatoskr_sites_contracts::GitHubRepositoryId) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::GitHubRepositoryId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::GitHubRepositoryId::eq(&self, &ratatoskr_sites_contracts::GitHubRepositoryId) -> bool
+pub fn ratatoskr_sites_contracts::GitHubRepositoryId::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::from(T) -> T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1876,13 +1970,13 @@ pub fn ratatoskr_sites_contracts::GitHubRepositoryId::hash<__H: core::hash::Hash
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::into(self) -> U
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::GitHubRepositoryId::partial_cmp(&self, &ratatoskr_sites_contracts::GitHubRepositoryId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::GitHubRepositoryId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::GitHubRepositoryId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::GitHubRepositoryId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryId::type_id(&self) -> core::any::TypeId
@@ -1890,11 +1984,11 @@ pub fn ratatoskr_sites_contracts::GitHubRepositoryName::__clone_box(&self, dyn_c
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::GitHubRepositoryName::clone(&self) -> ratatoskr_sites_contracts::GitHubRepositoryName
+pub fn ratatoskr_sites_contracts::GitHubRepositoryName::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::GitHubRepositoryName::cmp(&self, &ratatoskr_sites_contracts::GitHubRepositoryName) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::GitHubRepositoryName::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::GitHubRepositoryName::eq(&self, &ratatoskr_sites_contracts::GitHubRepositoryName) -> bool
+pub fn ratatoskr_sites_contracts::GitHubRepositoryName::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::from(T) -> T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1902,13 +1996,13 @@ pub fn ratatoskr_sites_contracts::GitHubRepositoryName::hash<__H: core::hash::Ha
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::into(self) -> U
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::GitHubRepositoryName::partial_cmp(&self, &ratatoskr_sites_contracts::GitHubRepositoryName) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::GitHubRepositoryName::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::GitHubRepositoryName::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::GitHubRepositoryName::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::GitHubRepositoryName::type_id(&self) -> core::any::TypeId
@@ -1916,11 +2010,11 @@ pub fn ratatoskr_sites_contracts::Hostname::__clone_box(&self, dyn_clone::sealed
 pub fn ratatoskr_sites_contracts::Hostname::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::Hostname::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::Hostname::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::Hostname::clone(&self) -> ratatoskr_sites_contracts::Hostname
+pub fn ratatoskr_sites_contracts::Hostname::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::Hostname::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::Hostname::cmp(&self, &ratatoskr_sites_contracts::Hostname) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::Hostname::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::Hostname::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::Hostname::eq(&self, &ratatoskr_sites_contracts::Hostname) -> bool
+pub fn ratatoskr_sites_contracts::Hostname::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::Hostname::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::Hostname::from(T) -> T
 pub fn ratatoskr_sites_contracts::Hostname::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1928,13 +2022,13 @@ pub fn ratatoskr_sites_contracts::Hostname::hash<__H: core::hash::Hasher>(&self,
 pub fn ratatoskr_sites_contracts::Hostname::into(self) -> U
 pub fn ratatoskr_sites_contracts::Hostname::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::Hostname::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::Hostname::partial_cmp(&self, &ratatoskr_sites_contracts::Hostname) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::Hostname::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::Hostname::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Hostname::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Hostname::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::Hostname::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::Hostname::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::Hostname::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::Hostname::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::Hostname::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::Hostname::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::Hostname::type_id(&self) -> core::any::TypeId
@@ -1942,11 +2036,11 @@ pub fn ratatoskr_sites_contracts::ImageUrl::__clone_box(&self, dyn_clone::sealed
 pub fn ratatoskr_sites_contracts::ImageUrl::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::ImageUrl::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ImageUrl::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ImageUrl::clone(&self) -> ratatoskr_sites_contracts::ImageUrl
+pub fn ratatoskr_sites_contracts::ImageUrl::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ImageUrl::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::ImageUrl::cmp(&self, &ratatoskr_sites_contracts::ImageUrl) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::ImageUrl::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::ImageUrl::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ImageUrl::eq(&self, &ratatoskr_sites_contracts::ImageUrl) -> bool
+pub fn ratatoskr_sites_contracts::ImageUrl::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ImageUrl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ImageUrl::from(T) -> T
 pub fn ratatoskr_sites_contracts::ImageUrl::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1954,13 +2048,13 @@ pub fn ratatoskr_sites_contracts::ImageUrl::hash<__H: core::hash::Hasher>(&self,
 pub fn ratatoskr_sites_contracts::ImageUrl::into(self) -> U
 pub fn ratatoskr_sites_contracts::ImageUrl::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::ImageUrl::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::ImageUrl::partial_cmp(&self, &ratatoskr_sites_contracts::ImageUrl) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::ImageUrl::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::ImageUrl::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ImageUrl::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ImageUrl::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ImageUrl::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::ImageUrl::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::ImageUrl::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ImageUrl::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ImageUrl::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::ImageUrl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ImageUrl::type_id(&self) -> core::any::TypeId
@@ -1968,11 +2062,11 @@ pub fn ratatoskr_sites_contracts::LinkUrl::__clone_box(&self, dyn_clone::sealed:
 pub fn ratatoskr_sites_contracts::LinkUrl::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::LinkUrl::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::LinkUrl::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::LinkUrl::clone(&self) -> ratatoskr_sites_contracts::LinkUrl
+pub fn ratatoskr_sites_contracts::LinkUrl::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::LinkUrl::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::LinkUrl::cmp(&self, &ratatoskr_sites_contracts::LinkUrl) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::LinkUrl::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::LinkUrl::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::LinkUrl::eq(&self, &ratatoskr_sites_contracts::LinkUrl) -> bool
+pub fn ratatoskr_sites_contracts::LinkUrl::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::LinkUrl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::LinkUrl::from(T) -> T
 pub fn ratatoskr_sites_contracts::LinkUrl::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1980,23 +2074,23 @@ pub fn ratatoskr_sites_contracts::LinkUrl::hash<__H: core::hash::Hasher>(&self, 
 pub fn ratatoskr_sites_contracts::LinkUrl::into(self) -> U
 pub fn ratatoskr_sites_contracts::LinkUrl::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::LinkUrl::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::LinkUrl::partial_cmp(&self, &ratatoskr_sites_contracts::LinkUrl) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::LinkUrl::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::LinkUrl::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::LinkUrl::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::LinkUrl::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::LinkUrl::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::LinkUrl::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::LinkUrl::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::LinkUrl::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::LinkUrl::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::LinkUrl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::LinkUrl::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::NavigationEntry::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::NavigationEntry::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::NavigationEntry::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::NavigationEntry::clone(&self) -> ratatoskr_sites_contracts::NavigationEntry
+pub fn ratatoskr_sites_contracts::NavigationEntry::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::NavigationEntry::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::NavigationEntry::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::NavigationEntry::eq(&self, &ratatoskr_sites_contracts::NavigationEntry) -> bool
+pub fn ratatoskr_sites_contracts::NavigationEntry::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::NavigationEntry::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::NavigationEntry::from(T) -> T
 pub fn ratatoskr_sites_contracts::NavigationEntry::inline_schema() -> bool
@@ -2006,16 +2100,16 @@ pub fn ratatoskr_sites_contracts::NavigationEntry::schema_id() -> alloc::borrow:
 pub fn ratatoskr_sites_contracts::NavigationEntry::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::NavigationEntry::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::NavigationEntry::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::NavigationEntry::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::NavigationEntry::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::NavigationEntry::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::NavigationEntry::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::Page::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::Page::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::Page::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::Page::clone(&self) -> ratatoskr_sites_contracts::Page
+pub fn ratatoskr_sites_contracts::Page::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::Page::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::Page::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::Page::eq(&self, &ratatoskr_sites_contracts::Page) -> bool
+pub fn ratatoskr_sites_contracts::Page::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::Page::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::Page::from(T) -> T
 pub fn ratatoskr_sites_contracts::Page::inline_schema() -> bool
@@ -2025,17 +2119,17 @@ pub fn ratatoskr_sites_contracts::Page::schema_id() -> alloc::borrow::Cow<'stati
 pub fn ratatoskr_sites_contracts::Page::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Page::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::Page::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::Page::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::Page::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::Page::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::Page::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::Page::validate(&self) -> core::result::Result<(), ratatoskr_sites_contracts::SitesContractError>
 pub fn ratatoskr_sites_contracts::PageNode::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::PageNode::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::PageNode::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::PageNode::clone(&self) -> ratatoskr_sites_contracts::PageNode
+pub fn ratatoskr_sites_contracts::PageNode::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::PageNode::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::PageNode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::PageNode::eq(&self, &ratatoskr_sites_contracts::PageNode) -> bool
+pub fn ratatoskr_sites_contracts::PageNode::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::PageNode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::PageNode::from(T) -> T
 pub fn ratatoskr_sites_contracts::PageNode::inline_schema() -> bool
@@ -2045,16 +2139,16 @@ pub fn ratatoskr_sites_contracts::PageNode::schema_id() -> alloc::borrow::Cow<'s
 pub fn ratatoskr_sites_contracts::PageNode::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PageNode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::PageNode::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::PageNode::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::PageNode::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::PageNode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::PageNode::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::PageRoot::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::PageRoot::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::PageRoot::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::PageRoot::clone(&self) -> ratatoskr_sites_contracts::PageRoot
+pub fn ratatoskr_sites_contracts::PageRoot::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::PageRoot::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::PageRoot::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::PageRoot::eq(&self, &ratatoskr_sites_contracts::PageRoot) -> bool
+pub fn ratatoskr_sites_contracts::PageRoot::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::PageRoot::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::PageRoot::from(T) -> T
 pub fn ratatoskr_sites_contracts::PageRoot::inline_schema() -> bool
@@ -2064,16 +2158,16 @@ pub fn ratatoskr_sites_contracts::PageRoot::schema_id() -> alloc::borrow::Cow<'s
 pub fn ratatoskr_sites_contracts::PageRoot::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PageRoot::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::PageRoot::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::PageRoot::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::PageRoot::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::PageRoot::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::PageRoot::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::PageRootType::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::PageRootType::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::PageRootType::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::PageRootType::clone(&self) -> ratatoskr_sites_contracts::PageRootType
+pub fn ratatoskr_sites_contracts::PageRootType::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::PageRootType::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::PageRootType::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::PageRootType::eq(&self, &ratatoskr_sites_contracts::PageRootType) -> bool
+pub fn ratatoskr_sites_contracts::PageRootType::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::PageRootType::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::PageRootType::from(T) -> T
 pub fn ratatoskr_sites_contracts::PageRootType::inline_schema() -> bool
@@ -2083,18 +2177,18 @@ pub fn ratatoskr_sites_contracts::PageRootType::schema_id() -> alloc::borrow::Co
 pub fn ratatoskr_sites_contracts::PageRootType::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PageRootType::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::PageRootType::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::PageRootType::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::PageRootType::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::PageRootType::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::PageRootType::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::PageTitle::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::PageTitle::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::PageTitle::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::PageTitle::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::PageTitle::clone(&self) -> ratatoskr_sites_contracts::PageTitle
+pub fn ratatoskr_sites_contracts::PageTitle::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::PageTitle::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::PageTitle::cmp(&self, &ratatoskr_sites_contracts::PageTitle) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::PageTitle::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::PageTitle::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::PageTitle::eq(&self, &ratatoskr_sites_contracts::PageTitle) -> bool
+pub fn ratatoskr_sites_contracts::PageTitle::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::PageTitle::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::PageTitle::from(T) -> T
 pub fn ratatoskr_sites_contracts::PageTitle::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -2102,13 +2196,13 @@ pub fn ratatoskr_sites_contracts::PageTitle::hash<__H: core::hash::Hasher>(&self
 pub fn ratatoskr_sites_contracts::PageTitle::into(self) -> U
 pub fn ratatoskr_sites_contracts::PageTitle::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::PageTitle::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::PageTitle::partial_cmp(&self, &ratatoskr_sites_contracts::PageTitle) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::PageTitle::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::PageTitle::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PageTitle::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PageTitle::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::PageTitle::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::PageTitle::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::PageTitle::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::PageTitle::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::PageTitle::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::PageTitle::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::PageTitle::type_id(&self) -> core::any::TypeId
@@ -2116,11 +2210,11 @@ pub fn ratatoskr_sites_contracts::PublicationId::__clone_box(&self, dyn_clone::s
 pub fn ratatoskr_sites_contracts::PublicationId::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::PublicationId::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::PublicationId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::PublicationId::clone(&self) -> ratatoskr_sites_contracts::PublicationId
+pub fn ratatoskr_sites_contracts::PublicationId::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::PublicationId::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::PublicationId::cmp(&self, &ratatoskr_sites_contracts::PublicationId) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::PublicationId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::PublicationId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::PublicationId::eq(&self, &ratatoskr_sites_contracts::PublicationId) -> bool
+pub fn ratatoskr_sites_contracts::PublicationId::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::PublicationId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::PublicationId::from(T) -> T
 pub fn ratatoskr_sites_contracts::PublicationId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -2128,23 +2222,23 @@ pub fn ratatoskr_sites_contracts::PublicationId::hash<__H: core::hash::Hasher>(&
 pub fn ratatoskr_sites_contracts::PublicationId::into(self) -> U
 pub fn ratatoskr_sites_contracts::PublicationId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::PublicationId::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::PublicationId::partial_cmp(&self, &ratatoskr_sites_contracts::PublicationId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::PublicationId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::PublicationId::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PublicationId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::PublicationId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::PublicationId::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::PublicationId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::PublicationId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::PublicationId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::PublicationId::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::PublicationId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::PublicationId::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::Release::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::Release::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::Release::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::Release::clone(&self) -> ratatoskr_sites_contracts::Release
+pub fn ratatoskr_sites_contracts::Release::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::Release::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::Release::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::Release::eq(&self, &ratatoskr_sites_contracts::Release) -> bool
+pub fn ratatoskr_sites_contracts::Release::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::Release::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::Release::from(T) -> T
 pub fn ratatoskr_sites_contracts::Release::inline_schema() -> bool
@@ -2154,17 +2248,17 @@ pub fn ratatoskr_sites_contracts::Release::schema_id() -> alloc::borrow::Cow<'st
 pub fn ratatoskr_sites_contracts::Release::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Release::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::Release::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::Release::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::Release::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::Release::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::Release::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::Release::validate(&self) -> core::result::Result<(), ratatoskr_sites_contracts::SitesContractError>
 pub fn ratatoskr_sites_contracts::ReleaseAsset::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::ReleaseAsset::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ReleaseAsset::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ReleaseAsset::clone(&self) -> ratatoskr_sites_contracts::ReleaseAsset
+pub fn ratatoskr_sites_contracts::ReleaseAsset::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ReleaseAsset::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::ReleaseAsset::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ReleaseAsset::eq(&self, &ratatoskr_sites_contracts::ReleaseAsset) -> bool
+pub fn ratatoskr_sites_contracts::ReleaseAsset::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ReleaseAsset::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ReleaseAsset::from(T) -> T
 pub fn ratatoskr_sites_contracts::ReleaseAsset::inline_schema() -> bool
@@ -2174,16 +2268,16 @@ pub fn ratatoskr_sites_contracts::ReleaseAsset::schema_id() -> alloc::borrow::Co
 pub fn ratatoskr_sites_contracts::ReleaseAsset::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ReleaseAsset::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ReleaseAsset::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::ReleaseAsset::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ReleaseAsset::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ReleaseAsset::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ReleaseAsset::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::clone(&self) -> ratatoskr_sites_contracts::ReleaseBuildRequested
+pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::eq(&self, &ratatoskr_sites_contracts::ReleaseBuildRequested) -> bool
+pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::from(T) -> T
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::inline_schema() -> bool
@@ -2193,16 +2287,16 @@ pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::schema_id() -> alloc::b
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ReleaseBuildRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::ReleaseNotice::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::ReleaseNotice::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ReleaseNotice::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ReleaseNotice::clone(&self) -> ratatoskr_sites_contracts::ReleaseNotice
+pub fn ratatoskr_sites_contracts::ReleaseNotice::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ReleaseNotice::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::ReleaseNotice::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ReleaseNotice::eq(&self, &ratatoskr_sites_contracts::ReleaseNotice) -> bool
+pub fn ratatoskr_sites_contracts::ReleaseNotice::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ReleaseNotice::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ReleaseNotice::from(T) -> T
 pub fn ratatoskr_sites_contracts::ReleaseNotice::inline_schema() -> bool
@@ -2212,16 +2306,16 @@ pub fn ratatoskr_sites_contracts::ReleaseNotice::schema_id() -> alloc::borrow::C
 pub fn ratatoskr_sites_contracts::ReleaseNotice::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ReleaseNotice::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ReleaseNotice::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::ReleaseNotice::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ReleaseNotice::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ReleaseNotice::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ReleaseNotice::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::ReleasePage::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::ReleasePage::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ReleasePage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ReleasePage::clone(&self) -> ratatoskr_sites_contracts::ReleasePage
+pub fn ratatoskr_sites_contracts::ReleasePage::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ReleasePage::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::ReleasePage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ReleasePage::eq(&self, &ratatoskr_sites_contracts::ReleasePage) -> bool
+pub fn ratatoskr_sites_contracts::ReleasePage::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ReleasePage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ReleasePage::from(T) -> T
 pub fn ratatoskr_sites_contracts::ReleasePage::inline_schema() -> bool
@@ -2231,16 +2325,16 @@ pub fn ratatoskr_sites_contracts::ReleasePage::schema_id() -> alloc::borrow::Cow
 pub fn ratatoskr_sites_contracts::ReleasePage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ReleasePage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ReleasePage::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::ReleasePage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ReleasePage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ReleasePage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ReleasePage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::ReleasePublished::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::ReleasePublished::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::ReleasePublished::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::ReleasePublished::clone(&self) -> ratatoskr_sites_contracts::ReleasePublished
+pub fn ratatoskr_sites_contracts::ReleasePublished::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::ReleasePublished::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::ReleasePublished::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::ReleasePublished::eq(&self, &ratatoskr_sites_contracts::ReleasePublished) -> bool
+pub fn ratatoskr_sites_contracts::ReleasePublished::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::ReleasePublished::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::ReleasePublished::from(T) -> T
 pub fn ratatoskr_sites_contracts::ReleasePublished::inline_schema() -> bool
@@ -2250,7 +2344,7 @@ pub fn ratatoskr_sites_contracts::ReleasePublished::schema_id() -> alloc::borrow
 pub fn ratatoskr_sites_contracts::ReleasePublished::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::ReleasePublished::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::ReleasePublished::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::ReleasePublished::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::ReleasePublished::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::ReleasePublished::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::ReleasePublished::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::ReleasePublished::validate(&self) -> core::result::Result<(), ratatoskr_sites_contracts::SitesContractError>
@@ -2258,11 +2352,11 @@ pub fn ratatoskr_sites_contracts::RepositoryName::__clone_box(&self, dyn_clone::
 pub fn ratatoskr_sites_contracts::RepositoryName::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::RepositoryName::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::RepositoryName::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::RepositoryName::clone(&self) -> ratatoskr_sites_contracts::RepositoryName
+pub fn ratatoskr_sites_contracts::RepositoryName::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::RepositoryName::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::RepositoryName::cmp(&self, &ratatoskr_sites_contracts::RepositoryName) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::RepositoryName::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::RepositoryName::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::RepositoryName::eq(&self, &ratatoskr_sites_contracts::RepositoryName) -> bool
+pub fn ratatoskr_sites_contracts::RepositoryName::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::RepositoryName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::RepositoryName::from(T) -> T
 pub fn ratatoskr_sites_contracts::RepositoryName::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -2270,23 +2364,23 @@ pub fn ratatoskr_sites_contracts::RepositoryName::hash<__H: core::hash::Hasher>(
 pub fn ratatoskr_sites_contracts::RepositoryName::into(self) -> U
 pub fn ratatoskr_sites_contracts::RepositoryName::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::RepositoryName::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::RepositoryName::partial_cmp(&self, &ratatoskr_sites_contracts::RepositoryName) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::RepositoryName::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::RepositoryName::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::RepositoryName::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::RepositoryName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::RepositoryName::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::RepositoryName::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::RepositoryName::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::RepositoryName::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::RepositoryName::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::RepositoryName::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::RepositoryName::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SiteApprovalChanged::clone(&self) -> ratatoskr_sites_contracts::SiteApprovalChanged
+pub fn ratatoskr_sites_contracts::SiteApprovalChanged::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::SiteApprovalChanged::eq(&self, &ratatoskr_sites_contracts::SiteApprovalChanged) -> bool
+pub fn ratatoskr_sites_contracts::SiteApprovalChanged::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::from(T) -> T
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::inline_schema() -> bool
@@ -2296,7 +2390,7 @@ pub fn ratatoskr_sites_contracts::SiteApprovalChanged::schema_id() -> alloc::bor
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::SiteApprovalChanged::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SiteApprovalChanged::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::SiteApprovalChanged::validate(&self) -> core::result::Result<(), ratatoskr_sites_contracts::SitesContractError>
@@ -2304,11 +2398,11 @@ pub fn ratatoskr_sites_contracts::SiteCapability::__clone_box(&self, dyn_clone::
 pub fn ratatoskr_sites_contracts::SiteCapability::as_str(self) -> &'static str
 pub fn ratatoskr_sites_contracts::SiteCapability::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SiteCapability::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SiteCapability::clone(&self) -> ratatoskr_sites_contracts::SiteCapability
+pub fn ratatoskr_sites_contracts::SiteCapability::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SiteCapability::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::SiteCapability::cmp(&self, &ratatoskr_sites_contracts::SiteCapability) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::SiteCapability::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::SiteCapability::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::SiteCapability::eq(&self, &ratatoskr_sites_contracts::SiteCapability) -> bool
+pub fn ratatoskr_sites_contracts::SiteCapability::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SiteCapability::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SiteCapability::from(T) -> T
 pub fn ratatoskr_sites_contracts::SiteCapability::hash<__H: core::hash::Hasher>(&self, &mut __H)
@@ -2316,21 +2410,21 @@ pub fn ratatoskr_sites_contracts::SiteCapability::inline_schema() -> bool
 pub fn ratatoskr_sites_contracts::SiteCapability::into(self) -> U
 pub fn ratatoskr_sites_contracts::SiteCapability::is_public(self) -> bool
 pub fn ratatoskr_sites_contracts::SiteCapability::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_sites_contracts::SiteCapability::partial_cmp(&self, &ratatoskr_sites_contracts::SiteCapability) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::SiteCapability::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::SiteCapability::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteCapability::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteCapability::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::SiteCapability::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::SiteCapability::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SiteCapability::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SiteCapability::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SiteCapability::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::SiteEvent::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::SiteEvent::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SiteEvent::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SiteEvent::clone(&self) -> ratatoskr_sites_contracts::SiteEvent
+pub fn ratatoskr_sites_contracts::SiteEvent::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SiteEvent::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::SiteEvent::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::SiteEvent::eq(&self, &ratatoskr_sites_contracts::SiteEvent) -> bool
+pub fn ratatoskr_sites_contracts::SiteEvent::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SiteEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SiteEvent::from(T) -> T
 pub fn ratatoskr_sites_contracts::SiteEvent::inline_schema() -> bool
@@ -2340,18 +2434,18 @@ pub fn ratatoskr_sites_contracts::SiteEvent::schema_id() -> alloc::borrow::Cow<'
 pub fn ratatoskr_sites_contracts::SiteEvent::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::SiteEvent::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::SiteEvent::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SiteEvent::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SiteEvent::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SiteEvent::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::SiteId::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::SiteId::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::SiteId::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SiteId::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SiteId::clone(&self) -> ratatoskr_sites_contracts::SiteId
+pub fn ratatoskr_sites_contracts::SiteId::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SiteId::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::SiteId::cmp(&self, &ratatoskr_sites_contracts::SiteId) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::SiteId::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::SiteId::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::SiteId::eq(&self, &ratatoskr_sites_contracts::SiteId) -> bool
+pub fn ratatoskr_sites_contracts::SiteId::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SiteId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SiteId::from(T) -> T
 pub fn ratatoskr_sites_contracts::SiteId::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -2359,23 +2453,23 @@ pub fn ratatoskr_sites_contracts::SiteId::hash<__H: core::hash::Hasher>(&self, &
 pub fn ratatoskr_sites_contracts::SiteId::into(self) -> U
 pub fn ratatoskr_sites_contracts::SiteId::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::SiteId::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::SiteId::partial_cmp(&self, &ratatoskr_sites_contracts::SiteId) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::SiteId::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::SiteId::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteId::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteId::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::SiteId::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::SiteId::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::SiteId::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SiteId::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SiteId::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::SiteId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SiteId::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::SiteManifest::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::SiteManifest::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SiteManifest::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SiteManifest::clone(&self) -> ratatoskr_sites_contracts::SiteManifest
+pub fn ratatoskr_sites_contracts::SiteManifest::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SiteManifest::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::SiteManifest::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::SiteManifest::eq(&self, &ratatoskr_sites_contracts::SiteManifest) -> bool
+pub fn ratatoskr_sites_contracts::SiteManifest::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SiteManifest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SiteManifest::from(T) -> T
 pub fn ratatoskr_sites_contracts::SiteManifest::inline_schema() -> bool
@@ -2385,33 +2479,33 @@ pub fn ratatoskr_sites_contracts::SiteManifest::schema_id() -> alloc::borrow::Co
 pub fn ratatoskr_sites_contracts::SiteManifest::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SiteManifest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::SiteManifest::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::SiteManifest::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SiteManifest::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SiteManifest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SiteManifest::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::SiteManifest::validate(&self) -> core::result::Result<(), ratatoskr_sites_contracts::SitesContractError>
 pub fn ratatoskr_sites_contracts::SitesContractError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::SitesContractError::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SitesContractError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SitesContractError::clone(&self) -> ratatoskr_sites_contracts::SitesContractError
+pub fn ratatoskr_sites_contracts::SitesContractError::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SitesContractError::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::SitesContractError::eq(&self, &ratatoskr_sites_contracts::SitesContractError) -> bool
+pub fn ratatoskr_sites_contracts::SitesContractError::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SitesContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SitesContractError::from(T) -> T
 pub fn ratatoskr_sites_contracts::SitesContractError::into(self) -> U
 pub fn ratatoskr_sites_contracts::SitesContractError::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::SitesContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::SitesContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SitesContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SitesContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SitesContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::Slug::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::Slug::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::Slug::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::Slug::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::Slug::clone(&self) -> ratatoskr_sites_contracts::Slug
+pub fn ratatoskr_sites_contracts::Slug::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::Slug::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::Slug::cmp(&self, &ratatoskr_sites_contracts::Slug) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::Slug::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::Slug::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::Slug::eq(&self, &ratatoskr_sites_contracts::Slug) -> bool
+pub fn ratatoskr_sites_contracts::Slug::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::Slug::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::Slug::from(T) -> T
 pub fn ratatoskr_sites_contracts::Slug::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -2419,13 +2513,13 @@ pub fn ratatoskr_sites_contracts::Slug::hash<__H: core::hash::Hasher>(&self, &mu
 pub fn ratatoskr_sites_contracts::Slug::into(self) -> U
 pub fn ratatoskr_sites_contracts::Slug::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::Slug::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::Slug::partial_cmp(&self, &ratatoskr_sites_contracts::Slug) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::Slug::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::Slug::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Slug::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::Slug::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::Slug::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::Slug::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::Slug::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::Slug::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::Slug::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::Slug::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::Slug::type_id(&self) -> core::any::TypeId
@@ -2433,11 +2527,11 @@ pub fn ratatoskr_sites_contracts::SourceRef::__clone_box(&self, dyn_clone::seale
 pub fn ratatoskr_sites_contracts::SourceRef::as_str(&self) -> &str
 pub fn ratatoskr_sites_contracts::SourceRef::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::SourceRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::SourceRef::clone(&self) -> ratatoskr_sites_contracts::SourceRef
+pub fn ratatoskr_sites_contracts::SourceRef::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::SourceRef::clone_into(&self, &mut T)
-pub fn ratatoskr_sites_contracts::SourceRef::cmp(&self, &ratatoskr_sites_contracts::SourceRef) -> core::cmp::Ordering
+pub fn ratatoskr_sites_contracts::SourceRef::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_sites_contracts::SourceRef::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::SourceRef::eq(&self, &ratatoskr_sites_contracts::SourceRef) -> bool
+pub fn ratatoskr_sites_contracts::SourceRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::SourceRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::SourceRef::from(T) -> T
 pub fn ratatoskr_sites_contracts::SourceRef::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -2445,23 +2539,23 @@ pub fn ratatoskr_sites_contracts::SourceRef::hash<__H: core::hash::Hasher>(&self
 pub fn ratatoskr_sites_contracts::SourceRef::into(self) -> U
 pub fn ratatoskr_sites_contracts::SourceRef::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_sites_contracts::SourceRef::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_sites_contracts::SourceRef::partial_cmp(&self, &ratatoskr_sites_contracts::SourceRef) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_sites_contracts::SourceRef::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_sites_contracts::SourceRef::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SourceRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::SourceRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::SourceRef::to_owned(&self) -> T
 pub fn ratatoskr_sites_contracts::SourceRef::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_sites_contracts::SourceRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::SourceRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::SourceRef::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_sites_contracts::SourceRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::SourceRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_sites_contracts::TableAlign::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_sites_contracts::TableAlign::borrow(&self) -> &T
 pub fn ratatoskr_sites_contracts::TableAlign::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_sites_contracts::TableAlign::clone(&self) -> ratatoskr_sites_contracts::TableAlign
+pub fn ratatoskr_sites_contracts::TableAlign::clone(&self) -> Self
 pub fn ratatoskr_sites_contracts::TableAlign::clone_into(&self, &mut T)
 pub fn ratatoskr_sites_contracts::TableAlign::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_sites_contracts::TableAlign::eq(&self, &ratatoskr_sites_contracts::TableAlign) -> bool
+pub fn ratatoskr_sites_contracts::TableAlign::eq(&self, &Self) -> bool
 pub fn ratatoskr_sites_contracts::TableAlign::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_sites_contracts::TableAlign::from(T) -> T
 pub fn ratatoskr_sites_contracts::TableAlign::inline_schema() -> bool
@@ -2471,7 +2565,7 @@ pub fn ratatoskr_sites_contracts::TableAlign::schema_id() -> alloc::borrow::Cow<
 pub fn ratatoskr_sites_contracts::TableAlign::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_sites_contracts::TableAlign::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_sites_contracts::TableAlign::to_owned(&self) -> T
-pub fn ratatoskr_sites_contracts::TableAlign::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_sites_contracts::TableAlign::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_sites_contracts::TableAlign::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_sites_contracts::TableAlign::type_id(&self) -> core::any::TypeId
 pub mod ratatoskr_sites_contracts
@@ -2699,176 +2793,176 @@ pub struct ratatoskr_sites_contracts::Slug(_)
 pub struct ratatoskr_sites_contracts::SourceRef(_)
 pub type ratatoskr_sites_contracts::Anchor::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::Anchor::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::Anchor::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::Anchor::Error = never
 pub type ratatoskr_sites_contracts::Anchor::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::Anchor::Owned = T
 pub type ratatoskr_sites_contracts::ApprovalState::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ApprovalState::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ApprovalState::Error = never
 pub type ratatoskr_sites_contracts::ApprovalState::Owned = T
 pub type ratatoskr_sites_contracts::AssetRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::AssetRef::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::AssetRef::Error = never
 pub type ratatoskr_sites_contracts::AssetRef::Owned = T
 pub type ratatoskr_sites_contracts::BundleFile::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::BundleFile::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::BundleFile::Error = never
 pub type ratatoskr_sites_contracts::BundleFile::Owned = T
 pub type ratatoskr_sites_contracts::BundleManifest::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::BundleManifest::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::BundleManifest::Error = never
 pub type ratatoskr_sites_contracts::BundleManifest::Owned = T
 pub type ratatoskr_sites_contracts::BundlePath::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::BundlePath::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::BundlePath::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::BundlePath::Error = never
 pub type ratatoskr_sites_contracts::BundlePath::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::BundlePath::Owned = T
 pub type ratatoskr_sites_contracts::CalloutFold::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::CalloutFold::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::CalloutFold::Error = never
 pub type ratatoskr_sites_contracts::CalloutFold::Owned = T
 pub type ratatoskr_sites_contracts::CalloutKind::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::CalloutKind::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::CalloutKind::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::CalloutKind::Error = never
 pub type ratatoskr_sites_contracts::CalloutKind::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::CalloutKind::Owned = T
 pub type ratatoskr_sites_contracts::CommitSha::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::CommitSha::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::CommitSha::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::CommitSha::Error = never
 pub type ratatoskr_sites_contracts::CommitSha::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::CommitSha::Owned = T
 pub type ratatoskr_sites_contracts::DeployActivated::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::DeployActivated::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::DeployActivated::Error = never
 pub type ratatoskr_sites_contracts::DeployActivated::Owned = T
 pub type ratatoskr_sites_contracts::DeployRequest::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::DeployRequest::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::DeployRequest::Error = never
 pub type ratatoskr_sites_contracts::DeployRequest::Owned = T
 pub type ratatoskr_sites_contracts::DeployStored::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::DeployStored::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::DeployStored::Error = never
 pub type ratatoskr_sites_contracts::DeployStored::Owned = T
 pub type ratatoskr_sites_contracts::DraftChanged::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::DraftChanged::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::DraftChanged::Error = never
 pub type ratatoskr_sites_contracts::DraftChanged::Owned = T
 pub type ratatoskr_sites_contracts::DraftNotice::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::DraftNotice::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::DraftNotice::Error = never
 pub type ratatoskr_sites_contracts::DraftNotice::Owned = T
 pub type ratatoskr_sites_contracts::EditCompletedNotice::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::EditCompletedNotice::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::EditCompletedNotice::Error = never
 pub type ratatoskr_sites_contracts::EditCompletedNotice::Owned = T
 pub type ratatoskr_sites_contracts::EditConflictedNotice::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::EditConflictedNotice::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::EditConflictedNotice::Error = never
 pub type ratatoskr_sites_contracts::EditConflictedNotice::Owned = T
 pub type ratatoskr_sites_contracts::EmbedTarget::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::EmbedTarget::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::EmbedTarget::Error = never
 pub type ratatoskr_sites_contracts::EmbedTarget::Owned = T
 pub type ratatoskr_sites_contracts::FrontmatterKey::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::FrontmatterKey::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::FrontmatterKey::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::FrontmatterKey::Error = never
 pub type ratatoskr_sites_contracts::FrontmatterKey::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::FrontmatterKey::Owned = T
 pub type ratatoskr_sites_contracts::GitHubRepositoryBinding::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::GitHubRepositoryBinding::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::GitHubRepositoryBinding::Error = never
 pub type ratatoskr_sites_contracts::GitHubRepositoryBinding::Owned = T
 pub type ratatoskr_sites_contracts::GitHubRepositoryId::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::GitHubRepositoryId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::GitHubRepositoryId::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::GitHubRepositoryId::Error = never
 pub type ratatoskr_sites_contracts::GitHubRepositoryId::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::GitHubRepositoryId::Owned = T
 pub type ratatoskr_sites_contracts::GitHubRepositoryName::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::GitHubRepositoryName::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::GitHubRepositoryName::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::GitHubRepositoryName::Error = never
 pub type ratatoskr_sites_contracts::GitHubRepositoryName::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::GitHubRepositoryName::Owned = T
 pub type ratatoskr_sites_contracts::Hostname::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::Hostname::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::Hostname::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::Hostname::Error = never
 pub type ratatoskr_sites_contracts::Hostname::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::Hostname::Owned = T
 pub type ratatoskr_sites_contracts::ImageUrl::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::ImageUrl::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ImageUrl::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ImageUrl::Error = never
 pub type ratatoskr_sites_contracts::ImageUrl::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::ImageUrl::Owned = T
 pub type ratatoskr_sites_contracts::LinkUrl::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::LinkUrl::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::LinkUrl::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::LinkUrl::Error = never
 pub type ratatoskr_sites_contracts::LinkUrl::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::LinkUrl::Owned = T
 pub type ratatoskr_sites_contracts::NavigationEntry::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::NavigationEntry::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::NavigationEntry::Error = never
 pub type ratatoskr_sites_contracts::NavigationEntry::Owned = T
 pub type ratatoskr_sites_contracts::Page::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::Page::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::Page::Error = never
 pub type ratatoskr_sites_contracts::Page::Owned = T
 pub type ratatoskr_sites_contracts::PageNode::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::PageNode::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::PageNode::Error = never
 pub type ratatoskr_sites_contracts::PageNode::Owned = T
 pub type ratatoskr_sites_contracts::PageRoot::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::PageRoot::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::PageRoot::Error = never
 pub type ratatoskr_sites_contracts::PageRoot::Owned = T
 pub type ratatoskr_sites_contracts::PageRootType::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::PageRootType::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::PageRootType::Error = never
 pub type ratatoskr_sites_contracts::PageRootType::Owned = T
 pub type ratatoskr_sites_contracts::PageTitle::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::PageTitle::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::PageTitle::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::PageTitle::Error = never
 pub type ratatoskr_sites_contracts::PageTitle::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::PageTitle::Owned = T
 pub type ratatoskr_sites_contracts::PublicationId::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::PublicationId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::PublicationId::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::PublicationId::Error = never
 pub type ratatoskr_sites_contracts::PublicationId::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::PublicationId::Owned = T
 pub type ratatoskr_sites_contracts::Release::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::Release::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::Release::Error = never
 pub type ratatoskr_sites_contracts::Release::Owned = T
 pub type ratatoskr_sites_contracts::ReleaseAsset::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ReleaseAsset::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ReleaseAsset::Error = never
 pub type ratatoskr_sites_contracts::ReleaseAsset::Owned = T
 pub type ratatoskr_sites_contracts::ReleaseBuildRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ReleaseBuildRequested::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ReleaseBuildRequested::Error = never
 pub type ratatoskr_sites_contracts::ReleaseBuildRequested::Owned = T
 pub type ratatoskr_sites_contracts::ReleaseNotice::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ReleaseNotice::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ReleaseNotice::Error = never
 pub type ratatoskr_sites_contracts::ReleaseNotice::Owned = T
 pub type ratatoskr_sites_contracts::ReleasePage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ReleasePage::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ReleasePage::Error = never
 pub type ratatoskr_sites_contracts::ReleasePage::Owned = T
 pub type ratatoskr_sites_contracts::ReleasePublished::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::ReleasePublished::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::ReleasePublished::Error = never
 pub type ratatoskr_sites_contracts::ReleasePublished::Owned = T
 pub type ratatoskr_sites_contracts::RepositoryName::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::RepositoryName::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::RepositoryName::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::RepositoryName::Error = never
 pub type ratatoskr_sites_contracts::RepositoryName::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::RepositoryName::Owned = T
 pub type ratatoskr_sites_contracts::SiteApprovalChanged::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SiteApprovalChanged::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SiteApprovalChanged::Error = never
 pub type ratatoskr_sites_contracts::SiteApprovalChanged::Owned = T
 pub type ratatoskr_sites_contracts::SiteCapability::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SiteCapability::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SiteCapability::Error = never
 pub type ratatoskr_sites_contracts::SiteCapability::Owned = T
 pub type ratatoskr_sites_contracts::SiteEvent::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SiteEvent::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SiteEvent::Error = never
 pub type ratatoskr_sites_contracts::SiteEvent::Owned = T
 pub type ratatoskr_sites_contracts::SiteId::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::SiteId::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SiteId::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SiteId::Error = never
 pub type ratatoskr_sites_contracts::SiteId::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::SiteId::Owned = T
 pub type ratatoskr_sites_contracts::SiteManifest::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SiteManifest::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SiteManifest::Error = never
 pub type ratatoskr_sites_contracts::SiteManifest::Owned = T
 pub type ratatoskr_sites_contracts::SitesContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SitesContractError::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SitesContractError::Error = never
 pub type ratatoskr_sites_contracts::SitesContractError::Owned = T
 pub type ratatoskr_sites_contracts::Slug::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::Slug::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::Slug::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::Slug::Error = never
 pub type ratatoskr_sites_contracts::Slug::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::Slug::Owned = T
 pub type ratatoskr_sites_contracts::SourceRef::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::SourceRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::SourceRef::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::SourceRef::Error = never
 pub type ratatoskr_sites_contracts::SourceRef::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_sites_contracts::SourceRef::Owned = T
 pub type ratatoskr_sites_contracts::TableAlign::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_sites_contracts::TableAlign::Error = core::convert::Infallible
+pub type ratatoskr_sites_contracts::TableAlign::Error = never
 pub type ratatoskr_sites_contracts::TableAlign::Owned = T
 pub unsafe fn ratatoskr_sites_contracts::Anchor::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_sites_contracts::ApprovalState::clone_to_uninit(&self, *mut u8)

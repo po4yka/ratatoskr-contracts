@@ -321,13 +321,12 @@ pub fn resolve(
             .get("anyOf")
             .or_else(|| property.get("oneOf"))
             .and_then(serde_json::Value::as_array)
-            .map(|branches| {
+            .map_or_default(|branches| {
                 branches
                     .iter()
                     .filter_map(|branch| branch.get("$ref"))
                     .collect()
-            })
-            .unwrap_or_default(),
+            }),
     };
     for candidate in candidates {
         let Some(name) = candidate

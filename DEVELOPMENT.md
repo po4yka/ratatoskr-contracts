@@ -99,7 +99,7 @@ cargo contracts api-check     # regenerate in memory, diff against compat/api/, 
 cargo contracts api-write     # rewrite compat/api/<crate>.txt; review the diff; commit it
 ```
 
-Both need the producer installed once: `cargo install --locked --version 0.52.0 cargo-public-api`. It drives rustdoc JSON through a nightly compiler and installs none itself — the machine needs `rustup toolchain install nightly-2026-06-12 --profile minimal` beside the pinned stable. Run either command with `RUSTUP_TOOLCHAIN=nightly-2026-06-12` so it uses the compiler recorded by the current baseline provenance. The version and the nightly date are both pinned because each shapes the emitted text (0.52.0 dropped function parameter names from the default output), so bumping either pin means rerunning `api-write` and committing the moved baselines with the upgrade; every baseline carries a provenance header naming what produced it. Neither verb is part of the gate — CI runs `api-check` in the `compatibility` job of `.github/workflows/contracts.yml`.
+Both need the producer installed once: `cargo install --locked --version 0.53.0 cargo-public-api`. It drives rustdoc JSON through a nightly compiler and installs none itself — the machine needs `rustup toolchain install nightly-2026-12-20 --profile minimal` beside the pinned stable. Run either command with `RUSTUP_TOOLCHAIN=nightly-2026-12-20` so it uses the compiler recorded by the current baseline provenance. The version and the nightly date are both pinned because each shapes the emitted text (0.52.0 dropped function parameter names from the default output), so bumping either pin means rerunning `api-write` and committing the moved baselines with the upgrade; every baseline carries a provenance header naming what produced it. Neither verb is part of the gate — CI runs `api-check` in the `compatibility` job of `.github/workflows/contracts.yml`.
 
 The baselines freeze the exported surface, not its meaning: a signature-preserving semantic change is invisible to any diff tool, and review remains the guard.
 
@@ -134,7 +134,7 @@ that `.github/workflows/reusable-openspec.yml` in `ratatoskr-workspace` pins, so
 the gate answer the same:
 
 ```bash
-npm install --global @fission-ai/openspec@1.10.0
+npm install --global @fission-ai/openspec@2.4.2
 ```
 
 Cross-repository behaviour lives in a store, and registering one is per-machine state that no

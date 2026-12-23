@@ -1,5 +1,5 @@
 # Public API baseline of ratatoskr-operation-contracts, the frozen reference `api-check` diffs against.
-# Produced by cargo-public-api 0.52.0, over rustc 1.98.0-nightly (b30f3df3b 2026-06-11).
+# Produced by cargo-public-api 0.53.0, over rustc 1.103.0-nightly (1e69bab43 2026-12-19).
 # Regenerate with: cargo contracts api-write
 impl core::clone::Clone for ratatoskr_operation_contracts::AccountErasureAcknowledged
 impl core::clone::Clone for ratatoskr_operation_contracts::AccountErasureOutcome
@@ -137,6 +137,27 @@ impl core::marker::Copy for ratatoskr_operation_contracts::DeletionAckOutcome
 impl core::marker::Copy for ratatoskr_operation_contracts::DeletionAckRefusal
 impl core::marker::Copy for ratatoskr_operation_contracts::OperationStatus
 impl core::marker::Copy for ratatoskr_operation_contracts::ProgressPercent
+impl core::marker::Forget for ratatoskr_operation_contracts::AccountErasureAcknowledged
+impl core::marker::Forget for ratatoskr_operation_contracts::AccountErasureOutcome
+impl core::marker::Forget for ratatoskr_operation_contracts::AccountErasureRequested
+impl core::marker::Forget for ratatoskr_operation_contracts::DeletionAckFamily
+impl core::marker::Forget for ratatoskr_operation_contracts::DeletionAckOutcome
+impl core::marker::Forget for ratatoskr_operation_contracts::DeletionAckRefusal
+impl core::marker::Forget for ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationContractError
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationKind
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationProgressed
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationReported
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationResultKind
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationResultRef
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationSnapshot
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationStage
+impl core::marker::Forget for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Forget for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
+impl core::marker::Forget for ratatoskr_operation_contracts::PlatformStreamErasureRequested
+impl core::marker::Forget for ratatoskr_operation_contracts::ProgressPercent
+impl core::marker::Forget for ratatoskr_operation_contracts::ScheduleCronExpression
+impl core::marker::Forget for ratatoskr_operation_contracts::ScheduleRegistrationLabel
 impl core::marker::Freeze for ratatoskr_operation_contracts::AccountErasureAcknowledged
 impl core::marker::Freeze for ratatoskr_operation_contracts::AccountErasureOutcome
 impl core::marker::Freeze for ratatoskr_operation_contracts::AccountErasureRequested
@@ -158,6 +179,27 @@ impl core::marker::Freeze for ratatoskr_operation_contracts::PlatformStreamErasu
 impl core::marker::Freeze for ratatoskr_operation_contracts::ProgressPercent
 impl core::marker::Freeze for ratatoskr_operation_contracts::ScheduleCronExpression
 impl core::marker::Freeze for ratatoskr_operation_contracts::ScheduleRegistrationLabel
+impl core::marker::Move for ratatoskr_operation_contracts::AccountErasureAcknowledged
+impl core::marker::Move for ratatoskr_operation_contracts::AccountErasureOutcome
+impl core::marker::Move for ratatoskr_operation_contracts::AccountErasureRequested
+impl core::marker::Move for ratatoskr_operation_contracts::DeletionAckFamily
+impl core::marker::Move for ratatoskr_operation_contracts::DeletionAckOutcome
+impl core::marker::Move for ratatoskr_operation_contracts::DeletionAckRefusal
+impl core::marker::Move for ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged
+impl core::marker::Move for ratatoskr_operation_contracts::OperationContractError
+impl core::marker::Move for ratatoskr_operation_contracts::OperationKind
+impl core::marker::Move for ratatoskr_operation_contracts::OperationProgressed
+impl core::marker::Move for ratatoskr_operation_contracts::OperationReported
+impl core::marker::Move for ratatoskr_operation_contracts::OperationResultKind
+impl core::marker::Move for ratatoskr_operation_contracts::OperationResultRef
+impl core::marker::Move for ratatoskr_operation_contracts::OperationSnapshot
+impl core::marker::Move for ratatoskr_operation_contracts::OperationStage
+impl core::marker::Move for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Move for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
+impl core::marker::Move for ratatoskr_operation_contracts::PlatformStreamErasureRequested
+impl core::marker::Move for ratatoskr_operation_contracts::ProgressPercent
+impl core::marker::Move for ratatoskr_operation_contracts::ScheduleCronExpression
+impl core::marker::Move for ratatoskr_operation_contracts::ScheduleRegistrationLabel
 impl core::marker::Send for ratatoskr_operation_contracts::AccountErasureAcknowledged
 impl core::marker::Send for ratatoskr_operation_contracts::AccountErasureOutcome
 impl core::marker::Send for ratatoskr_operation_contracts::AccountErasureRequested
@@ -685,10 +727,10 @@ pub fn alloc::string::String::from(ratatoskr_operation_contracts::ScheduleRegist
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::clone(&self) -> ratatoskr_operation_contracts::AccountErasureAcknowledged
+pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::eq(&self, &ratatoskr_operation_contracts::AccountErasureAcknowledged) -> bool
+pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::from(T) -> T
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::inline_schema() -> bool
@@ -698,38 +740,38 @@ pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::schema_id() ->
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::AccountErasureAcknowledged::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::AccountErasureOutcome::clone(&self) -> ratatoskr_operation_contracts::AccountErasureOutcome
+pub fn ratatoskr_operation_contracts::AccountErasureOutcome::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::AccountErasureOutcome::cmp(&self, &ratatoskr_operation_contracts::AccountErasureOutcome) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::AccountErasureOutcome::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::AccountErasureOutcome::eq(&self, &ratatoskr_operation_contracts::AccountErasureOutcome) -> bool
+pub fn ratatoskr_operation_contracts::AccountErasureOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::from(T) -> T
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::inline_schema() -> bool
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::into(self) -> U
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_operation_contracts::AccountErasureOutcome::partial_cmp(&self, &ratatoskr_operation_contracts::AccountErasureOutcome) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::AccountErasureOutcome::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::AccountErasureOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::AccountErasureOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::AccountErasureOutcome::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::AccountErasureRequested::clone(&self) -> ratatoskr_operation_contracts::AccountErasureRequested
+pub fn ratatoskr_operation_contracts::AccountErasureRequested::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::AccountErasureRequested::eq(&self, &ratatoskr_operation_contracts::AccountErasureRequested) -> bool
+pub fn ratatoskr_operation_contracts::AccountErasureRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::from(T) -> T
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::inline_schema() -> bool
@@ -739,82 +781,82 @@ pub fn ratatoskr_operation_contracts::AccountErasureRequested::schema_id() -> al
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::AccountErasureRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::AccountErasureRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::AccountErasureRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::DeletionAckFamily::clone(&self) -> ratatoskr_operation_contracts::DeletionAckFamily
+pub fn ratatoskr_operation_contracts::DeletionAckFamily::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::DeletionAckFamily::cmp(&self, &ratatoskr_operation_contracts::DeletionAckFamily) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::DeletionAckFamily::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::DeletionAckFamily::eq(&self, &ratatoskr_operation_contracts::DeletionAckFamily) -> bool
+pub fn ratatoskr_operation_contracts::DeletionAckFamily::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::from(T) -> T
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::inline_schema() -> bool
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::into(self) -> U
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_operation_contracts::DeletionAckFamily::partial_cmp(&self, &ratatoskr_operation_contracts::DeletionAckFamily) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::DeletionAckFamily::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::DeletionAckFamily::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::DeletionAckFamily::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::DeletionAckFamily::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::DeletionAckOutcome::clone(&self) -> ratatoskr_operation_contracts::DeletionAckOutcome
+pub fn ratatoskr_operation_contracts::DeletionAckOutcome::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::DeletionAckOutcome::cmp(&self, &ratatoskr_operation_contracts::DeletionAckOutcome) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::DeletionAckOutcome::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::DeletionAckOutcome::eq(&self, &ratatoskr_operation_contracts::DeletionAckOutcome) -> bool
+pub fn ratatoskr_operation_contracts::DeletionAckOutcome::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::from(T) -> T
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::inline_schema() -> bool
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::into(self) -> U
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_operation_contracts::DeletionAckOutcome::partial_cmp(&self, &ratatoskr_operation_contracts::DeletionAckOutcome) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::DeletionAckOutcome::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::DeletionAckOutcome::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::DeletionAckOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::DeletionAckOutcome::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::DeletionAckRefusal::clone(&self) -> ratatoskr_operation_contracts::DeletionAckRefusal
+pub fn ratatoskr_operation_contracts::DeletionAckRefusal::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::DeletionAckRefusal::cmp(&self, &ratatoskr_operation_contracts::DeletionAckRefusal) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::DeletionAckRefusal::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::DeletionAckRefusal::eq(&self, &ratatoskr_operation_contracts::DeletionAckRefusal) -> bool
+pub fn ratatoskr_operation_contracts::DeletionAckRefusal::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::from(T) -> T
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::inline_schema() -> bool
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::into(self) -> U
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_operation_contracts::DeletionAckRefusal::partial_cmp(&self, &ratatoskr_operation_contracts::DeletionAckRefusal) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::DeletionAckRefusal::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::DeletionAckRefusal::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::DeletionAckRefusal::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::DeletionAckRefusal::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::clone(&self) -> ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged
+pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::eq(&self, &ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged) -> bool
+pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::from(T) -> T
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::inline_schema() -> bool
@@ -824,16 +866,16 @@ pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::schema_id()
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::validate(&self) -> core::result::Result<(), ratatoskr_operation_contracts::OperationContractError>
 pub fn ratatoskr_operation_contracts::OperationContractError::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationContractError::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationContractError::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationContractError::clone(&self) -> ratatoskr_operation_contracts::OperationContractError
+pub fn ratatoskr_operation_contracts::OperationContractError::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationContractError::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::OperationContractError::eq(&self, &ratatoskr_operation_contracts::OperationContractError) -> bool
+pub fn ratatoskr_operation_contracts::OperationContractError::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationContractError::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationContractError::from(ratatoskr_identifiers::error::IdentifierError) -> Self
@@ -841,18 +883,18 @@ pub fn ratatoskr_operation_contracts::OperationContractError::into(self) -> U
 pub fn ratatoskr_operation_contracts::OperationContractError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
 pub fn ratatoskr_operation_contracts::OperationContractError::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::OperationContractError::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::OperationContractError::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationContractError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationContractError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationContractError::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationKind::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationKind::as_str(&self) -> &str
 pub fn ratatoskr_operation_contracts::OperationKind::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationKind::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationKind::clone(&self) -> ratatoskr_operation_contracts::OperationKind
+pub fn ratatoskr_operation_contracts::OperationKind::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationKind::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::OperationKind::cmp(&self, &ratatoskr_operation_contracts::OperationKind) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::OperationKind::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::OperationKind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationKind::eq(&self, &ratatoskr_operation_contracts::OperationKind) -> bool
+pub fn ratatoskr_operation_contracts::OperationKind::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationKind::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationKind::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -860,23 +902,23 @@ pub fn ratatoskr_operation_contracts::OperationKind::hash<__H: core::hash::Hashe
 pub fn ratatoskr_operation_contracts::OperationKind::into(self) -> U
 pub fn ratatoskr_operation_contracts::OperationKind::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_operation_contracts::OperationKind::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_operation_contracts::OperationKind::partial_cmp(&self, &ratatoskr_operation_contracts::OperationKind) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::OperationKind::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::OperationKind::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationKind::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationKind::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::OperationKind::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::OperationKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationKind::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationKind::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_operation_contracts::OperationKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationKind::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationProgressed::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationProgressed::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationProgressed::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationProgressed::clone(&self) -> ratatoskr_operation_contracts::OperationProgressed
+pub fn ratatoskr_operation_contracts::OperationProgressed::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationProgressed::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::OperationProgressed::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationProgressed::eq(&self, &ratatoskr_operation_contracts::OperationProgressed) -> bool
+pub fn ratatoskr_operation_contracts::OperationProgressed::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationProgressed::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationProgressed::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationProgressed::inline_schema() -> bool
@@ -886,16 +928,16 @@ pub fn ratatoskr_operation_contracts::OperationProgressed::schema_id() -> alloc:
 pub fn ratatoskr_operation_contracts::OperationProgressed::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationProgressed::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationProgressed::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::OperationProgressed::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationProgressed::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationProgressed::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationProgressed::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationReported::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationReported::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationReported::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationReported::clone(&self) -> ratatoskr_operation_contracts::OperationReported
+pub fn ratatoskr_operation_contracts::OperationReported::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationReported::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::OperationReported::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationReported::eq(&self, &ratatoskr_operation_contracts::OperationReported) -> bool
+pub fn ratatoskr_operation_contracts::OperationReported::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationReported::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationReported::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationReported::inline_schema() -> bool
@@ -905,7 +947,7 @@ pub fn ratatoskr_operation_contracts::OperationReported::schema_id() -> alloc::b
 pub fn ratatoskr_operation_contracts::OperationReported::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationReported::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationReported::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::OperationReported::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationReported::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationReported::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationReported::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationReported::validate(&self) -> core::result::Result<(), ratatoskr_operation_contracts::OperationContractError>
@@ -913,11 +955,11 @@ pub fn ratatoskr_operation_contracts::OperationResultKind::__clone_box(&self, dy
 pub fn ratatoskr_operation_contracts::OperationResultKind::as_str(&self) -> &str
 pub fn ratatoskr_operation_contracts::OperationResultKind::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationResultKind::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationResultKind::clone(&self) -> ratatoskr_operation_contracts::OperationResultKind
+pub fn ratatoskr_operation_contracts::OperationResultKind::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationResultKind::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::OperationResultKind::cmp(&self, &ratatoskr_operation_contracts::OperationResultKind) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::OperationResultKind::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::OperationResultKind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationResultKind::eq(&self, &ratatoskr_operation_contracts::OperationResultKind) -> bool
+pub fn ratatoskr_operation_contracts::OperationResultKind::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationResultKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationResultKind::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationResultKind::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -925,23 +967,23 @@ pub fn ratatoskr_operation_contracts::OperationResultKind::hash<__H: core::hash:
 pub fn ratatoskr_operation_contracts::OperationResultKind::into(self) -> U
 pub fn ratatoskr_operation_contracts::OperationResultKind::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_operation_contracts::OperationResultKind::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_operation_contracts::OperationResultKind::partial_cmp(&self, &ratatoskr_operation_contracts::OperationResultKind) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::OperationResultKind::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::OperationResultKind::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationResultKind::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationResultKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationResultKind::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::OperationResultKind::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::OperationResultKind::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationResultKind::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationResultKind::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_operation_contracts::OperationResultKind::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationResultKind::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationResultRef::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationResultRef::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationResultRef::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationResultRef::clone(&self) -> ratatoskr_operation_contracts::OperationResultRef
+pub fn ratatoskr_operation_contracts::OperationResultRef::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationResultRef::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::OperationResultRef::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationResultRef::eq(&self, &ratatoskr_operation_contracts::OperationResultRef) -> bool
+pub fn ratatoskr_operation_contracts::OperationResultRef::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationResultRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationResultRef::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationResultRef::inline_schema() -> bool
@@ -951,17 +993,17 @@ pub fn ratatoskr_operation_contracts::OperationResultRef::schema_id() -> alloc::
 pub fn ratatoskr_operation_contracts::OperationResultRef::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationResultRef::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationResultRef::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::OperationResultRef::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationResultRef::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationResultRef::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationResultRef::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationResultRef::validate(&self) -> core::result::Result<(), ratatoskr_operation_contracts::OperationContractError>
 pub fn ratatoskr_operation_contracts::OperationSnapshot::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationSnapshot::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationSnapshot::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationSnapshot::clone(&self) -> ratatoskr_operation_contracts::OperationSnapshot
+pub fn ratatoskr_operation_contracts::OperationSnapshot::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationSnapshot::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::OperationSnapshot::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationSnapshot::eq(&self, &ratatoskr_operation_contracts::OperationSnapshot) -> bool
+pub fn ratatoskr_operation_contracts::OperationSnapshot::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationSnapshot::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationSnapshot::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationSnapshot::inline_schema() -> bool
@@ -971,7 +1013,7 @@ pub fn ratatoskr_operation_contracts::OperationSnapshot::schema_id() -> alloc::b
 pub fn ratatoskr_operation_contracts::OperationSnapshot::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationSnapshot::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationSnapshot::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::OperationSnapshot::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationSnapshot::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationSnapshot::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationSnapshot::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationSnapshot::validate(&self) -> core::result::Result<(), ratatoskr_operation_contracts::OperationContractError>
@@ -979,11 +1021,11 @@ pub fn ratatoskr_operation_contracts::OperationStage::__clone_box(&self, dyn_clo
 pub fn ratatoskr_operation_contracts::OperationStage::as_str(&self) -> &str
 pub fn ratatoskr_operation_contracts::OperationStage::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationStage::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationStage::clone(&self) -> ratatoskr_operation_contracts::OperationStage
+pub fn ratatoskr_operation_contracts::OperationStage::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationStage::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::OperationStage::cmp(&self, &ratatoskr_operation_contracts::OperationStage) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::OperationStage::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::OperationStage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationStage::eq(&self, &ratatoskr_operation_contracts::OperationStage) -> bool
+pub fn ratatoskr_operation_contracts::OperationStage::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationStage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationStage::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationStage::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -991,46 +1033,46 @@ pub fn ratatoskr_operation_contracts::OperationStage::hash<__H: core::hash::Hash
 pub fn ratatoskr_operation_contracts::OperationStage::into(self) -> U
 pub fn ratatoskr_operation_contracts::OperationStage::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_operation_contracts::OperationStage::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_operation_contracts::OperationStage::partial_cmp(&self, &ratatoskr_operation_contracts::OperationStage) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::OperationStage::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::OperationStage::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationStage::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationStage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationStage::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::OperationStage::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::OperationStage::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationStage::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationStage::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_operation_contracts::OperationStage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationStage::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::OperationStatus::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::OperationStatus::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::OperationStatus::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::OperationStatus::clone(&self) -> ratatoskr_operation_contracts::OperationStatus
+pub fn ratatoskr_operation_contracts::OperationStatus::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::OperationStatus::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::OperationStatus::cmp(&self, &ratatoskr_operation_contracts::OperationStatus) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::OperationStatus::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::OperationStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::OperationStatus::eq(&self, &ratatoskr_operation_contracts::OperationStatus) -> bool
+pub fn ratatoskr_operation_contracts::OperationStatus::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::OperationStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::OperationStatus::from(T) -> T
 pub fn ratatoskr_operation_contracts::OperationStatus::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_operation_contracts::OperationStatus::inline_schema() -> bool
 pub fn ratatoskr_operation_contracts::OperationStatus::into(self) -> U
 pub fn ratatoskr_operation_contracts::OperationStatus::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_operation_contracts::OperationStatus::partial_cmp(&self, &ratatoskr_operation_contracts::OperationStatus) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::OperationStatus::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::OperationStatus::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationStatus::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::OperationStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::OperationStatus::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::OperationStatus::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::OperationStatus::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::OperationStatus::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationStatus::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationStatus::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::clone(&self) -> ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
+pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::eq(&self, &ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested) -> bool
+pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::from(T) -> T
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::inline_schema() -> bool
@@ -1040,16 +1082,16 @@ pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::sch
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::clone(&self) -> ratatoskr_operation_contracts::PlatformStreamErasureRequested
+pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::clone_into(&self, &mut T)
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::eq(&self, &ratatoskr_operation_contracts::PlatformStreamErasureRequested) -> bool
+pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::from(T) -> T
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::inline_schema() -> bool
@@ -1059,31 +1101,31 @@ pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::schema_id(
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::to_owned(&self) -> T
-pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::validate(&self) -> core::result::Result<(), ratatoskr_operation_contracts::OperationContractError>
 pub fn ratatoskr_operation_contracts::ProgressPercent::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::ProgressPercent::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::ProgressPercent::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::ProgressPercent::clone(&self) -> ratatoskr_operation_contracts::ProgressPercent
+pub fn ratatoskr_operation_contracts::ProgressPercent::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::ProgressPercent::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::ProgressPercent::cmp(&self, &ratatoskr_operation_contracts::ProgressPercent) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::ProgressPercent::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::ProgressPercent::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::ProgressPercent::eq(&self, &ratatoskr_operation_contracts::ProgressPercent) -> bool
+pub fn ratatoskr_operation_contracts::ProgressPercent::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::ProgressPercent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::ProgressPercent::from(T) -> T
 pub fn ratatoskr_operation_contracts::ProgressPercent::hash<__H: core::hash::Hasher>(&self, &mut __H)
 pub fn ratatoskr_operation_contracts::ProgressPercent::into(self) -> U
 pub fn ratatoskr_operation_contracts::ProgressPercent::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_operation_contracts::ProgressPercent::new(u8) -> core::result::Result<Self, ratatoskr_operation_contracts::OperationContractError>
-pub fn ratatoskr_operation_contracts::ProgressPercent::partial_cmp(&self, &ratatoskr_operation_contracts::ProgressPercent) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::ProgressPercent::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::ProgressPercent::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::ProgressPercent::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::ProgressPercent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::ProgressPercent::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::ProgressPercent::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::ProgressPercent::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::ProgressPercent::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::ProgressPercent::try_from(u8) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_operation_contracts::ProgressPercent::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::ProgressPercent::type_id(&self) -> core::any::TypeId
@@ -1091,11 +1133,11 @@ pub fn ratatoskr_operation_contracts::ScheduleCronExpression::__clone_box(&self,
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::as_str(&self) -> &str
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::ScheduleCronExpression::clone(&self) -> ratatoskr_operation_contracts::ScheduleCronExpression
+pub fn ratatoskr_operation_contracts::ScheduleCronExpression::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::ScheduleCronExpression::cmp(&self, &ratatoskr_operation_contracts::ScheduleCronExpression) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::ScheduleCronExpression::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::ScheduleCronExpression::eq(&self, &ratatoskr_operation_contracts::ScheduleCronExpression) -> bool
+pub fn ratatoskr_operation_contracts::ScheduleCronExpression::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::from(T) -> T
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1103,13 +1145,13 @@ pub fn ratatoskr_operation_contracts::ScheduleCronExpression::hash<__H: core::ha
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::into(self) -> U
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_operation_contracts::ScheduleCronExpression::partial_cmp(&self, &ratatoskr_operation_contracts::ScheduleCronExpression) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::ScheduleCronExpression::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::ScheduleCronExpression::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::ScheduleCronExpression::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::ScheduleCronExpression::type_id(&self) -> core::any::TypeId
@@ -1117,11 +1159,11 @@ pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::__clone_box(&se
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::as_str(&self) -> &str
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::clone(&self) -> ratatoskr_operation_contracts::ScheduleRegistrationLabel
+pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::clone(&self) -> Self
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::clone_into(&self, &mut T)
-pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::cmp(&self, &ratatoskr_operation_contracts::ScheduleRegistrationLabel) -> core::cmp::Ordering
+pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::cmp(&self, &Self) -> core::cmp::Ordering
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::eq(&self, &ratatoskr_operation_contracts::ScheduleRegistrationLabel) -> bool
+pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::eq(&self, &Self) -> bool
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::from(T) -> T
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::from_str(&str) -> core::result::Result<Self, Self::Err>
@@ -1129,13 +1171,13 @@ pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::hash<__H: core:
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::into(self) -> U
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
-pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::partial_cmp(&self, &ratatoskr_operation_contracts::ScheduleRegistrationLabel) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::to_owned(&self) -> T
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::to_string(&self) -> alloc::string::String
-pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::try_from(U) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>
+pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::ScheduleRegistrationLabel::type_id(&self) -> core::any::TypeId
@@ -1263,97 +1305,97 @@ pub struct ratatoskr_operation_contracts::ProgressPercent(_)
 pub struct ratatoskr_operation_contracts::ScheduleCronExpression(_)
 pub struct ratatoskr_operation_contracts::ScheduleRegistrationLabel(_)
 pub type ratatoskr_operation_contracts::AccountErasureAcknowledged::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::AccountErasureAcknowledged::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::AccountErasureAcknowledged::Error = never
 pub type ratatoskr_operation_contracts::AccountErasureAcknowledged::Output = T
 pub type ratatoskr_operation_contracts::AccountErasureAcknowledged::Owned = T
 pub type ratatoskr_operation_contracts::AccountErasureOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::AccountErasureOutcome::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::AccountErasureOutcome::Error = never
 pub type ratatoskr_operation_contracts::AccountErasureOutcome::Output = T
 pub type ratatoskr_operation_contracts::AccountErasureOutcome::Owned = T
 pub type ratatoskr_operation_contracts::AccountErasureRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::AccountErasureRequested::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::AccountErasureRequested::Error = never
 pub type ratatoskr_operation_contracts::AccountErasureRequested::Output = T
 pub type ratatoskr_operation_contracts::AccountErasureRequested::Owned = T
 pub type ratatoskr_operation_contracts::DeletionAckFamily::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::DeletionAckFamily::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::DeletionAckFamily::Error = never
 pub type ratatoskr_operation_contracts::DeletionAckFamily::Output = T
 pub type ratatoskr_operation_contracts::DeletionAckFamily::Owned = T
 pub type ratatoskr_operation_contracts::DeletionAckOutcome::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::DeletionAckOutcome::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::DeletionAckOutcome::Error = never
 pub type ratatoskr_operation_contracts::DeletionAckOutcome::Output = T
 pub type ratatoskr_operation_contracts::DeletionAckOutcome::Owned = T
 pub type ratatoskr_operation_contracts::DeletionAckRefusal::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::DeletionAckRefusal::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::DeletionAckRefusal::Error = never
 pub type ratatoskr_operation_contracts::DeletionAckRefusal::Output = T
 pub type ratatoskr_operation_contracts::DeletionAckRefusal::Owned = T
 pub type ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::Error = never
 pub type ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::Output = T
 pub type ratatoskr_operation_contracts::KnowledgeDeletionAcknowledged::Owned = T
 pub type ratatoskr_operation_contracts::OperationContractError::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationContractError::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationContractError::Error = never
 pub type ratatoskr_operation_contracts::OperationContractError::Output = T
 pub type ratatoskr_operation_contracts::OperationContractError::Owned = T
 pub type ratatoskr_operation_contracts::OperationKind::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::OperationKind::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationKind::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationKind::Error = never
 pub type ratatoskr_operation_contracts::OperationKind::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::OperationKind::Output = T
 pub type ratatoskr_operation_contracts::OperationKind::Owned = T
 pub type ratatoskr_operation_contracts::OperationProgressed::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationProgressed::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationProgressed::Error = never
 pub type ratatoskr_operation_contracts::OperationProgressed::Output = T
 pub type ratatoskr_operation_contracts::OperationProgressed::Owned = T
 pub type ratatoskr_operation_contracts::OperationReported::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationReported::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationReported::Error = never
 pub type ratatoskr_operation_contracts::OperationReported::Output = T
 pub type ratatoskr_operation_contracts::OperationReported::Owned = T
 pub type ratatoskr_operation_contracts::OperationResultKind::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::OperationResultKind::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationResultKind::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationResultKind::Error = never
 pub type ratatoskr_operation_contracts::OperationResultKind::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::OperationResultKind::Output = T
 pub type ratatoskr_operation_contracts::OperationResultKind::Owned = T
 pub type ratatoskr_operation_contracts::OperationResultRef::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationResultRef::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationResultRef::Error = never
 pub type ratatoskr_operation_contracts::OperationResultRef::Output = T
 pub type ratatoskr_operation_contracts::OperationResultRef::Owned = T
 pub type ratatoskr_operation_contracts::OperationSnapshot::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationSnapshot::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationSnapshot::Error = never
 pub type ratatoskr_operation_contracts::OperationSnapshot::Output = T
 pub type ratatoskr_operation_contracts::OperationSnapshot::Owned = T
 pub type ratatoskr_operation_contracts::OperationStage::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::OperationStage::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationStage::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationStage::Error = never
 pub type ratatoskr_operation_contracts::OperationStage::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::OperationStage::Output = T
 pub type ratatoskr_operation_contracts::OperationStage::Owned = T
 pub type ratatoskr_operation_contracts::OperationStatus::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::OperationStatus::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::OperationStatus::Error = never
 pub type ratatoskr_operation_contracts::OperationStatus::Output = T
 pub type ratatoskr_operation_contracts::OperationStatus::Owned = T
 pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Error = never
 pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Output = T
 pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Owned = T
 pub type ratatoskr_operation_contracts::PlatformStreamErasureRequested::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::PlatformStreamErasureRequested::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::PlatformStreamErasureRequested::Error = never
 pub type ratatoskr_operation_contracts::PlatformStreamErasureRequested::Output = T
 pub type ratatoskr_operation_contracts::PlatformStreamErasureRequested::Owned = T
 pub type ratatoskr_operation_contracts::ProgressPercent::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::ProgressPercent::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::ProgressPercent::Error = never
 pub type ratatoskr_operation_contracts::ProgressPercent::Error = ratatoskr_operation_contracts::OperationContractError
 pub type ratatoskr_operation_contracts::ProgressPercent::Output = T
 pub type ratatoskr_operation_contracts::ProgressPercent::Owned = T
 pub type ratatoskr_operation_contracts::ScheduleCronExpression::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::ScheduleCronExpression::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::ScheduleCronExpression::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::ScheduleCronExpression::Error = never
 pub type ratatoskr_operation_contracts::ScheduleCronExpression::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::ScheduleCronExpression::Output = T
 pub type ratatoskr_operation_contracts::ScheduleCronExpression::Owned = T
 pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Error = core::convert::Infallible
+pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Error = never
 pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Output = T
 pub type ratatoskr_operation_contracts::ScheduleRegistrationLabel::Owned = T

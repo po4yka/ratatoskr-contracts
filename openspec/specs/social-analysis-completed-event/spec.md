@@ -1,7 +1,8 @@
 # social-analysis-completed-event Specification
 
 ## Purpose
-TBD - created by archiving change add-social-analysis-completed-event. Update Purpose after archive.
+The typed fact with which Knowledge links a completed analysis to a social source, and the model and
+provider data that the fact must not carry.
 
 ## Requirements
 

@@ -102,5 +102,8 @@ fn dropped_field_pointers_report_every_lost_member() {
             "/nested/lost~0tilde".to_owned(),
         ]
     );
-    assert!(dropped_field_pointers(&input, &input).is_empty());
+    assert_eq!(
+        dropped_field_pointers(&input, &input),
+        [] as [std::string::String; 0]
+    );
 }
