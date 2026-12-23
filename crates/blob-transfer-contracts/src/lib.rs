@@ -40,7 +40,7 @@
 //! # What is deliberately absent
 //!
 //! No storage placement, quarantine or anomaly policy (receiving services own their bytes per the
-//! workspace store spec `blob-references`), no multipart-form alternative, no bus event and no
+//! workspace spec `blob-references`), no multipart-form alternative, no bus event and no
 //! command envelope (the completed fact is the receiver's own stored blob, announced by its
 //! existing surfaces), no parallelism scheduling, and no credential or token minting guidance
 //! beyond the entropy floor stated on the token type.

@@ -1,7 +1,6 @@
 //! Sites contracts: the documents and messages of `ratatoskr-sites` (changeset SITE-025). The
-//! cross-repository behaviour is defined in the workspace store: change `add-site-publications`,
-//! specs `site-manifest`, `site-publications`, `site-release-privacy` and
-//! `site-content-delivery`.
+//! cross-repository behaviour is defined in the specs `site-manifest`, `site-publications`,
+//! `site-release-privacy` and `site-content-delivery`, in `docs/specs/` of `ratatoskr-workspace`.
 //!
 //! # What is on the wire
 //!

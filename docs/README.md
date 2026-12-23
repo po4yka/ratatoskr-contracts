@@ -3,6 +3,7 @@
 > Status: Current  
 > Last reviewed: 2026-12-23
 
+- `specs/` — current behaviour, one file per capability.
 - `ARCHITECTURE.md` — contract families, canonical sources, generation, and compatibility architecture.
 - `ENGINEERING_RULES.md` — detailed rules that `AGENTS.md` points to: compatibility, envelope, generation, contract families, and testing.
 - `REQUIREMENTS.md` — contract repository requirements.

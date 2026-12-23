@@ -386,8 +386,8 @@ fn check_reports_orphaned_typescript_file() {
 }
 
 /// TS-1. After `generate()` every root type has exactly one `.ts` under `generated/typescript/`
-/// mirroring its schema path one-to-one (D1), exporting the final schema-id segment as the root
-/// type followed by every `$defs` member in sorted order (D4), with no imports and no `any`.
+/// mirroring its schema path one-to-one, exporting the final schema-id segment as the root
+/// type followed by every `$defs` member in sorted order, with no imports and no `any`.
 #[test]
 fn generated_typescript_artifacts_mirror_the_schema_tree() {
     let generated = generated();
@@ -495,7 +495,7 @@ fn generated_typescript_contains_no_timestamps() {
     }
 }
 
-/// TS-4. Fail-closed projection: a construct outside the D3 subset aborts naming the schema
+/// TS-4. Fail-closed projection: a construct outside the supported subset aborts naming the schema
 /// identifier rather than emitting an unsound approximation. Driven through the public seam
 /// directly, because the compiled-in registry cannot carry such a construct: the schemas come
 /// from schemars over real contract types, and `patternProperties` appears in none of them.

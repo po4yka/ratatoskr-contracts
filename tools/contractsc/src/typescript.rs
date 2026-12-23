@@ -1,13 +1,13 @@
 //! Projection of normalized JSON Schemas onto self-contained TypeScript declarations.
 //!
 //! The emitter consumes the same normalized schema values the JSON renderer emits — `$id`
-//! included — and produces one complete `.ts` source per contract (design decisions D1–D4 in
-//! `openspec/changes/add-typescript-generation/design.md`).
+//! included — and produces one complete `.ts` source per contract, as
+//! `docs/specs/typescript-generation.md` describes.
 //!
 //! # Fail-closed by construction
 //!
 //! Every schema node is dispatched on the constructs it actually carries, and every node is
-//! then *audited*: any keyword that neither the D3 mapping nor the inert annotation list
+//! then *audited*: any keyword that neither the type mapping nor the inert annotation list
 //! accounts for — `patternProperties`, `if`, string-typed schemas that are not primitives,
 //! and so on — aborts generation naming the offending construct and the contract's `$id`
 //! ([`GenError::UnrepresentableConstruct`]). The generator never emits an unsound
@@ -66,7 +66,7 @@ const OBJECT_SHAPE_KEYWORDS: &[&str] = &["type", "properties", "required", "addi
 /// complement within the JSON value universe, which has exactly six kinds.
 const NON_OBJECT_JSON: &str = "string | number | boolean | null | unknown[]";
 
-/// Derives the TypeScript output path from a JSON Schema output path (design decision D1):
+/// Derives the TypeScript output path from a JSON Schema output path:
 /// the leading `schemas/` segment becomes [`TYPESCRIPT_DIR`] and the trailing
 /// [`crate::SCHEMA_SUFFIX`] becomes `.ts`.
 ///
@@ -86,7 +86,7 @@ pub fn typescript_output_path(schema_output: &str) -> Option<String> {
 /// The input is the fully normalized schema value exactly as [`crate::render`] receives it,
 /// `$id` included; the output is the complete `.ts` file body: the root type export named
 /// after the final schema-id segment, followed by every `$defs` member exported in sorted
-/// order (D4). The leading provenance block comment is rendered around this body when the
+/// order. The leading provenance block comment is rendered around this body when the
 /// schema carries one.
 ///
 /// # Errors
@@ -105,7 +105,7 @@ pub fn emit_typescript(schema_id: &str, schema: &Value) -> Result<String, GenErr
         }
     }
 
-    // The provenance block rides in front of the body as a leading comment (design D5). Its
+    // The provenance block rides in front of the body as a leading comment. Its
     // `source_digest` member is *re-stamped*: the JSON family digests its own rendered bytes,
     // while this family digests the TypeScript body, so each artifact carries the digest of
     // the bytes it was actually emitted with.
@@ -207,7 +207,7 @@ pub struct SpawnOutcome {
     pub output: String,
 }
 
-/// How a `check-typescript` run ended (design D7).
+/// How a `check-typescript` run ended.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CompileVerdict {
     /// The scratch project compiled with zero errors.
@@ -225,7 +225,7 @@ pub enum CompileVerdict {
 /// through the injected runner. Resolution order: the caller-supplied environment override
 /// (the CLI passes `CONTRACTSC_TSC`) first, then `npx --no-install tsc`. The first candidate
 /// that *spawns* decides the verdict; a candidate that cannot spawn falls through to the next,
-/// and exhausting both yields actionable guidance rather than a raw npx error (design D7).
+/// and exhausting both yields actionable guidance rather than a raw npx error.
 ///
 /// # Errors
 ///
@@ -579,7 +579,7 @@ fn project_reference(reference: &Value, schema_id: &str) -> Result<String, GenEr
 }
 
 /// One union: branches keep document order, exact `{"type": "null"}` branches collapse into a
-/// trailing `| null` (D3), and an all-null union projects to plain `null`.
+/// trailing `| null`, and an all-null union projects to plain `null`.
 fn union(branches: &[Value], schema_id: &str) -> Result<String, GenError> {
     let mut parts = Vec::new();
     let mut nullable = false;
@@ -704,7 +704,7 @@ fn literal(value: &Value, schema_id: &str) -> Result<String, GenError> {
 }
 
 /// Appends the `JSDoc` for a node: its description verbatim, then a `Format:` note when the
-/// node carries a format keyword (D3). A node with neither produces nothing.
+/// node carries a format keyword. A node with neither produces nothing.
 fn push_jsdoc(out: &mut String, node: &Value, indent: usize) {
     let description = node
         .get("description")

@@ -2,7 +2,7 @@
 //!
 //! `docs/TESTING.md` T-adjacent: the editing-loop compile verifier. Every process spawn sits
 //! behind the injectable runner, so these cover success, diagnostics and a missing compiler
-//! without requiring `tsc` on the machine (design D7).
+//! without requiring `tsc` on the machine.
 
 #![allow(
     clippy::expect_used,

@@ -5,7 +5,7 @@
 
 ## Context
 
-`ARCHITECTURE.md` S6.1 states that version one of the Document IR is "the shared intersection used by Extractor and Knowledge" and that more block kinds are added only when both sides need them. The store spec `document-ir` in `ratatoskr-workspace` owns the cross-repository rule behind that sentence: anything a single service needs and no other reads stays inside that service. Neither document records how the gate operates: who proposes a kind, who must accept it, what evidence the proposal carries, or in what order the repositories may adopt it.
+`ARCHITECTURE.md` S6.1 states that version one of the Document IR is "the shared intersection used by Extractor and Knowledge" and that more block kinds are added only when both sides need them. The spec `docs/specs/document-ir.md` in `ratatoskr-workspace` owns the cross-repository rule behind that sentence: anything a single service needs and no other reads stays inside that service. Neither document records how the gate operates: who proposes a kind, who must accept it, what evidence the proposal carries, or in what order the repositories may adopt it.
 
 The canonical shape is a two-variant `#[non_exhaustive]` enum (`heading`, `paragraph`) serialized with `tag = "kind"` and `deny_unknown_fields`, and the generated JSON Schema closes the `kind` vocabulary the same way. Readers therefore reject an unknown kind discriminant at both layers instead of preserving it, which `fixtures/content/document/invalid/unknown-kind.json` pins as of this ADR. Blocks carry no preservation channel; ADR-0008's `extensions` ruling is envelope-scoped and does not reach into `DocumentBlock`.
 
@@ -17,7 +17,7 @@ A coordination check against both sides of the contract on 2026-08-26 found no l
 ## Drivers
 
 1. `ARCHITECTURE.md` S6.1/S6.2 promise a two-sided gate for kinds and provenance spans but name no procedure, so every extractor-side need restarts a negotiation from zero.
-2. The store spec `document-ir`: version one is the shared intersection; single-service needs stay service-private.
+2. The workspace spec `document-ir`: version one is the shared intersection; single-service needs stay service-private.
 3. `AGENTS.md` review requirements: every contract change names owning context, producers, consumers, field authority, compatibility classification, rollout order, and evidence.
 4. Development status is binding: one version only — no v2, no parallel majors, no deprecation windows. Only the repository owner changes that status.
 5. Readers reject unknown kinds and unknown fields loudly at both layers (fixture-pinned), so adoption order between repositories is not optional politeness; it is the only safe sequence.
@@ -28,9 +28,9 @@ A coordination check against both sides of the contract on 2026-08-26 found no l
 
 Against: driver 1. The first disagreement has no tiebreaker, and the sidecar/PDF history shows the practical outcome: needs get parked in service-private carriers rather than negotiated, or forced through without consumer evidence.
 
-### Option B — encode the procedure as a local OpenSpec capability spec
+### Option B — encode the procedure as a local capability spec
 
-Against: process text is not system behaviour; `openspec/specs/` here starts empty by policy and grows from behaviour changes, and the cross-repository facts already live in the store spec, which this repository cites rather than restates.
+Against: process text is not system behaviour; the specs here grow from behaviour changes, and the cross-repository facts already live in the workspace spec, which this repository cites rather than restates.
 
 ### Option C — one ADR with pointers from S6.1/S6.2 and the canonical type (chosen)
 

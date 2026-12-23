@@ -1,8 +1,7 @@
 //! Notes contracts: the events `ratatoskr-notes` publishes for connected Obsidian vaults
 //! (changeset OBS-023) and the write command it consumes (changeset OBS-024). The
-//! cross-repository behaviour is defined in the workspace store: change
-//! `add-notes-vault-connections`, specs `notes-vault-connections` and `notes-file-changes`, and
-//! change `add-notes-write-back`, spec `notes-write-command`.
+//! cross-repository behaviour is defined in the specs `notes-vault-connections`,
+//! `notes-file-changes` and `notes-write-command`, in `docs/specs/` of `ratatoskr-workspace`.
 //!
 //! # What is on the wire
 //!

@@ -265,7 +265,7 @@ Rules:
 
 ### 5.8. Blob transfer contracts
 
-The legacy monolith accepted uploads synchronously in one process; the fleet cannot. `ratatoskr-blob-transfer-contracts` is the shared chunked, resumable, digest-first transfer discipline between upload-capable clients (`ratatoskr-mobile`, `ratatoskr-export-agent`) and receiving services' blob stores (AI-archive receipts, extractor): six document contracts, one per message shape, in the `transfer` family. Routing context comes from platform ADR-0015 — the calls traverse edge under its `transfer` route class to per-service receipts — and a stored outcome yields exactly the `BlobRef` the workspace store spec `blob-references` defines.
+The legacy monolith accepted uploads synchronously in one process; the fleet cannot. `ratatoskr-blob-transfer-contracts` is the shared chunked, resumable, digest-first transfer discipline between upload-capable clients (`ratatoskr-mobile`, `ratatoskr-export-agent`) and receiving services' blob stores (AI-archive receipts, extractor): six document contracts, one per message shape, in the `transfer` family. Routing context comes from platform ADR-0015 — the calls traverse edge under its `transfer` route class to per-service receipts — and a stored outcome yields exactly the `BlobRef` `docs/specs/blob-references.md` of `ratatoskr-workspace` defines.
 
 ```rust
 pub struct UploadSessionRequest {
@@ -299,7 +299,7 @@ Rules:
 
 ### 5.9. Notes contracts
 
-`ratatoskr-notes` connects Obsidian vaults and tells Knowledge what changed (changeset OBS-023). The cross-repository behaviour is defined in the workspace store, specs `notes-vault-connections` and `notes-file-changes`; this section states only the wire shape.
+`ratatoskr-notes` connects Obsidian vaults and tells Knowledge what changed (changeset OBS-023). The cross-repository behaviour is defined in `docs/specs/` of `ratatoskr-workspace`, in `notes-vault-connections.md` and `notes-file-changes.md`; this section states only the wire shape.
 
 ```rust
 pub struct VaultConnected {          // notes.vault.connected.v1; VaultDisconnected has the same fields

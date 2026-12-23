@@ -1,0 +1,44 @@
+# Notification contracts
+
+The one event with which a service raises a notification for a user. Declared producers are `ratatoskr-knowledge`,
+`ratatoskr-github`, `ratatoskr-vault` and `ratatoskr-x`; `ratatoskr-telegram` consumes it. No service publishes it yet,
+see [unwired audiences](unwired-audiences.md).
+
+## Payload
+
+- Every notification is a `platform.notification.raised.v1` payload in the event envelope. The envelope aggregate is
+  `notification:<uuid>`.
+- Required: `notification_id` (a bare UUID), `class_registry_version`, `class`, `recipient` and `title`. Optional:
+  `message`, `operation_ref`, `analysis_ref`, `priority_hint` and `quiet_hours`. An absent optional member stays
+  absent.
+- `title` and `message` are carrier-safe text.
+- `recipient` is `user:<uuid>`. Another owner kind or spelling is refused by both layers.
+- `operation_ref` and `analysis_ref` are opaque `<kind>:<id>` pointers. The contract does not interpret their kind.
+- A typed read of an envelope with another event type fails and names the expected type.
+
+## Classes
+
+- Version 1 of the registry knows `operation_completed`, `operation_failed`, `analysis_ready`, `backup_outcome`,
+  `watch_triggered` and `archive_imported`.
+- An unknown well-formed class is kept as it is and reported as unrecognized, never refused.
+- A class starts with a lowercase letter and has at most 32 characters: lowercase letters, digits, `_` and `-`.
+  Anything else is refused by both layers.
+- `class_registry_version` is above zero and says which vocabulary the producer used.
+
+## Delivery hints
+
+The hints are advisory. Without them the consumer applies its own defaults, and this contract enforces nothing.
+
+- `priority_hint` is `low`, `normal` or `high`.
+- `quiet_hours` has two offsets from UTC midnight in seconds, each 0 to 86399 and not equal. A start after the end
+  crosses midnight. An offset out of range is refused by both layers.
+
+## Extensions
+
+A producer leaves `extensions` empty: what a consumer should read is a typed field. An unknown member from a later
+producer is kept and emitted again unchanged.
+
+The JSON Schema accepts a registry version of 0 and equal quiet-hour offsets; the Rust type refuses both.
+
+Tests: `crates/notification-contracts/tests/payload.rs`, `crates/notification-contracts/tests/taxonomy.rs`,
+`crates/notification-contracts/tests/hints.rs`, `crates/notification-contracts/tests/envelope.rs`.

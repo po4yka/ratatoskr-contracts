@@ -154,10 +154,10 @@ pub fn generate(
 
         generated.insert(PathBuf::from(&declared.output), render::render(&schema));
 
-        // The TypeScript family mirrors the JSON Schema family one-to-one (design D1): the path
+        // The TypeScript family mirrors the JSON Schema family one-to-one: the path
         // is derived mechanically from the same `output` field, and the emitter consumes the
         // very value the JSON renderer serialized — provenance block included, so the `.ts`
-        // header can name the same contract identity (D2, D5).
+        // header can name the same contract identity.
         let Some(typescript_output) = typescript::typescript_output_path(&declared.output) else {
             continue;
         };

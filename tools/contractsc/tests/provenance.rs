@@ -249,7 +249,7 @@ fn header_members(header: &str) -> Vec<&str> {
 
 /// P-TS-1. Each `.ts` artifact opens with the provenance block comment: the generated-file
 /// marker as the first member line, then the remaining eight members, and no timestamp member
-/// anywhere — the same nine-member rigor the JSON family carries (design D5).
+/// anywhere — the same nine-member rigor the JSON family carries.
 #[test]
 fn typescript_header_carries_required_members() {
     for (path, file) in typescript_generated() {
