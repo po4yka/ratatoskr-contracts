@@ -5,6 +5,17 @@
   "description": "Payload of `social.source.updated.v1`: an existing source's normalized record changed.\n\nCarries the full current snapshot rather than a delta, for the same reason as\n[`SocialSourceCaptured`]: no prior event is needed to interpret this one, so replay after a\ngap converges to the producer's latest state instead of replaying every intermediate one.",
   "type": "object",
   "properties": {
+    "operation_id": {
+      "description": "The operation that the consumer ends when it is done with this fact. Optional and omitted\nwhen absent; a bare canonical UUID.\n\nPresent: a user waits for this post. The producer left the operation `running`, and the\nconsumer that analyzes the post reports its terminal status, also when it decides to analyze\nnothing. Absent: nobody waits, as for a bookmark or an export, or the producer has ended the\noperation already. The consumer then reports nothing.\n\nOnly the presence of this member decides. A consumer MUST NOT take an operation from the\n`correlation_id` or the `causation_id` of the envelope: they trace the work and request\nnothing, and they can name an operation that has ended.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OperationId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "source": {
       "description": "The source's record as it now stands.",
       "$ref": "#/$defs/SocialSourceSnapshot"
@@ -22,7 +33,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:77f871feaa22cb2c5e35d714ba646c64a6f00ba8598b0afedc2634a95a628b01",
+    "source_digest": "sha256:e3d23d43bc64daeb7f2cc84a57e7aa18cb9cde7ff0233c5bb01f95126d0de153",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -36,7 +47,7 @@
           "const": "official_api"
         },
         {
-          "description": "The user pushed it in through an OS or browser share target.",
+          "description": "The user pushed it in through an OS or browser share target that hands the post to the\nsocial service itself.",
           "type": "string",
           "const": "share_extension"
         },
@@ -44,6 +55,11 @@
           "description": "The user pushed it in through a browser extension.",
           "type": "string",
           "const": "browser_extension"
+        },
+        {
+          "description": "The user sent the link itself, through the bot, the web client or the share menu of a phone,\nand Platform routed it by its address. The channel is not recorded.",
+          "type": "string",
+          "const": "sent_link"
         },
         {
           "description": "Resolved from the platform's public, unauthenticated metadata surface (oEmbed-style).",
@@ -222,6 +238,16 @@
       ],
       "maxLength": 255,
       "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$"
+    },
+    "OperationId": {
+      "title": "OperationId",
+      "description": "Identity of one long-running operation, stable for its whole lifecycle. Bare canonical lowercase hyphenated UUID; not namespaced.",
+      "type": "string",
+      "format": "uuid",
+      "examples": [
+        "018f0000-0000-7000-8000-000000000001"
+      ],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
     "Platform": {
       "title": "Platform",

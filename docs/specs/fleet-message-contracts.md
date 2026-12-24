@@ -29,8 +29,6 @@ Two services report one operation. It lasts until the analysis ends.
   for that report.
 - `result_kind` and `stage` are open vocabularies, and this repository checks only their grammar.
 
-Planned: today Extractor ends every capture itself and sets no `operation_id`, and Knowledge sends no report.
-
 ## AI archive receipt
 
 The `platform_receipt` module of `ratatoskr-ai-archive-contracts` exports the receipt path, the media type, the
@@ -48,6 +46,14 @@ was computed. `AiConversationAdded::validate` and `AiConversationUpdated::valida
 `ChannelDigestManifest::to_canonical_bytes` emits compact JSON with sorted keys. `from_canonical_bytes` refuses bytes
 that are not the canonical form of their value, for example reordered keys, with `ManifestIntegrity`.
 
+- The content of a source has at most 16,384 bytes (`MAX_CONTENT_BYTES`). It is the complete post, or its beginning with
+  `content_truncated: true`. It is never truncated without that mark.
+- An absent `content_truncated` means false. The canonical form leaves a false out, so an explicit `false` fails with
+  `ManifestIntegrity`, and a manifest without a truncated post keeps its bytes and its hash.
+- `content_digest` covers the content as the manifest carries it, not the part that was cut off.
+- The contract limits the sources (100), the channels (20) and the content of each source, but not the bytes of the whole
+  manifest. The limits allow more than 1,638,400 bytes.
+
 ## Content capture
 
 `ContentCaptureRequested` needs exactly one source: an `http` or `https` `url` of at most 2048 bytes, or a `blob`
@@ -61,9 +67,19 @@ One set of builders makes the reports, and `report_envelope` wraps them in the e
 |---|---|---|---|
 | Queued | `queued` | None | - |
 | Preserved | `succeeded` | None, with a `social.post` result | - |
+| Handed over | `running`, stage `analysis` | None, with a `social.post` result | - |
 | Unavailable, `Deleted` | `failed` | `social.source.deleted` | No |
 | Unavailable, `Inaccessible` | `failed` | `social.source.unavailable` | No |
 | Unavailable, `Transient` | `failed` | `social.source.unavailable` | Yes |
+
+- The handed-over report goes with a `social.source.captured.v1` or `social.source.updated.v1` that carries the same
+  `operation_id`. The consumer of that fact then ends the operation, as it does for a document.
+- A capture that publishes no such fact, for example because the post did not change, ends with the preserved report.
+  Nobody else would end it.
+- One operation gets one terminal report: preserved, unavailable, or the one of the consumer after a hand-over.
+
+Planned: no service hands a post over yet. X, Instagram and Threads end every capture with the preserved report, and
+Knowledge does not read `operation_id` of a social fact.
 
 ## Live message registry
 

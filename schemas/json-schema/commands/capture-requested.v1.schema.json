@@ -6,11 +6,11 @@
   "type": "object",
   "properties": {
     "acquisition": {
-      "description": "This lane is an explicit browser-extension capture.",
+      "description": "How the user sent the permalink: `browser_extension` or `sent_link`. The owner refuses every\nother method on this lane.",
       "$ref": "#/$defs/AcquisitionMethod"
     },
     "captured_at": {
-      "description": "Instant the browser captured the permalink.",
+      "description": "Instant the user captured the permalink: by the clock of the browser extension for\n`browser_extension`, and by the clock of Platform when it accepted a `sent_link`.",
       "$ref": "#/$defs/WireTimestamp"
     },
     "idempotency_key": {
@@ -52,7 +52,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:989c70e0062f3bbda11b22ce184aa3bf5e3ea407000e2ca8c750e4e95907ea7f",
+    "source_digest": "sha256:0cf0893712ce8016b978c516b204e71dec645f2530bbe64d92a2a52f5f86c512",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -66,7 +66,7 @@
           "const": "official_api"
         },
         {
-          "description": "The user pushed it in through an OS or browser share target.",
+          "description": "The user pushed it in through an OS or browser share target that hands the post to the\nsocial service itself.",
           "type": "string",
           "const": "share_extension"
         },
@@ -74,6 +74,11 @@
           "description": "The user pushed it in through a browser extension.",
           "type": "string",
           "const": "browser_extension"
+        },
+        {
+          "description": "The user sent the link itself, through the bot, the web client or the share menu of a phone,\nand Platform routed it by its address. The channel is not recorded.",
+          "type": "string",
+          "const": "sent_link"
         },
         {
           "description": "Resolved from the platform's public, unauthenticated metadata surface (oEmbed-style).",

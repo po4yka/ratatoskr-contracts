@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:bf70fccd0d91d22b5908ae09771750301f659c0407049c2290a7c11bc4a5387c
+ * source_digest: sha256:03eaad6043bdd5e8fb5ad37197702fae9f9e981da34d75b6ff4eb2a22db3a010
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -15,11 +15,13 @@
  */
 export interface SocialCaptureRequested {
  /**
-  * This lane is an explicit browser-extension capture.
+  * How the user sent the permalink: `browser_extension` or `sent_link`. The owner refuses every
+  * other method on this lane.
   */
  acquisition: AcquisitionMethod;
  /**
-  * Instant the browser captured the permalink.
+  * Instant the user captured the permalink: by the clock of the browser extension for
+  * `browser_extension`, and by the clock of Platform when it accepted a `sent_link`.
   */
  captured_at: WireTimestamp;
  /**
@@ -53,7 +55,7 @@ export interface SocialCaptureRequested {
  * unrecognized method under a default is how provenance rots. Adding a variant is an additive
  * wire change that consumers adopt by upgrading.
  */
-export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "public_resolution" | "data_export" | "legacy_import";
+export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "sent_link" | "public_resolution" | "data_export" | "legacy_import";
 
 /**
  * A content digest with an explicit algorithm.

@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:e571f9df46b05b040a9d096866cc9118053dfdc3a04b0e892eff55e800a626f6
+ * source_digest: sha256:23e6b76272c1ed52710ad286cbb0f7c19eb15350ad1c1df2fb5effc9e5f90f54
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -18,6 +18,20 @@
  * gap converges to the producer's latest state instead of replaying every intermediate one.
  */
 export interface SocialSourceUpdated {
+ /**
+  * The operation that the consumer ends when it is done with this fact. Optional and omitted
+  * when absent; a bare canonical UUID.
+  *
+  * Present: a user waits for this post. The producer left the operation `running`, and the
+  * consumer that analyzes the post reports its terminal status, also when it decides to analyze
+  * nothing. Absent: nobody waits, as for a bookmark or an export, or the producer has ended the
+  * operation already. The consumer then reports nothing.
+  *
+  * Only the presence of this member decides. A consumer MUST NOT take an operation from the
+  * `correlation_id` or the `causation_id` of the envelope: they trace the work and request
+  * nothing, and they can name an operation that has ended.
+  */
+ operation_id?: OperationId | null;
  /**
   * The source's record as it now stands.
   */
@@ -33,7 +47,7 @@ export interface SocialSourceUpdated {
  * unrecognized method under a default is how provenance rots. Adding a variant is an additive
  * wire change that consumers adopt by upgrading.
  */
-export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "public_resolution" | "data_export" | "legacy_import";
+export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "sent_link" | "public_resolution" | "data_export" | "legacy_import";
 
 /**
  * A provider handle (screen name) in its bare form, without the `@` presentation prefix.
@@ -152,6 +166,13 @@ export type FieldPath = string;
  * Internet media type of stored bytes, without parameters.
  */
 export type MediaType = string;
+
+/**
+ * Identity of one long-running operation, stable for its whole lifecycle. Bare canonical lowercase hyphenated UUID; not namespaced.
+ *
+ * Format: uuid.
+ */
+export type OperationId = string;
 
 /**
  * The platform a social source originates from, e.g. `x`, `instagram`, `threads`.

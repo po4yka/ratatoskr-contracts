@@ -14,9 +14,6 @@
 The payload type does not see the envelope, so it does not compare the two spellings of the operation. A consumer uses
 `payload.operation_id`.
 
-Planned: Platform still writes this command with its older envelope, which has no `issued_at`, `producer`, `aggregate_id` or
-`schema_version`. `CommandEnvelope` refuses that message.
-
 ## What a consumer can rely on
 
 - One operation gets at most one command: for the first cancel while it is pending. A repeat and a cancel of a finished operation send
@@ -25,7 +22,8 @@ Planned: Platform still writes this command with its older envelope, which has n
 - The operation becomes `cancelled` only when its service reports it with `platform.operation.reported.v1`. The cancel may
   arrive after the work has finished; then the reported result stands.
 
-The registry declares Extractor, Knowledge, ChatGPT and Claude as consumers. None of them reads the command yet, and
-the test of the [unwired audiences](unwired-audiences.md) lists them with that reason.
+The registry declares Extractor, Knowledge, ChatGPT and Claude as consumers. Extractor and Knowledge read the command.
+ChatGPT and Claude do not read it yet, and the test of the [unwired audiences](unwired-audiences.md) lists them with that
+reason.
 
 Tests: `crates/operation-contracts/tests/operation_cancel.rs`, `tools/contractsc/tests/live_message_types.rs`.

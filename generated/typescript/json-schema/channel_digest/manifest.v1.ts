@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:da434ae3e93f08a4c8f3c0df97e21dde48c58cbf075dc3cbf4e76fd74a161822
+ * source_digest: sha256:44647bde496f3ec2e73ec33dcdcac4f4e00411be87368c23564e31a8dbc91f13
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -59,8 +59,8 @@ export type ChannelDigestManifestSchema = "channel_digest_manifest.v1";
 /**
  * One immutable selected public-channel post revision.
  *
- * `content` is complete normalized untrusted text and is never truncated: a post that does not
- * fit [`MAX_CONTENT_BYTES`] is not selectable.
+ * `content` is normalized untrusted text. It is the complete post, or its beginning with
+ * `content_truncated` set. It is never truncated without that mark.
  */
 export interface ChannelDigestManifestSource {
  /**
@@ -74,13 +74,21 @@ export interface ChannelDigestManifestSource {
   */
  channel_ref: string;
  /**
-  * Complete normalized post revision, 1 to 16384 UTF-8 bytes.
+  * Normalized post revision, 1 to 16384 UTF-8 bytes: complete, or only the beginning when
+  * `content_truncated` is true.
   */
  content: string;
  /**
-  * SHA-256 of the exact UTF-8 bytes of `content`.
+  * SHA-256 of the exact UTF-8 bytes of `content`, so of the beginning only when the content is
+  * truncated. Two revisions that differ after the cut have the same digest.
   */
  content_digest: ContentDigest;
+ /**
+  * True when the post is longer than `content`, and the rest is missing here. Absent means
+  * false, and the canonical bytes leave a false out, so a manifest without a truncated post
+  * keeps the bytes that it had before this member existed.
+  */
+ content_truncated?: boolean;
  /**
   * Provider message identity within the channel, a decimal integer of 1 to 32 digits.
   */

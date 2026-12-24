@@ -114,3 +114,14 @@ fn maps_each_social_owner_to_its_own_command_subject() {
         "threads.capture.requested.v1"
     );
 }
+
+/// Platform routes a link by its address, whatever channel the user sent it through.
+#[test]
+fn a_sent_link_is_an_acquisition_of_its_own() {
+    let capture: SocialCaptureRequested = serde_json::from_str(include_str!(
+        "../../../fixtures/commands/social.capture.requested.v1/valid/threads-sent-link.json"
+    ))
+    .expect("the fixture decodes");
+    assert_eq!(capture.acquisition, AcquisitionMethod::SentLink);
+    assert_eq!(capture.saved_authority, SavedAuthority::ExplicitUserCapture);
+}

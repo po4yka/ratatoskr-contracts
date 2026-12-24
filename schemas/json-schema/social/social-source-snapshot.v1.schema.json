@@ -161,7 +161,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:6f46779b3c8b5c467955ce87255e31653cdc96be966aa9c5a24f4b23f120216e",
+    "source_digest": "sha256:5f71584f7f528eb49d703603d8e6e87463d1616b15ebc8759e1264cd985c5404",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -175,7 +175,7 @@
           "const": "official_api"
         },
         {
-          "description": "The user pushed it in through an OS or browser share target.",
+          "description": "The user pushed it in through an OS or browser share target that hands the post to the\nsocial service itself.",
           "type": "string",
           "const": "share_extension"
         },
@@ -183,6 +183,11 @@
           "description": "The user pushed it in through a browser extension.",
           "type": "string",
           "const": "browser_extension"
+        },
+        {
+          "description": "The user sent the link itself, through the bot, the web client or the share menu of a phone,\nand Platform routed it by its address. The channel is not recorded.",
+          "type": "string",
+          "const": "sent_link"
         },
         {
           "description": "Resolved from the platform's public, unauthenticated metadata surface (oEmbed-style).",

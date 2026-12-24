@@ -25,10 +25,14 @@
 pub enum AcquisitionMethod {
     /// Read from the platform's supported, authenticated API.
     OfficialApi,
-    /// The user pushed it in through an OS or browser share target.
+    /// The user pushed it in through an OS or browser share target that hands the post to the
+    /// social service itself.
     ShareExtension,
     /// The user pushed it in through a browser extension.
     BrowserExtension,
+    /// The user sent the link itself, through the bot, the web client or the share menu of a phone,
+    /// and Platform routed it by its address. The channel is not recorded.
+    SentLink,
     /// Resolved from the platform's public, unauthenticated metadata surface (oEmbed-style).
     PublicResolution,
     /// Parsed out of a provider data export the user supplied.

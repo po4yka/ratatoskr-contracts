@@ -1,0 +1,20 @@
+{
+  "source": {
+    "social_source_id": "018f0000-0000-7000-8000-000000000a31",
+    "platform": "threads",
+    "external_post_id": "C8abcDEF_12",
+    "permalink": "https://threads.test/@example_user/post/C8abcDEF_12",
+    "owner": "user:018f0000-0000-7000-8000-000000000005",
+    "captured_at": "2026-12-24T10:00:00Z",
+    "text": "A post that the user sent as a link.",
+    "content_digest": {
+      "algorithm": "sha256",
+      "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "acquisition": "sent_link",
+    "saved_authority": "explicit_user_capture",
+    "completeness": "complete",
+    "upstream_availability": "available"
+  },
+  "operation_id": "operation:018f0000-0000-7000-8000-000000000a21"
+}

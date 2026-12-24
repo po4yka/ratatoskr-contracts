@@ -2,7 +2,8 @@
 
 The one event with which a service raises a notification for a user. Declared producers are `ratatoskr-knowledge`,
 `ratatoskr-github`, `ratatoskr-vault`, `ratatoskr-x`, `ratatoskr-platform`, `ratatoskr-sites` and
-`ratatoskr-channel-digests`; `ratatoskr-telegram` consumes it. No service publishes it yet, see [unwired audiences](unwired-audiences.md).
+`ratatoskr-channel-digests`; `ratatoskr-telegram` consumes it. Knowledge, Platform and
+Sites publish it. The others do not yet, see [unwired audiences](unwired-audiences.md).
 
 ## Payload
 
@@ -20,8 +21,8 @@ The one event with which a service raises a notification for a user. Declared pr
 
 - Version 1 of the registry knows `operation_completed`, `operation_failed`, `analysis_ready`, `backup_outcome`,
   `watch_triggered`, `archive_imported`, `budget_reached` and `site_published`.
-- `budget_reached`: a spending limit for AI work was reached, and the work that needs more waits for the next budget
-  period.
+- `budget_reached`: a spending limit was reached, for AI work or for the paid API of a provider, and the work that needs
+  more waits for the next budget period. The title says which limit it is.
 - `site_published`: a new release of a site became current. A build that failed is `operation_failed`.
 - An unknown well-formed class is kept as it is and reported as unrecognized, never refused.
 - A class starts with a lowercase letter and has at most 32 characters: lowercase letters, digits, `_` and `-`.

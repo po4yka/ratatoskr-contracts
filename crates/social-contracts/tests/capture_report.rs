@@ -13,9 +13,9 @@ use ratatoskr_identifiers::{
 };
 use ratatoskr_operation_contracts::{OperationReported, OperationStage, OperationStatus};
 use ratatoskr_social_contracts::{
-    SOCIAL_POST_RESULT_KIND, STAGE_PRESERVED, STAGE_QUEUED, STAGE_UNAVAILABLE,
-    SocialCaptureOutcomeCode, SocialContractError, SourceUnavailability, preserved_report,
-    queued_report, report_envelope, unavailable_report,
+    SOCIAL_POST_RESULT_KIND, STAGE_ANALYSIS, STAGE_PRESERVED, STAGE_QUEUED, STAGE_UNAVAILABLE,
+    SocialCaptureOutcomeCode, SocialContractError, SourceUnavailability, handed_over_report,
+    preserved_report, queued_report, report_envelope, unavailable_report,
 };
 
 const OPERATION: &str = "018f0000-0000-7000-8000-000000000a21";
@@ -49,7 +49,7 @@ fn assert_golden(report: &OperationReported, name: &str) {
 }
 
 #[test]
-fn builders_reproduce_the_four_golden_fixtures_byte_for_byte() {
+fn builders_reproduce_the_golden_fixtures_byte_for_byte() {
     assert_golden(
         &queued_report(operation()).expect("builds"),
         "social-capture-queued.json",
@@ -61,6 +61,14 @@ fn builders_reproduce_the_four_golden_fixtures_byte_for_byte() {
         )
         .expect("builds"),
         "social-capture-preserved.json",
+    );
+    assert_golden(
+        &handed_over_report(
+            operation(),
+            SocialSourceId::parse(SOURCE).expect("a canonical UUID"),
+        )
+        .expect("builds"),
+        "social-capture-handed-over.json",
     );
     assert_golden(
         &unavailable_report(operation(), SourceUnavailability::Deleted).expect("builds"),
@@ -78,6 +86,7 @@ fn stages_statuses_codes_and_retryability_follow_the_taxonomy() {
     assert_eq!(STAGE_QUEUED, "capture_queued");
     assert_eq!(STAGE_PRESERVED, "capture_preserved");
     assert_eq!(STAGE_UNAVAILABLE, "capture_unavailable");
+    assert_eq!(STAGE_ANALYSIS, "analysis");
 
     let queued = queued_report(operation()).expect("builds");
     assert_eq!(queued.status, OperationStatus::Queued);
@@ -97,6 +106,12 @@ fn stages_statuses_codes_and_retryability_follow_the_taxonomy() {
     assert_eq!(target.kind().as_str(), "social_source");
     assert_eq!(target.to_wire(), format!("social_source:{SOURCE}"));
     assert!(preserved.error.is_none() && preserved.warnings.is_empty());
+
+    // The same post, but the operation goes on: the consumer of the fact ends it.
+    let handed_over = handed_over_report(operation(), source).expect("builds");
+    assert_eq!(handed_over.status, OperationStatus::Running);
+    assert_eq!(handed_over.results, preserved.results);
+    assert!(handed_over.error.is_none() && handed_over.warnings.is_empty());
 
     for (reason, code, retryable) in [
         (

@@ -71,6 +71,7 @@ fn source(
         )),
         content_digest: digest_of(&content),
         content,
+        content_truncated: false,
         public_link: None,
         revision,
     }
@@ -403,5 +404,53 @@ fn manifest_path_and_header_constants_match_the_documented_values() {
     assert_eq!(
         sha256_hex(b"abc"),
         "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    );
+}
+
+#[test]
+fn cut_content_is_marked_and_whole_content_hashes_as_before() {
+    let whole = fixture();
+    assert!(whole.sources.iter().all(|source| !source.content_truncated));
+    let whole_bytes = whole.to_canonical_bytes().expect("encodes");
+    assert_eq!(
+        sha256_hex(&whole_bytes),
+        GOLDEN_SHA256,
+        "a manifest without the mark keeps its bytes and its hash"
+    );
+
+    let mut cut = whole;
+    cut.sources[0].content_truncated = true;
+    let bytes = cut.to_canonical_bytes().expect("encodes");
+    let text = String::from_utf8(bytes.clone()).expect("UTF-8");
+    assert!(
+        text.contains(r#"},"content_truncated":true,"message_id":"101""#),
+        "keys are sorted: {text}"
+    );
+    assert_ne!(
+        sha256_hex(&bytes),
+        GOLDEN_SHA256,
+        "the hash covers the mark"
+    );
+    assert_eq!(
+        ChannelDigestManifest::from_canonical_bytes(&bytes).expect("decodes"),
+        cut
+    );
+
+    // One meaning has one spelling: `false` is written by leaving the member out.
+    let explicit = text.replace(
+        r#""content_truncated":true"#,
+        r#""content_truncated":false"#,
+    );
+    assert_eq!(
+        ChannelDigestManifest::from_canonical_bytes(explicit.as_bytes()),
+        Err(ChannelDigestContractError::ManifestIntegrity)
+    );
+
+    // The mark allows no larger content.
+    cut.sources[0].content = "a".repeat(16_385);
+    cut.sources[0].content_digest = digest_of(&cut.sources[0].content);
+    assert_eq!(
+        cut.validate(),
+        Err(ChannelDigestContractError::ManifestInvalid)
     );
 }

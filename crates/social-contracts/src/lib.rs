@@ -40,8 +40,9 @@ mod vocabulary;
 pub use crate::author::SocialAuthor;
 pub use crate::capture::{SocialCaptureProvider, SocialCaptureRequested};
 pub use crate::capture_report::{
-    SOCIAL_POST_RESULT_KIND, STAGE_PRESERVED, STAGE_QUEUED, STAGE_UNAVAILABLE,
-    SourceUnavailability, preserved_report, queued_report, report_envelope, unavailable_report,
+    SOCIAL_POST_RESULT_KIND, STAGE_ANALYSIS, STAGE_PRESERVED, STAGE_QUEUED, STAGE_UNAVAILABLE,
+    SourceUnavailability, handed_over_report, preserved_report, queued_report, report_envelope,
+    unavailable_report,
 };
 pub use crate::collection::SocialFolderMembership;
 pub use crate::error::SocialContractError;

@@ -38,7 +38,8 @@ pub struct RepositoryAnalysisRequested {
     /// Exact analysis family requested. This first contract admits no alternative major.
     pub requested_contract: RepositoryAnalysisContract,
 
-    /// Catalog-generated idempotency key for the same repository revision and contract.
+    /// Catalog-generated idempotency key for one request. A redelivery repeats it. A new request
+    /// has a new key, also when the repository is back at a revision that was requested before.
     pub idempotency_key: ContentDigest,
 
     /// Unknown-but-preserved additive fields.

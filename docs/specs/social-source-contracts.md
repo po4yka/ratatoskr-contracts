@@ -15,6 +15,9 @@ The wire shapes of a saved social post. `ratatoskr-x`, `ratatoskr-instagram` and
 ## How it was saved
 
 - `acquisition` and `saved_authority` are closed. An unknown value is refused by both layers.
+- `acquisition` is `official_api`, `share_extension`, `browser_extension`, `sent_link`, `public_resolution`,
+  `data_export` or `legacy_import`. `sent_link` means that the user sent the link itself and Platform routed it by its
+  address. `share_extension` means a share target that hands the post to the social service itself.
 - An explicit capture from Instagram or Threads is only ever `explicit_user_capture`, and nothing in the payload claims
   membership in a saved list of the provider. `authoritative_platform_state` is only for a platform that exposes its
   saved state through a supported channel.
@@ -48,6 +51,10 @@ interpret or rewrite it.
 | `social.source.removed.v1` | The library no longer holds the source |
 
 - Captured and updated events carry the whole snapshot, so no earlier event is needed.
+- Captured and updated events may carry `operation_id`, a bare UUID. Present: a user waits for the post, the producer
+  left the operation `running`, and the consumer that analyzes the post must report its terminal status, also when it
+  analyzes nothing. Absent, as for bookmarks and exports: the consumer reports nothing. Only its presence decides, never
+  the `correlation_id` or the `causation_id` of the envelope.
 - A removed event carries the source id, the owner, the instant by the producer's clock, and a reason:
   `user_requested` or `retention_policy`. Another reason is refused by both layers. It says nothing about availability
   at the provider.

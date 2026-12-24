@@ -38,8 +38,8 @@ pub enum NotificationClass {
     WatchTriggered,
     /// A provider AI-archive export finished importing as normalized evidence.
     ArchiveImported,
-    /// A spending limit for AI work was reached, and the work that needs more waits for the next
-    /// budget period.
+    /// A spending limit was reached, for AI work or for the paid API of a provider, and the work
+    /// that needs more waits for the next budget period.
     BudgetReached,
     /// A new release of one of the user's sites became current. A build that failed is
     /// `operation_failed`.

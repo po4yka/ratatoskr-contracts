@@ -1,0 +1,12 @@
+{
+  "operation_id": "018f0000-0000-7000-8000-000000000a21",
+  "idempotency_key": {
+    "algorithm": "sha256",
+    "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "original_permalink": "https://threads.test/@example_user/post/C8abcDEF_12",
+  "captured_at": "2026-12-24T10:00:00Z",
+  "provider": "threads",
+  "acquisition": "sent_link",
+  "saved_authority": "explicit_user_capture"
+}

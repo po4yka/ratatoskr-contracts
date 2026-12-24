@@ -415,7 +415,7 @@ consumers      = ["ratatoskr-instagram", "ratatoskr-threads", "ratatoskr-x"]
 crate_name     = "ratatoskr-social-contracts"
 canonical_path = "crates/social-contracts/src/capture.rs"
 fixtures_dir   = "fixtures/commands/social.capture.requested.v1"
-summary        = "Explicit browser social-permalink capture request routed by source provenance."
+summary        = "Explicit capture request for one social permalink, routed to the service that owns the provider."
 
 [[contract.root_type]]
 rust_path      = "ratatoskr_social_contracts::SocialCaptureRequested"
@@ -429,7 +429,7 @@ pointer     = "/properties/captured_at"
 authority   = "observed"
 nullability = "required"
 unit        = "instant_rfc3339_utc_canonical"
-note        = "Instant the Browser Extension recorded the user's explicit capture, according to the extension clock."
+note        = "Instant of the user's explicit capture: by the clock of the browser extension, or by the clock of Platform for a sent link."
 
 [contract.command]
 command_type = "social.capture.requested.v1"
