@@ -12,6 +12,17 @@
     "document_blob": {
       "description": "The extractor-owned blob that stores the Document IR bytes.",
       "$ref": "#/$defs/BlobRef"
+    },
+    "operation_id": {
+      "description": "The operation that the consumer ends when its analysis of this document ends. Optional and\nomitted when absent; a bare canonical UUID.\n\nPresent: the producer left the operation `running`, and the consumer that analyzes the\ndocument reports its terminal status. Absent: the producer has ended the operation already,\nand the consumer reports nothing.\n\nOnly the presence of this member decides. A consumer MUST NOT take an operation from the\n`correlation_id` or the `causation_id` of the envelope: they trace the work and request\nnothing, and they can name an operation that has ended.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OperationId"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "additionalProperties": true,
@@ -27,7 +38,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:8a23a4809e8b38d692c1345b6b5d070802b878f30f509d2fbd70f8185a4bfe7d",
+    "source_digest": "sha256:269ba6349f7074560133a260f9223b436a29a94cca87393288886da03a810344",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -468,6 +479,16 @@
       ],
       "maxLength": 255,
       "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$"
+    },
+    "OperationId": {
+      "title": "OperationId",
+      "description": "Identity of one long-running operation, stable for its whole lifecycle. Bare canonical lowercase hyphenated UUID; not namespaced.",
+      "type": "string",
+      "format": "uuid",
+      "examples": [
+        "018f0000-0000-7000-8000-000000000001"
+      ],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     }
   }
 }

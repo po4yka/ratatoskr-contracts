@@ -21,12 +21,15 @@ Two services report one operation. It lasts until the analysis ends.
 
 - The second report does not repeat the document.
 - An analysis that fails ends the operation with `failed` and an error, or `partially_succeeded` with a warning.
-- Extractor ends a capture that `ratatoskr-x` issued with `succeeded`, because X waits for that report, and Knowledge does
-  not report it.
+- The optional `operation_id` of `content.document.extracted.v1` hands the operation over. Present: the consumer that
+  analyzes the document ends this operation. Absent: Extractor has ended it already, and the consumer reports nothing.
+- Only the presence of `operation_id` decides. A consumer does not take an operation from the correlation or the
+  causation of the envelope.
+- For a capture that `ratatoskr-x` issued, Extractor leaves `operation_id` out and reports `succeeded`, because X waits
+  for that report.
 - `result_kind` and `stage` are open vocabularies, and this repository checks only their grammar.
 
-Planned: today Extractor ends every capture itself, and Knowledge sends no report. `content.document.extracted.v1` does
-not name the operation, so Knowledge cannot make the second report yet.
+Planned: today Extractor ends every capture itself and sets no `operation_id`, and Knowledge sends no report.
 
 ## AI archive receipt
 
@@ -71,5 +74,5 @@ of the fleet. The bus table is in
 
 Tests: `crates/operation-contracts/tests/reported.rs`, `crates/ai-archive-contracts/tests/platform_receipt.rs`,
 `crates/ai-archive-contracts/tests/events.rs`, `crates/channel-digest-contracts/tests/manifest.rs`,
-`crates/document-contracts/tests/capture_command.rs`, `crates/social-contracts/tests/capture_report.rs`,
-`tools/contractsc/tests/live_message_types.rs`.
+`crates/document-contracts/tests/capture_command.rs`, `crates/document-contracts/tests/events.rs`,
+`crates/social-contracts/tests/capture_report.rs`, `tools/contractsc/tests/live_message_types.rs`.
