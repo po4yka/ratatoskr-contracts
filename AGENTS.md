@@ -2,7 +2,8 @@
 
 This repository owns the versioned wire contracts between independently released Ratatoskr services
 and clients: Rust types in `crates/`, metadata in `contracts.toml`, fixtures, and the generator in
-`tools/contractsc` with its output. It deploys nothing. `README.md` (Project status) and
+`tools/contractsc` with its output. It also holds one library that is not a contract,
+`crates/service-runtime`. It deploys nothing. `README.md` (Project status) and
 `DEVELOPMENT.md` say what exists today. A more specific `AGENTS.md` below may tighten these rules.
 
 ## Working agreements
@@ -107,7 +108,8 @@ cargo contracts check                                             # judge the co
 cargo contracts generate                                          # after a Rust type changed
 ```
 
-None needs a service. Run `check` before `generate`, which repairs drift and hides it. A changed public
+Only the tests of `crates/service-runtime` need a service: `docker compose up -d --wait` starts
+PostgreSQL and NATS for them. Run `check` before `generate`, which repairs drift and hides it. A changed public
 item needs `api-write` on a nightly. `DEVELOPMENT.md` (Command surface) has that and the full gate.
 
 ## Sources of truth
@@ -124,6 +126,11 @@ A type that serves one service's implementation belongs in that service, because
 every service to one internal model. Not here: ORM entities, database schemas, repositories, use cases
 or business workflows (a transition table is one), provider SDK clients, credentials, prompts,
 scraping, Git execution, storage adapters, client UI models, shared state, general helpers.
+
+One exception, for one crate (ADR-0012): `crates/service-runtime` holds the outbox relay, the inbox,
+the supervised consumers, readiness and cancellation of every service. It has no domain logic, reads
+no configuration, opens no connection, and names no service, durable or metric. No contract crate
+depends on it. Everything else on the list above stays out of it too.
 
 ## Invariants
 
@@ -174,6 +181,7 @@ the numbers and the wording.
 |---|---|
 | the shape, meaning, envelope or generated output of any contract | [Compatibility](docs/ENGINEERING_RULES.md#compatibility) and the two sections after it |
 | Document IR, social or AI-archive types | [Document IR](docs/ENGINEERING_RULES.md#document-ir), [Social](docs/ENGINEERING_RULES.md#social-contracts), [AI archives](docs/ENGINEERING_RULES.md#ai-archive-contracts) |
+| `crates/service-runtime` | [Service runtime](docs/specs/service-runtime.md) and [ADR-0012](docs/adr/0012-service-runtime-crate.md) |
 | fixtures or tests (property-based tests are preferred for identifiers, canonicalization, parsers and serialization invariants) | [Testing](docs/ENGINEERING_RULES.md#testing) |
 
 ## Cross-repository changes

@@ -1,0 +1,166 @@
+//! A disposable database and a disposable stream for each test.
+
+use std::time::Duration;
+
+use async_nats::jetstream::{self, consumer::AckPolicy, consumer::pull};
+use ratatoskr_service_runtime::{ComponentState, OutboxMessage, Readiness, SchemaName};
+use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions};
+use sqlx::{AssertSqlSafe, Executor as _};
+use uuid::Uuid;
+
+/// The defaults match `compose.yaml`.
+fn setting(name: &str, default: &str) -> String {
+    std::env::var(name).unwrap_or_else(|_| default.to_owned())
+}
+
+pub(crate) fn schema() -> SchemaName {
+    SchemaName::parse("some_service").unwrap()
+}
+
+/// A new database that holds only the tables of the crate.
+pub(crate) async fn database() -> PgPool {
+    let admin = setting(
+        "RUNTIME_TEST_DATABASE_URL",
+        "postgres://contracts:contracts@127.0.0.1:5439/contracts",
+    );
+    let name = format!("runtime_test_{}", Uuid::now_v7().simple());
+    let pool = PgPoolOptions::new()
+        .max_connections(1)
+        .connect(&admin)
+        .await
+        .expect("the test database must be running (RUNTIME_TEST_DATABASE_URL)");
+    pool.execute(AssertSqlSafe(format!("create database {name}")))
+        .await
+        .unwrap();
+    pool.close().await;
+
+    let options = admin.parse::<PgConnectOptions>().unwrap().database(&name);
+    let pool = PgPoolOptions::new()
+        .max_connections(4)
+        .connect_with(options)
+        .await
+        .unwrap();
+    pool.execute(AssertSqlSafe(format!(
+        "create schema {}; {} create table some_service.notes (body text not null);",
+        schema(),
+        schema().table_definitions()
+    )))
+    .await
+    .unwrap();
+    pool
+}
+
+pub(crate) fn nats_url() -> String {
+    setting("RUNTIME_TEST_NATS_URL", "nats://127.0.0.1:4229")
+}
+
+/// A stream of its own subjects, so that tests can share one broker.
+pub(crate) struct Bus {
+    pub(crate) client: async_nats::Client,
+    pub(crate) context: jetstream::Context,
+    pub(crate) stream: String,
+    pub(crate) subject: String,
+}
+
+pub(crate) const DURABLE: &str = "worker";
+pub(crate) const ACK_WAIT: Duration = Duration::from_secs(30);
+
+impl Bus {
+    pub(crate) async fn create() -> Self {
+        // An event type segment has at most 32 characters.
+        let mut id = Uuid::now_v7().simple().to_string();
+        let token = format!("t{}", id.split_off(8));
+        Self::with_subject(&token, format!("evt.{token}.thing.happened.v1")).await
+    }
+
+    pub(crate) async fn with_subject(stream: &str, subject: String) -> Self {
+        let client = async_nats::connect(nats_url())
+            .await
+            .expect("the test broker must be running (RUNTIME_TEST_NATS_URL)");
+        let context = jetstream::new(client.clone());
+        let _ = context.delete_stream(stream).await;
+        context
+            .create_stream(jetstream::stream::Config {
+                name: stream.to_owned(),
+                subjects: vec![subject.clone()],
+                ..Default::default()
+            })
+            .await
+            .unwrap();
+        Self {
+            client,
+            context,
+            stream: stream.to_owned(),
+            subject,
+        }
+    }
+
+    /// Does what Edge does: creates the durable.
+    pub(crate) async fn provision(&self, ack_wait: Duration) {
+        self.context
+            .create_consumer_on_stream(
+                pull::Config {
+                    durable_name: Some(DURABLE.to_owned()),
+                    filter_subject: self.subject.clone(),
+                    ack_policy: AckPolicy::Explicit,
+                    ack_wait,
+                    ..Default::default()
+                },
+                &self.stream,
+            )
+            .await
+            .unwrap();
+    }
+
+    pub(crate) async fn publish(&self, payload: &serde_json::Value) {
+        self.context
+            .publish(self.subject.clone(), payload.to_string().into())
+            .await
+            .unwrap()
+            .await
+            .unwrap();
+    }
+
+    /// Messages that were delivered and not acknowledged, and messages that wait.
+    pub(crate) async fn outstanding(&self) -> (usize, u64) {
+        let info = self
+            .context
+            .get_consumer_from_stream::<pull::Config, _, _>(DURABLE, &self.stream)
+            .await
+            .unwrap();
+        let info = info.cached_info();
+        (info.num_ack_pending, info.num_pending)
+    }
+
+    pub(crate) async fn remove(self) {
+        self.context.delete_stream(&self.stream).await.unwrap();
+    }
+}
+
+/// A message on `subject` with a number in its body.
+pub(crate) fn message(subject: &str, number: u64) -> OutboxMessage {
+    let id = Uuid::now_v7();
+    OutboxMessage::new(id, subject, event_json(id, number))
+}
+
+pub(crate) fn event_json(id: Uuid, number: u64) -> serde_json::Value {
+    serde_json::json!({ "event_id": id, "number": number })
+}
+
+/// Waits until `condition` holds and fails after 20 seconds.
+pub(crate) async fn eventually<F, R>(what: &str, mut condition: F)
+where
+    F: FnMut() -> R,
+    R: Future<Output = bool>,
+{
+    let end = tokio::time::Instant::now() + Duration::from_secs(20);
+    while !condition().await {
+        assert!(tokio::time::Instant::now() < end, "never happened: {what}");
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+}
+
+/// The state of the only component.
+pub(crate) fn state(readiness: &Readiness) -> ComponentState {
+    readiness.components()[0].1
+}

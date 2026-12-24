@@ -31,6 +31,25 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The tests of `crates/service-runtime` run against a real PostgreSQL and a real NATS server. The
+    # images equal the ones in compose.yaml.
+    env:
+      RUNTIME_TEST_DATABASE_URL: postgres://contracts:contracts@127.0.0.1:5432/contracts
+      RUNTIME_TEST_NATS_URL: nats://127.0.0.1:4222
+    services:
+      postgres:
+        image: postgres:17@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+        env:
+          POSTGRES_USER: contracts
+          POSTGRES_PASSWORD: contracts
+          POSTGRES_DB: contracts
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U contracts -d contracts"
+          --health-interval 1s
+          --health-timeout 5s
+          --health-retries 30
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,6 +62,18 @@ jobs:
         run: rustup show           # rust-toolchain.toml is the only supported toolchain
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      # A service container cannot take the arguments that turn JetStream on.
+      - name: Start NATS with JetStream
+        run: |
+          docker run -d --name nats -p 4222:4222 -p 8222:8222 nats:2.15.4-alpine@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523 \
+            --jetstream --http_port 8222
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8222/healthz | grep -q ok; then exit 0; fi
+            sleep 1
+          done
+          docker logs nats >&2
+          exit 1
 
       - run: cargo fetch --locked
 

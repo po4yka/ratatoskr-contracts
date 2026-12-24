@@ -8,7 +8,7 @@
 
 Implementation milestones 1 through 9 exist — the last one as the assurance layer described below — milestone 8's deterministic TypeScript generation exists, and the commands below are real.
 
-Present: `contracts.toml` contract metadata; the fifteen contract crates under `crates/`, which `Cargo.toml` lists; the `contractsc` generator and gate in `tools/contractsc`; generated JSON Schema under `schemas/`; generated TypeScript under `generated/typescript/`, produced and verified by the same pipeline; valid, invalid and compatibility fixtures under `fixtures/`; and frozen public-API baselines per crate under `compat/api/`.
+Present: `contracts.toml` contract metadata; the fifteen contract crates under `crates/`, which `Cargo.toml` lists; the library `crates/service-runtime`, which is not a contract; the `contractsc` generator and gate in `tools/contractsc`; generated JSON Schema under `schemas/`; generated TypeScript under `generated/typescript/`, produced and verified by the same pipeline; valid, invalid and compatibility fixtures under `fixtures/`; and frozen public-API baselines per crate under `compat/api/`.
 
 Absent: OpenAPI in any form; generated Kotlin or Swift packages; and package publication. Those are the rest of milestone 10.
 
@@ -48,6 +48,12 @@ cargo contracts check-typescript             # optional, editing-loop only: comp
 ```
 
 Both generated families are owned by the generator. `generated/typescript/` mirrors `schemas/` path-for-path (`schemas/<family>/<name>.v<minor>.schema.json` becomes `generated/typescript/<family>/<name>.v<minor>.ts`, derived mechanically from the same `contracts.toml` rows), carries the same nine-member provenance header as a leading block comment with a digest over its own body, and is classified by `cargo contracts check` exactly like the JSON family: missing, stale, tampered and orphaned all fail the gate.
+
+The tests of `crates/service-runtime` need PostgreSQL and NATS, and fail without them. `compose.yaml` starts both, and `docker compose down` stops them. `RUNTIME_TEST_DATABASE_URL` and `RUNTIME_TEST_NATS_URL` name other servers. Each test creates its own database, which stays on the server, and its own stream, which it deletes:
+
+```bash
+docker compose up -d --wait
+```
 
 Gate, run by CI and before every commit:
 
