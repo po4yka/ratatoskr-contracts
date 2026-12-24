@@ -19,8 +19,11 @@ use ratatoskr_service_runtime::{
     Handler, Inbox, InboxProcessor, Incoming, Outcome, Processor, Readiness, Supervisor,
 };
 use sqlx::{PgPool, PgTransaction};
-use support::{ACK_WAIT, Bus, DURABLE, database, event_json, eventually, schema, state};
-use tokio::net::{TcpListener, TcpStream};
+use support::{
+    ACK_WAIT, Bus, DURABLE, client_before_its_broker, database, event_json, eventually, proxy,
+    schema, state,
+};
+use tokio::net::TcpListener;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
@@ -279,16 +282,31 @@ async fn a_slow_message_stays_with_its_process() {
     bus.remove().await;
 }
 
-/// Forwards one TCP port to the broker until it is aborted, like a broker that goes away.
-async fn proxy(listener: TcpListener) {
-    let target = support::nats_url().replace("nats://", "");
-    let mut connections = tokio::task::JoinSet::new();
-    while let Ok((mut inbound, _)) = listener.accept().await {
-        let mut outbound = TcpStream::connect(&target).await.unwrap();
-        connections.spawn(async move {
-            let _ = tokio::io::copy_bidirectional(&mut inbound, &mut outbound).await;
-        });
-    }
+#[tokio::test]
+async fn a_consumer_that_starts_before_the_broker_becomes_ready_later() {
+    let (pool, bus) = tokio::join!(database(), Bus::create());
+    bus.provision(ACK_WAIT).await;
+    let (client, address) = client_before_its_broker().await;
+    let readiness = Readiness::new();
+    let mut supervisor = supervisor(&readiness);
+    supervisor.spawn_consumer(
+        client,
+        spec(&bus, ACK_WAIT),
+        processor(&pool, &Notes::default()),
+    );
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    assert!(!readiness.is_ready());
+
+    let broker = tokio::spawn(proxy(TcpListener::bind(address).await.unwrap()));
+    bus.publish(&event_json(Uuid::now_v7(), 9)).await;
+    eventually("the message arrives", || async {
+        notes(&pool).await == ["9"]
+    })
+    .await;
+    assert!(readiness.is_ready());
+    supervisor.drain(Duration::from_secs(5)).await.unwrap();
+    broker.abort();
+    bus.remove().await;
 }
 
 #[tokio::test]

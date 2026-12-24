@@ -19,8 +19,13 @@ and the comparison of the services.
   `max_attempts`. `last_error` holds the class `publish_failed`.
 - With `RelayOrder::Independent`, later messages are still published. With `RelayOrder::Strict`, they wait. The strict order is the order of
   the inserts: a transaction that inserts first and commits last can be overtaken.
+- `RelaySettings::strict` sets the strict order and stops the delay at 30 seconds, because the whole queue waits. The independent order keeps
+  300 seconds: a message that the bus does not answer takes up to 5 seconds of a pass, so frequent retries of a few would hold up the others.
+- Before the first connection to the bus, each attempt fails at once and the message stays pending. No message is judged by its size, because
+  only the broker knows its limit. These attempts count for the delay, for readiness and for `max_attempts`.
 - A message larger than `max_payload` minus 1 KiB is undeliverable at once, with the class `payload_too_large`. It does not block the
-  strict order and does not affect readiness.
+  strict order and does not affect readiness. The relay logs it as a warning, and `Outbox::stats` counts the undeliverable messages. Nothing
+  else shows them, so a service should export this count.
 - Delivery is at least once. If the process dies between the acknowledgement and the update, the message goes out again, and JetStream drops
   it only within its duplicate window.
 - `Outbox::delete_published` removes old rows. The service decides when.
@@ -33,7 +38,12 @@ and the comparison of the services.
   back, and the bus delivers the message again.
 - A panic also rolls back, but the bus gets no answer. The consumer restarts, and the message returns after its acknowledgement wait. Only
   a delivery limit of the durable ends this. A handler must return `Rejected` for a message that it can never process.
-- `Handler::settled` runs after the commit or the rollback, for an effect outside the database. It does not run after a panic.
+- `Handler::settled` runs after the commit or the rollback, for an effect outside the database. It does not run after a panic or for a
+  duplicate, and it cannot fail. An effect that must succeed goes into a `Processor` of the service that wraps an `InboxProcessor`: it calls
+  the inner one, performs the effect after `Done`, and returns `Retry` when the effect fails. The effect also runs for a duplicate, so it
+  must be safe to repeat.
+- A handler holds its transaction open. A service that does slow work first, such as an HTTP request, implements `Processor` itself, does the
+  work, and then opens the transaction and calls `Inbox::record` in it.
 - `Inbox::delete_consumed` removes old rows. The age must exceed the 7 days for which the streams keep a message.
 
 ## Consumers
@@ -44,6 +54,15 @@ and the comparison of the services.
 - A message that is in process for more than 10 minutes makes the component `message_overdue` until it ends. It is not interrupted.
 - `Retry` asks for the message again after 2 seconds, or after the delay that the service sets.
 
+## First connection
+
+- `connect_when_up` is for a service that also serves while the bus is down. It calls the connect function of the service until it succeeds,
+  and waits 1 second after the first failure, then twice as long each time, up to 30 seconds. It returns nothing when the shutdown comes first.
+- The crate opens no connection itself. The function of the service sets the nkey, the inbox prefix and the timeout, and runs again for each
+  attempt, so it can read a changed seed.
+- The component is `disconnected` until the first connection, and ready from then on. It does not follow the connection later.
+- With this helper a service does not need `retry_on_initial_connect` of `async-nats`.
+
 ## Supervision and readiness
 
 - A task that returns, fails or panics is logged at once as an error with its cause. Its component is `restarting`, and it starts again after
@@ -53,8 +72,9 @@ and the comparison of the services.
   message ends or is overdue.
 - `Readiness::is_ready` is true only when at least one component is registered and all are ready. A component starts as `starting` and ends
   as `stopped`.
-- The relay is ready after its first pass. It is `publish_failed` while the oldest pending message has 3 failed attempts, or has failed and
-  is older than 300 seconds. Later messages that go out do not make it ready.
+- A consumer that starts before the first connection to the bus is not ready. It becomes ready when it has found its durable.
+- The relay is ready after its first pass, also without a connection to the bus when no message waits. It is `publish_failed` while the
+  oldest pending message has 3 failed attempts, or has failed and is older than 300 seconds. Later messages that go out do not make it ready.
 - `Supervisor::drain` cancels the token and waits. A relay finishes the publish in flight and a consumer finishes its message and its
   acknowledgement. A task that is still running at the deadline is aborted, and `drain` returns an error with the number of such tasks.
 
@@ -74,7 +94,7 @@ and the comparison of the services.
 2. Copy `crates/service-runtime/sql/messaging.sql` into `schema.sql`, with the schema name in place of `{schema}`. Add a check that lists the
    subjects of the service. An added column must accept null or have a default.
 3. Queue messages with `Outbox::enqueue` in the transaction that changes the state.
-4. Open the NATS connection as today, with the nkey and the inbox prefix. Then start the tasks:
+4. Open the NATS connection as today, with the nkey and the inbox prefix, or inside `connect_when_up`. Then start the tasks:
 
    ```rust
    let readiness = Readiness::new();
@@ -103,4 +123,4 @@ and the comparison of the services.
 
 The binary of the service chooses the TLS and nkey features of `sqlx` and `async-nats`.
 
-Tests: `crates/service-runtime/tests/outbox.rs`, `consumer.rs`, `units.rs` and `logging.rs`.
+Tests: `crates/service-runtime/tests/outbox.rs`, `consumer.rs`, `connect.rs`, `units.rs` and `logging.rs`.

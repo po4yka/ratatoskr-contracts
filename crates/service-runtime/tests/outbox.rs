@@ -18,7 +18,8 @@ use ratatoskr_service_runtime::{
     Readiness, Relay, RelayOrder, RelaySettings, Supervisor,
 };
 use sqlx::{AssertSqlSafe, PgPool, Row as _};
-use support::{Bus, database, eventually, message, schema, state};
+use support::{Bus, client_before_its_broker, database, eventually, message, proxy, schema, state};
+use tokio::net::TcpListener;
 use tokio_util::sync::CancellationToken;
 
 const SUBJECT: &str = "evt.some.thing.happened.v1";
@@ -246,6 +247,31 @@ async fn a_message_that_is_too_large_is_undeliverable_at_once() {
         (report.published, report.failed, report.undeliverable),
         (1, 0, 1)
     );
+    bus.remove().await;
+}
+
+#[tokio::test]
+async fn a_message_waits_for_the_first_connection() {
+    let (pool, bus) = tokio::join!(database(), Bus::create());
+    enqueue(&pool, &[message(&bus.subject, 1)]).await;
+    let (client, address) = client_before_its_broker().await;
+    let relay = relay(
+        &pool,
+        NatsPublisher::new(client),
+        RelaySettings {
+            retry: Backoff::fixed(Duration::ZERO),
+            ..RelaySettings::default()
+        },
+    );
+    let report = relay.pass(&running()).await.unwrap();
+    assert_eq!((report.failed, report.undeliverable), (1, 0));
+
+    let broker = tokio::spawn(proxy(TcpListener::bind(address).await.unwrap()));
+    eventually("the message is published", || async {
+        relay.pass(&running()).await.unwrap().published == 1
+    })
+    .await;
+    broker.abort();
     bus.remove().await;
 }
 

@@ -79,12 +79,14 @@ impl Publisher for NatsPublisher {
         message_id: &str,
         payload: Vec<u8>,
     ) -> Result<u64, PublishError> {
-        let limit = self
-            .client
-            .server_info()
-            .max_payload
-            .saturating_sub(PAYLOAD_HEADROOM_BYTES);
-        if payload.len() > limit {
+        // Only the broker knows its limit, and `TooLarge` is final. A client that retries its first
+        // connection has no limit from the broker yet.
+        let Some(info) = self.client.try_server_info() else {
+            return Err(PublishError::Unacknowledged(
+                "the client has not connected to the bus yet".into(),
+            ));
+        };
+        if payload.len() > info.max_payload.saturating_sub(PAYLOAD_HEADROOM_BYTES) {
             return Err(PublishError::TooLarge);
         }
         let mut headers = async_nats::HeaderMap::new();
@@ -127,6 +129,22 @@ impl Default for RelaySettings {
             lease: Duration::from_secs(30),
             retry: Backoff::new(Duration::from_secs(2), Duration::from_secs(300)),
             max_attempts: None,
+        }
+    }
+}
+
+impl RelaySettings {
+    /// The settings for [`RelayOrder::Strict`]: the wait after a failed attempt stops at 30 seconds,
+    /// because every later message waits too.
+    ///
+    /// The default waits longer. In [`RelayOrder::Independent`] each message that the bus does not
+    /// answer takes seconds of a pass, so frequent retries of a few would hold up all the others.
+    #[must_use]
+    pub fn strict() -> Self {
+        Self {
+            order: RelayOrder::Strict,
+            retry: Backoff::new(Duration::from_secs(2), Duration::from_secs(30)),
+            ..Self::default()
         }
     }
 }

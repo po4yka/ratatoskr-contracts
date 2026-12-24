@@ -159,6 +159,18 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         "no service publishes evt.platform.notification.raised.v1 yet",
     ),
     (
+        "platform.notification_raised",
+        Side::Producer,
+        "ratatoskr-channel-digests",
+        "no service publishes evt.platform.notification.raised.v1 yet",
+    ),
+    (
+        "platform.operation_reported",
+        Side::Producer,
+        "ratatoskr-github",
+        "the service does not report the operations of github.sync yet",
+    ),
+    (
         "platform.operation_reported",
         Side::Producer,
         "ratatoskr-knowledge",

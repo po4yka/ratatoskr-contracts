@@ -4,6 +4,7 @@
 //! - [`Inbox`] and [`InboxProcessor`] apply a delivered message once.
 //! - [`Supervisor`] restarts a consumer or a relay that stopped, logs why, and withdraws
 //!   [`Readiness`] while it is down.
+//! - [`connect_when_up`] waits for a bus that is down when the service starts.
 //! - [`CancelRegistry`] and [`CancelListener`] turn `platform.operation.cancel_requested.v1` into
 //!   the cancellation of a token.
 //!
@@ -14,6 +15,7 @@
 
 mod backoff;
 mod cancel;
+mod connect;
 mod consumer;
 mod error_text;
 mod inbox;
@@ -25,6 +27,7 @@ mod supervisor;
 
 pub use crate::backoff::Backoff;
 pub use crate::cancel::{CancelListener, CancelRegistry, RunningOperation};
+pub use crate::connect::connect_when_up;
 pub use crate::consumer::{ConsumerError, ConsumerSpec, Disposition, Incoming, Processor};
 pub use crate::inbox::{Handler, Inbox, InboxProcessor, Outcome};
 pub use crate::outbox::{Outbox, OutboxMessage, OutboxStats, RelayOrder};
