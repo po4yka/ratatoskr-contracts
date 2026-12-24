@@ -12,9 +12,8 @@ wire_string_newtype! {
     /// `/v1/sites/{site}/content/pages/{slug}`.
     ///
     /// Segments of lower-case ASCII letters, digits and `-`, separated by `/`, at most 1024
-    /// characters. The release builder takes the frontmatter key `slug`, or else the vault path
-    /// without `.md`, lower-cased, with each run of other characters than ASCII letters, digits
-    /// and `/` replaced by one `-` (workspace spec `site-publications`).
+    /// characters. How the release builder derives a slug from a note is in
+    /// `docs/specs/sites-releases.md` of `ratatoskr-sites`.
     pub struct Slug {
         pattern  = r"^[a-z0-9-]+(?:/[a-z0-9-]+)*$",
         max_len  = 1024,

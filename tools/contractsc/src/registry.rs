@@ -137,6 +137,8 @@ root_types! {
     "ratatoskr_error_contracts::ErrorEnvelope"         => ratatoskr_error_contracts::ErrorEnvelope,
     "ratatoskr_event_envelope::CommandEnvelope"        => ratatoskr_event_envelope::CommandEnvelope,
     "ratatoskr_event_envelope::EventEnvelope"          => ratatoskr_event_envelope::EventEnvelope,
+    "ratatoskr_github_contracts::GitHubSyncRequested"
+        => ratatoskr_github_contracts::GitHubSyncRequested,
     "ratatoskr_github_contracts::RepositoryActionRequest"
         => ratatoskr_github_contracts::RepositoryActionRequest,
     "ratatoskr_github_contracts::RepositoryActionResult"
@@ -326,6 +328,8 @@ pub fn command_payload_types() -> BTreeMap<&'static str, &'static str> {
             => ratatoskr_operation_contracts::AccountErasureRequested,
         "ratatoskr_social_contracts::SocialCaptureRequested"
             => ratatoskr_social_contracts::SocialCaptureRequested,
+        "ratatoskr_github_contracts::GitHubSyncRequested"
+            => ratatoskr_github_contracts::GitHubSyncRequested,
         "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
             => ratatoskr_operation_contracts::PlatformOperationCancelRequested,
         "ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested"
