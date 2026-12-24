@@ -19,8 +19,11 @@ and the comparison of the services.
   `max_attempts`. `last_error` holds the class `publish_failed`.
 - With `RelayOrder::Independent`, later messages are still published. With `RelayOrder::Strict`, they wait. The strict order is the order of
   the inserts: a transaction that inserts first and commits last can be overtaken.
+- Before the first connection to the bus, each attempt fails at once and the message stays pending. No message is judged by its size, because
+  only the broker knows its limit. These attempts count for the delay, for readiness and for `max_attempts`.
 - A message larger than `max_payload` minus 1 KiB is undeliverable at once, with the class `payload_too_large`. It does not block the
-  strict order and does not affect readiness.
+  strict order and does not affect readiness. The relay logs it as a warning, and `Outbox::stats` counts the undeliverable messages. Nothing
+  else shows them, so a service should export this count.
 - Delivery is at least once. If the process dies between the acknowledgement and the update, the message goes out again, and JetStream drops
   it only within its duplicate window.
 - `Outbox::delete_published` removes old rows. The service decides when.
@@ -53,7 +56,8 @@ and the comparison of the services.
   message ends or is overdue.
 - `Readiness::is_ready` is true only when at least one component is registered and all are ready. A component starts as `starting` and ends
   as `stopped`.
-- The relay is ready after its first pass. It is `publish_failed` while the oldest pending message has 3 failed attempts, or has failed and
+- A consumer that starts before the first connection to the bus is not ready. It becomes ready when it has found its durable.
+- The relay is ready after its first pass, also without a connection to the bus when no message waits. It is `publish_failed` while the oldest pending message has 3 failed attempts, or has failed and
   is older than 300 seconds. Later messages that go out do not make it ready.
 - `Supervisor::drain` cancels the token and waits. A relay finishes the publish in flight and a consumer finishes its message and its
   acknowledgement. A task that is still running at the deadline is aborted, and `drain` returns an error with the number of such tasks.

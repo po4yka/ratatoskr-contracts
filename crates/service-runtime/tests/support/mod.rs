@@ -1,11 +1,13 @@
 //! A disposable database and a disposable stream for each test.
 
+use std::net::SocketAddr;
 use std::time::Duration;
 
 use async_nats::jetstream::{self, consumer::AckPolicy, consumer::pull};
 use ratatoskr_service_runtime::{ComponentState, OutboxMessage, Readiness, SchemaName};
 use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions};
 use sqlx::{AssertSqlSafe, Executor as _};
+use tokio::net::{TcpListener, TcpStream};
 use uuid::Uuid;
 
 /// The defaults match `compose.yaml`.
@@ -52,6 +54,32 @@ pub(crate) async fn database() -> PgPool {
 
 pub(crate) fn nats_url() -> String {
     setting("RUNTIME_TEST_NATS_URL", "nats://127.0.0.1:4229")
+}
+
+/// Forwards one TCP port to the broker until it is aborted, like a broker that goes away.
+pub(crate) async fn proxy(listener: TcpListener) {
+    let target = nats_url().replace("nats://", "");
+    let mut connections = tokio::task::JoinSet::new();
+    while let Ok((mut inbound, _)) = listener.accept().await {
+        let mut outbound = TcpStream::connect(&target).await.unwrap();
+        connections.spawn(async move {
+            let _ = tokio::io::copy_bidirectional(&mut inbound, &mut outbound).await;
+        });
+    }
+}
+
+/// A client that retries its first connection, and the free port on which a test starts the broker
+/// later with [`proxy`].
+pub(crate) async fn client_before_its_broker() -> (async_nats::Client, SocketAddr) {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    drop(listener);
+    let client = async_nats::ConnectOptions::new()
+        .retry_on_initial_connect()
+        .connect(address.to_string())
+        .await
+        .unwrap();
+    (client, address)
 }
 
 /// A stream of its own subjects, so that tests can share one broker.

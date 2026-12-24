@@ -79,12 +79,14 @@ impl Publisher for NatsPublisher {
         message_id: &str,
         payload: Vec<u8>,
     ) -> Result<u64, PublishError> {
-        let limit = self
-            .client
-            .server_info()
-            .max_payload
-            .saturating_sub(PAYLOAD_HEADROOM_BYTES);
-        if payload.len() > limit {
+        // Only the broker knows its limit, and `TooLarge` is final. A client that retries its first
+        // connection has no limit from the broker yet.
+        let Some(info) = self.client.try_server_info() else {
+            return Err(PublishError::Unacknowledged(
+                "the client has not connected to the bus yet".into(),
+            ));
+        };
+        if payload.len() > info.max_payload.saturating_sub(PAYLOAD_HEADROOM_BYTES) {
             return Err(PublishError::TooLarge);
         }
         let mut headers = async_nats::HeaderMap::new();
