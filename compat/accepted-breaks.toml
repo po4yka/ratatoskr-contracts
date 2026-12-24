@@ -38,3 +38,13 @@ reason = "X, Instagram and Threads refuse a command with sent_link until they ad
 schema = "schemas/json-schema/social/social-source-snapshot.v1.schema.json"
 sha256 = "b2336dfb45c59b6003103b95c0e5f202fcd124996a884d005103b591b4879968"
 reason = "The snapshot travels only in the two social facts, so the order of social.source.captured.v1 covers it."
+
+[[accepted]]
+schema = "schemas/json-schema/backup/desired-backup-policy.v1.schema.json"
+sha256 = "66faad5ac7d8276ca9577eeba15a55d0c078df20f0d4f4a24428740e3d921a8f"
+reason = "The four new definitions are used only by the new optional members source and user_ids. Vault, the one consumer, drops an unknown member of an entry, so it reads both before GitHub sends them."
+
+[[accepted]]
+schema = "schemas/json-schema/commands/vault-backup-policy-apply-requested.v1.schema.json"
+sha256 = "156bd0cc6576dc0e5f1b287d5b93e42a80388e4811dfc1b027fe8e2049f9c822"
+reason = "The four new definitions are used only by the new optional members source and user_ids. Vault, the one consumer, drops an unknown member of an entry, so it reads both before GitHub sends them."

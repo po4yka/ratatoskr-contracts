@@ -2,9 +2,10 @@
 //! expressed as pure functions.
 
 use ratatoskr_event_envelope::ProducerName;
-use ratatoskr_identifiers::{EntityRef, Extensions, WireTimestamp};
+use ratatoskr_identifiers::{EntityRef, Extensions, UserId, WireTimestamp};
 
 use crate::error::BackupContractError;
+use crate::source::GitHubRepositorySource;
 
 /// How often a repository's mirror is refreshed.
 ///
@@ -220,6 +221,22 @@ pub struct RepositoryBackupEntry {
     /// grammar. Required. Two entries of one policy never name the same reference.
     pub repository_ref: EntityRef,
 
+    /// The current name of the repository on github.com, observed by the producer. Omitted when the
+    /// producer does not know it; the consumer then clones nothing and says so.
+    ///
+    /// The identity stays `repository_ref`. A new name with the same reference is a rename, and the
+    /// consumer keeps the mirror.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<GitHubRepositorySource>,
+
+    /// The users in whose catalog the repository is, as bare UUIDs in ascending order without
+    /// repetition. Omitted when unknown, and an empty list means the same.
+    ///
+    /// Only these users may see the mirror. When they are unknown, no user may.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[schemars(extend("uniqueItems" = true))]
+    pub user_ids: Vec<UserId>,
+
     /// Coarse refresh-cadence class. Required; see [`MirrorCadence`].
     pub mirror_cadence: MirrorCadence,
 
@@ -246,11 +263,11 @@ pub struct RepositoryBackupEntry {
 /// increasing `policy_version` values; succession itself is checked by
 /// [`validate_policy_succession`], because one document cannot know its predecessor.
 ///
-/// `Deserialize` is hand-written because two invariants are cross-field: the version floor and
-/// per-document uniqueness of repository references. It parses a private mirror struct and then
-/// checks. A field added to the public struct and not to the mirror would be silently dropped;
-/// the committed full-policy fixture round-trips through `cargo contracts check`, which fails
-/// the moment that happens.
+/// `Deserialize` is hand-written because three invariants need a check after the parse: the
+/// version floor, per-document uniqueness of repository references and the order of `user_ids`. It
+/// parses a private mirror struct and then checks. A field added to the public struct and not to
+/// the mirror would be silently dropped; the committed full-policy fixture round-trips through
+/// `cargo contracts check`, which fails the moment that happens.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, schemars::JsonSchema)]
 pub struct DesiredBackupPolicy {
     /// Monotonic version of this document. Required; greater than zero, and each successor for
@@ -283,7 +300,9 @@ impl DesiredBackupPolicy {
     ///
     /// [`BackupContractError::ZeroPolicyVersion`] when `policy_version` is zero,
     /// [`BackupContractError::DuplicateRepositoryEntry`] when two entries name the same
-    /// repository reference.
+    /// repository reference,
+    /// [`BackupContractError::UsersNotSortedSet`] when the `user_ids` of an entry are not in
+    /// ascending order or repeat a user.
     pub fn validate(&self) -> Result<(), BackupContractError> {
         if self.policy_version == 0 {
             return Err(BackupContractError::ZeroPolicyVersion);
@@ -295,6 +314,11 @@ impl DesiredBackupPolicy {
             let wire = entry.repository_ref.to_wire();
             if !seen.insert(wire.clone()) {
                 return Err(BackupContractError::DuplicateRepositoryEntry {
+                    repository_ref: wire,
+                });
+            }
+            if !entry.user_ids.is_sorted_by(|left, right| left < right) {
+                return Err(BackupContractError::UsersNotSortedSet {
                     repository_ref: wire,
                 });
             }

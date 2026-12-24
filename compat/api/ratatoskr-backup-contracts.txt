@@ -6,6 +6,9 @@ impl core::clone::Clone for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::clone::Clone for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::clone::Clone for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::clone::Clone for ratatoskr_backup_contracts::ExclusionExpression
+impl core::clone::Clone for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::clone::Clone for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::clone::Clone for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::clone::Clone for ratatoskr_backup_contracts::MirrorCadence
 impl core::clone::Clone for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::clone::Clone for ratatoskr_backup_contracts::PolicyOutcome
@@ -17,6 +20,9 @@ impl core::cmp::Eq for ratatoskr_backup_contracts::BackupExclusion
 impl core::cmp::Eq for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::cmp::Eq for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::cmp::Eq for ratatoskr_backup_contracts::ExclusionExpression
+impl core::cmp::Eq for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::cmp::Eq for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::cmp::Eq for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::cmp::Eq for ratatoskr_backup_contracts::MirrorCadence
 impl core::cmp::Eq for ratatoskr_backup_contracts::PolicyOutcome
 impl core::cmp::Eq for ratatoskr_backup_contracts::PolicyRejectionCode
@@ -25,6 +31,8 @@ impl core::cmp::Eq for ratatoskr_backup_contracts::RepositoryBackupEntry
 impl core::cmp::Ord for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::cmp::Ord for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::cmp::Ord for ratatoskr_backup_contracts::ExclusionExpression
+impl core::cmp::Ord for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::cmp::Ord for ratatoskr_backup_contracts::GitHubRepositoryName
 impl core::cmp::Ord for ratatoskr_backup_contracts::MirrorCadence
 impl core::cmp::Ord for ratatoskr_backup_contracts::PolicyOutcome
 impl core::cmp::Ord for ratatoskr_backup_contracts::PolicyRejectionCode
@@ -33,6 +41,9 @@ impl core::cmp::PartialEq for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::cmp::PartialEq for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::cmp::PartialEq for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::cmp::PartialEq for ratatoskr_backup_contracts::ExclusionExpression
+impl core::cmp::PartialEq for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::cmp::PartialEq for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::cmp::PartialEq for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::cmp::PartialEq for ratatoskr_backup_contracts::MirrorCadence
 impl core::cmp::PartialEq for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::cmp::PartialEq for ratatoskr_backup_contracts::PolicyOutcome
@@ -43,11 +54,17 @@ impl core::cmp::PartialEq for ratatoskr_backup_contracts::VaultBackupPolicyApply
 impl core::cmp::PartialOrd for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::cmp::PartialOrd for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::cmp::PartialOrd for ratatoskr_backup_contracts::ExclusionExpression
+impl core::cmp::PartialOrd for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::cmp::PartialOrd for ratatoskr_backup_contracts::GitHubRepositoryName
 impl core::cmp::PartialOrd for ratatoskr_backup_contracts::MirrorCadence
 impl core::cmp::PartialOrd for ratatoskr_backup_contracts::PolicyOutcome
 impl core::cmp::PartialOrd for ratatoskr_backup_contracts::PolicyRejectionCode
 impl core::convert::From<ratatoskr_backup_contracts::ExclusionExpression> for alloc::string::String
+impl core::convert::From<ratatoskr_backup_contracts::GitHubOwnerLogin> for alloc::string::String
+impl core::convert::From<ratatoskr_backup_contracts::GitHubRepositoryName> for alloc::string::String
 impl core::convert::TryFrom<alloc::string::String> for ratatoskr_backup_contracts::ExclusionExpression
+impl core::convert::TryFrom<alloc::string::String> for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::convert::TryFrom<alloc::string::String> for ratatoskr_backup_contracts::GitHubRepositoryName
 impl core::error::Error for ratatoskr_backup_contracts::BackupContractError
 impl core::fmt::Debug for ratatoskr_backup_contracts::BackupContractError
 impl core::fmt::Debug for ratatoskr_backup_contracts::BackupExclusion
@@ -55,6 +72,9 @@ impl core::fmt::Debug for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::fmt::Debug for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::fmt::Debug for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::fmt::Debug for ratatoskr_backup_contracts::ExclusionExpression
+impl core::fmt::Debug for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::fmt::Debug for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::fmt::Debug for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::fmt::Debug for ratatoskr_backup_contracts::MirrorCadence
 impl core::fmt::Debug for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::fmt::Debug for ratatoskr_backup_contracts::PolicyOutcome
@@ -64,9 +84,13 @@ impl core::fmt::Debug for ratatoskr_backup_contracts::RepositoryBackupEntry
 impl core::fmt::Debug for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
 impl core::fmt::Display for ratatoskr_backup_contracts::BackupContractError
 impl core::fmt::Display for ratatoskr_backup_contracts::ExclusionExpression
+impl core::fmt::Display for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::fmt::Display for ratatoskr_backup_contracts::GitHubRepositoryName
 impl core::hash::Hash for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::hash::Hash for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::hash::Hash for ratatoskr_backup_contracts::ExclusionExpression
+impl core::hash::Hash for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::hash::Hash for ratatoskr_backup_contracts::GitHubRepositoryName
 impl core::hash::Hash for ratatoskr_backup_contracts::MirrorCadence
 impl core::hash::Hash for ratatoskr_backup_contracts::PolicyOutcome
 impl core::hash::Hash for ratatoskr_backup_contracts::PolicyRejectionCode
@@ -81,6 +105,9 @@ impl core::marker::Forget for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::marker::Forget for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Forget for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::Forget for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Forget for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::Forget for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::Forget for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::Forget for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Forget for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::Forget for ratatoskr_backup_contracts::PolicyOutcome
@@ -94,6 +121,9 @@ impl core::marker::Freeze for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::marker::Freeze for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Freeze for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::Freeze for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Freeze for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::Freeze for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::Freeze for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::Freeze for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Freeze for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::Freeze for ratatoskr_backup_contracts::PolicyOutcome
@@ -107,6 +137,9 @@ impl core::marker::Move for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::marker::Move for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Move for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::Move for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Move for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::Move for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::Move for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::Move for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Move for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::Move for ratatoskr_backup_contracts::PolicyOutcome
@@ -120,6 +153,9 @@ impl core::marker::Send for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::marker::Send for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Send for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::Send for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Send for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::Send for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::Send for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::Send for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Send for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::Send for ratatoskr_backup_contracts::PolicyOutcome
@@ -132,6 +168,9 @@ impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::BackupExc
 impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::StructuralPartialEq for ratatoskr_backup_contracts::PolicyOutcome
@@ -145,6 +184,9 @@ impl core::marker::Sync for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::marker::Sync for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Sync for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::Sync for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Sync for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::Sync for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::Sync for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::Sync for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Sync for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::Sync for ratatoskr_backup_contracts::PolicyOutcome
@@ -158,6 +200,9 @@ impl core::marker::Unpin for ratatoskr_backup_contracts::BackupExclusionScope
 impl core::marker::Unpin for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::Unpin for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::Unpin for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::Unpin for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::Unpin for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::Unpin for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::Unpin for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::Unpin for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::Unpin for ratatoskr_backup_contracts::PolicyOutcome
@@ -171,6 +216,9 @@ impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::BackupExclusionSc
 impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::ExclusionExpression
+impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::MirrorCadence
 impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::marker::UnsafeUnpin for ratatoskr_backup_contracts::PolicyOutcome
@@ -184,6 +232,9 @@ impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::Bac
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::ExclusionExpression
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::MirrorCadence
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_backup_contracts::PolicyOutcome
@@ -197,6 +248,9 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::Backup
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::BackupPriorityHint
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::ExclusionExpression
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::GitHubRepositoryName
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::GitHubRepositorySource
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::MirrorCadence
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::PolicyAcknowledged
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::PolicyOutcome
@@ -205,8 +259,12 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::Policy
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::RepositoryBackupEntry
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
 impl core::str::traits::FromStr for ratatoskr_backup_contracts::ExclusionExpression
+impl core::str::traits::FromStr for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl core::str::traits::FromStr for ratatoskr_backup_contracts::GitHubRepositoryName
 impl ratatoskr_backup_contracts::DesiredBackupPolicy
 impl ratatoskr_backup_contracts::ExclusionExpression
+impl ratatoskr_backup_contracts::GitHubOwnerLogin
+impl ratatoskr_backup_contracts::GitHubRepositoryName
 impl ratatoskr_backup_contracts::PolicyAcknowledged
 impl ratatoskr_backup_contracts::PolicyRejectionCode
 impl ratatoskr_event_envelope::command::CommandPayload for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested
@@ -216,6 +274,9 @@ impl schemars::JsonSchema for ratatoskr_backup_contracts::BackupExclusionScope
 impl schemars::JsonSchema for ratatoskr_backup_contracts::BackupPriorityHint
 impl schemars::JsonSchema for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl schemars::JsonSchema for ratatoskr_backup_contracts::ExclusionExpression
+impl schemars::JsonSchema for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl schemars::JsonSchema for ratatoskr_backup_contracts::GitHubRepositoryName
+impl schemars::JsonSchema for ratatoskr_backup_contracts::GitHubRepositorySource
 impl schemars::JsonSchema for ratatoskr_backup_contracts::MirrorCadence
 impl schemars::JsonSchema for ratatoskr_backup_contracts::PolicyAcknowledged
 impl schemars::JsonSchema for ratatoskr_backup_contracts::PolicyOutcome
@@ -228,6 +289,9 @@ impl serde_core::ser::Serialize for ratatoskr_backup_contracts::BackupExclusionS
 impl serde_core::ser::Serialize for ratatoskr_backup_contracts::BackupPriorityHint
 impl serde_core::ser::Serialize for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl serde_core::ser::Serialize for ratatoskr_backup_contracts::ExclusionExpression
+impl serde_core::ser::Serialize for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl serde_core::ser::Serialize for ratatoskr_backup_contracts::GitHubRepositoryName
+impl serde_core::ser::Serialize for ratatoskr_backup_contracts::GitHubRepositorySource
 impl serde_core::ser::Serialize for ratatoskr_backup_contracts::MirrorCadence
 impl serde_core::ser::Serialize for ratatoskr_backup_contracts::PolicyAcknowledged
 impl serde_core::ser::Serialize for ratatoskr_backup_contracts::PolicyOutcome
@@ -240,6 +304,9 @@ impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::Backu
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::BackupPriorityHint
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::ExclusionExpression
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::GitHubRepositoryName
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::GitHubRepositorySource
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::MirrorCadence
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::PolicyAcknowledged
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_backup_contracts::PolicyOutcome
@@ -253,6 +320,9 @@ impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::BackupExclusio
 impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::BackupPriorityHint where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::DesiredBackupPolicy where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::ExclusionExpression where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::GitHubOwnerLogin where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::GitHubRepositoryName where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::GitHubRepositorySource where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::MirrorCadence where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::PolicyAcknowledged where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_backup_contracts::PolicyOutcome where U: core::convert::From<T>
@@ -266,6 +336,9 @@ impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::BackupExclu
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::BackupPriorityHint where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::DesiredBackupPolicy where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::ExclusionExpression where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::GitHubOwnerLogin where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::GitHubRepositoryName where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::GitHubRepositorySource where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::MirrorCadence where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::PolicyAcknowledged where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_backup_contracts::PolicyOutcome where U: core::convert::Into<T>
@@ -279,6 +352,9 @@ impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::BackupExclu
 impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::BackupPriorityHint where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::DesiredBackupPolicy where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::ExclusionExpression where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::GitHubOwnerLogin where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::GitHubRepositoryName where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::GitHubRepositorySource where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::MirrorCadence where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::PolicyAcknowledged where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_backup_contracts::PolicyOutcome where U: core::convert::TryFrom<T>
@@ -291,6 +367,9 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::BackupExclusionSc
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::BackupPriorityHint where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::DesiredBackupPolicy where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::ExclusionExpression where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::GitHubOwnerLogin where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::GitHubRepositoryName where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::GitHubRepositorySource where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::MirrorCadence where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::PolicyAcknowledged where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::PolicyOutcome where T: core::clone::Clone
@@ -300,12 +379,17 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::RepositoryBackupE
 impl<T> alloc::borrow::ToOwned for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested where T: core::clone::Clone
 impl<T> alloc::string::ToString for ratatoskr_backup_contracts::BackupContractError where T: core::fmt::Display + ?core::marker::Sized
 impl<T> alloc::string::ToString for ratatoskr_backup_contracts::ExclusionExpression where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for ratatoskr_backup_contracts::GitHubOwnerLogin where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for ratatoskr_backup_contracts::GitHubRepositoryName where T: core::fmt::Display + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::BackupContractError where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::BackupExclusion where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::BackupExclusionScope where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::BackupPriorityHint where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::DesiredBackupPolicy where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::ExclusionExpression where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_backup_contracts::GitHubOwnerLogin where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_backup_contracts::GitHubRepositoryName where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_backup_contracts::GitHubRepositorySource where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::MirrorCadence where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::PolicyAcknowledged where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_backup_contracts::PolicyOutcome where T: 'static + ?core::marker::Sized
@@ -319,6 +403,9 @@ impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::BackupExclusionS
 impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::BackupPriorityHint where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::DesiredBackupPolicy where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::ExclusionExpression where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::GitHubOwnerLogin where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::GitHubRepositoryName where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::GitHubRepositorySource where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::MirrorCadence where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::PolicyAcknowledged where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_backup_contracts::PolicyOutcome where T: ?core::marker::Sized
@@ -332,6 +419,9 @@ impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::BackupExclusi
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::BackupPriorityHint where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::DesiredBackupPolicy where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::ExclusionExpression where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::GitHubOwnerLogin where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::GitHubRepositoryName where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::GitHubRepositorySource where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::MirrorCadence where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::PolicyAcknowledged where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_backup_contracts::PolicyOutcome where T: ?core::marker::Sized
@@ -344,6 +434,9 @@ impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::BackupExclusi
 impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::BackupPriorityHint where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::DesiredBackupPolicy where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::ExclusionExpression where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::GitHubOwnerLogin where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::GitHubRepositoryName where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::GitHubRepositorySource where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::MirrorCadence where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::PolicyAcknowledged where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_backup_contracts::PolicyOutcome where T: core::clone::Clone
@@ -357,6 +450,9 @@ impl<T> core::convert::From<T> for ratatoskr_backup_contracts::BackupExclusionSc
 impl<T> core::convert::From<T> for ratatoskr_backup_contracts::BackupPriorityHint
 impl<T> core::convert::From<T> for ratatoskr_backup_contracts::DesiredBackupPolicy
 impl<T> core::convert::From<T> for ratatoskr_backup_contracts::ExclusionExpression
+impl<T> core::convert::From<T> for ratatoskr_backup_contracts::GitHubOwnerLogin
+impl<T> core::convert::From<T> for ratatoskr_backup_contracts::GitHubRepositoryName
+impl<T> core::convert::From<T> for ratatoskr_backup_contracts::GitHubRepositorySource
 impl<T> core::convert::From<T> for ratatoskr_backup_contracts::MirrorCadence
 impl<T> core::convert::From<T> for ratatoskr_backup_contracts::PolicyAcknowledged
 impl<T> core::convert::From<T> for ratatoskr_backup_contracts::PolicyOutcome
@@ -369,6 +465,9 @@ impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::BackupExclusionScope
 impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::BackupPriorityHint where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::DesiredBackupPolicy where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::ExclusionExpression where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::GitHubOwnerLogin where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::GitHubRepositoryName where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::GitHubRepositorySource where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::MirrorCadence where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::PolicyAcknowledged where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_backup_contracts::PolicyOutcome where T: core::clone::Clone
@@ -381,6 +480,9 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::BackupE
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::BackupPriorityHint where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::DesiredBackupPolicy where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::ExclusionExpression where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::GitHubOwnerLogin where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::GitHubRepositoryName where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::GitHubRepositorySource where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::MirrorCadence where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::PolicyAcknowledged where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::PolicyOutcome where T: for<'de> serde_core::de::Deserialize<'de>
@@ -389,9 +491,17 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::PolicyR
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::RepositoryBackupEntry where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested where T: for<'de> serde_core::de::Deserialize<'de>
 pub const ratatoskr_backup_contracts::ExclusionExpression::MAX_LEN: usize
+pub const ratatoskr_backup_contracts::GitHubOwnerLogin::EXAMPLES: &'static [&'static str]
+pub const ratatoskr_backup_contracts::GitHubOwnerLogin::MAX_LEN: usize
+pub const ratatoskr_backup_contracts::GitHubOwnerLogin::PATTERN: &'static str
+pub const ratatoskr_backup_contracts::GitHubRepositoryName::EXAMPLES: &'static [&'static str]
+pub const ratatoskr_backup_contracts::GitHubRepositoryName::MAX_LEN: usize
+pub const ratatoskr_backup_contracts::GitHubRepositoryName::PATTERN: &'static str
 pub const ratatoskr_backup_contracts::PolicyAcknowledged::EVENT_TYPE: &'static str
 pub const ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::COMMAND_TYPE: &'static str
 pub fn alloc::string::String::from(ratatoskr_backup_contracts::ExclusionExpression) -> Self
+pub fn alloc::string::String::from(ratatoskr_backup_contracts::GitHubOwnerLogin) -> Self
+pub fn alloc::string::String::from(ratatoskr_backup_contracts::GitHubRepositoryName) -> Self
 pub fn ratatoskr_backup_contracts::BackupContractError::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::BackupContractError::borrow_mut(&mut self) -> &mut T
 pub fn ratatoskr_backup_contracts::BackupContractError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
@@ -510,6 +620,77 @@ pub fn ratatoskr_backup_contracts::ExclusionExpression::try_from(U) -> core::res
 pub fn ratatoskr_backup_contracts::ExclusionExpression::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_backup_contracts::ExclusionExpression::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::as_str(&self) -> &str
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::borrow(&self) -> &T
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::clone(&self) -> Self
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::clone_into(&self, &mut T)
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::cmp(&self, &Self) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::eq(&self, &Self) -> bool
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::from(T) -> T
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::from_str(&str) -> core::result::Result<Self, Self::Err>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::into(self) -> U
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::to_owned(&self) -> T
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::to_string(&self) -> alloc::string::String
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_backup_contracts::GitHubOwnerLogin::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::as_str(&self) -> &str
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::borrow(&self) -> &T
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::clone(&self) -> Self
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::clone_into(&self, &mut T)
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::cmp(&self, &Self) -> core::cmp::Ordering
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::eq(&self, &Self) -> bool
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::from(T) -> T
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::from_str(&str) -> core::result::Result<Self, Self::Err>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::into(self) -> U
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::parse(&str) -> core::result::Result<Self, ratatoskr_identifiers::error::IdentifierError>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::to_owned(&self) -> T
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::to_string(&self) -> alloc::string::String
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_backup_contracts::GitHubRepositoryName::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::borrow(&self) -> &T
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::clone(&self) -> Self
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::clone_into(&self, &mut T)
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::eq(&self, &Self) -> bool
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::from(T) -> T
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::inline_schema() -> bool
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::into(self) -> U
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::to_owned(&self) -> T
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_backup_contracts::GitHubRepositorySource::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_backup_contracts::MirrorCadence::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_backup_contracts::MirrorCadence::borrow(&self) -> &T
 pub fn ratatoskr_backup_contracts::MirrorCadence::borrow_mut(&mut self) -> &mut T
@@ -679,6 +860,8 @@ pub ratatoskr_backup_contracts::BackupContractError::RejectedWithoutReason
 pub ratatoskr_backup_contracts::BackupContractError::SuccessionNotIncreasing
 pub ratatoskr_backup_contracts::BackupContractError::SuccessionNotIncreasing::candidate: u64
 pub ratatoskr_backup_contracts::BackupContractError::SuccessionNotIncreasing::previous: u64
+pub ratatoskr_backup_contracts::BackupContractError::UsersNotSortedSet
+pub ratatoskr_backup_contracts::BackupContractError::UsersNotSortedSet::repository_ref: alloc::string::String
 pub ratatoskr_backup_contracts::BackupContractError::ZeroPolicyVersion
 pub ratatoskr_backup_contracts::BackupExclusion::expression: ratatoskr_backup_contracts::ExclusionExpression
 pub ratatoskr_backup_contracts::BackupExclusion::scope: ratatoskr_backup_contracts::BackupExclusionScope
@@ -692,6 +875,8 @@ pub ratatoskr_backup_contracts::DesiredBackupPolicy::policy_version: u64
 pub ratatoskr_backup_contracts::DesiredBackupPolicy::produced_at: ratatoskr_identifiers::timestamp::WireTimestamp
 pub ratatoskr_backup_contracts::DesiredBackupPolicy::producing_service: ratatoskr_event_envelope::producer::ProducerName
 pub ratatoskr_backup_contracts::DesiredBackupPolicy::repositories: alloc::vec::Vec<ratatoskr_backup_contracts::RepositoryBackupEntry>
+pub ratatoskr_backup_contracts::GitHubRepositorySource::name: ratatoskr_backup_contracts::GitHubRepositoryName
+pub ratatoskr_backup_contracts::GitHubRepositorySource::owner: ratatoskr_backup_contracts::GitHubOwnerLogin
 pub ratatoskr_backup_contracts::MirrorCadence::Daily
 pub ratatoskr_backup_contracts::MirrorCadence::Eager
 pub ratatoskr_backup_contracts::MirrorCadence::Weekly
@@ -711,11 +896,16 @@ pub ratatoskr_backup_contracts::RepositoryBackupEntry::mirror_cadence: ratatoskr
 pub ratatoskr_backup_contracts::RepositoryBackupEntry::priority_hint: ratatoskr_backup_contracts::BackupPriorityHint
 pub ratatoskr_backup_contracts::RepositoryBackupEntry::repository_ref: ratatoskr_identifiers::entity::EntityRef
 pub ratatoskr_backup_contracts::RepositoryBackupEntry::size_hint_bytes: core::option::Option<u64>
+pub ratatoskr_backup_contracts::RepositoryBackupEntry::source: core::option::Option<ratatoskr_backup_contracts::GitHubRepositorySource>
+pub ratatoskr_backup_contracts::RepositoryBackupEntry::user_ids: alloc::vec::Vec<ratatoskr_identifiers::uuid_ids::UserId>
 pub ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::extensions: ratatoskr_identifiers::wire::Extensions
 pub ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested::policy: ratatoskr_backup_contracts::DesiredBackupPolicy
 pub struct ratatoskr_backup_contracts::BackupExclusion
 pub struct ratatoskr_backup_contracts::DesiredBackupPolicy
 pub struct ratatoskr_backup_contracts::ExclusionExpression(_)
+pub struct ratatoskr_backup_contracts::GitHubOwnerLogin(_)
+pub struct ratatoskr_backup_contracts::GitHubRepositoryName(_)
+pub struct ratatoskr_backup_contracts::GitHubRepositorySource
 pub struct ratatoskr_backup_contracts::PolicyAcknowledged
 pub struct ratatoskr_backup_contracts::PolicyRejectionReason
 pub struct ratatoskr_backup_contracts::RepositoryBackupEntry
@@ -739,6 +929,19 @@ pub type ratatoskr_backup_contracts::ExclusionExpression::Error = <U as core::co
 pub type ratatoskr_backup_contracts::ExclusionExpression::Error = never
 pub type ratatoskr_backup_contracts::ExclusionExpression::Error = ratatoskr_backup_contracts::BackupContractError
 pub type ratatoskr_backup_contracts::ExclusionExpression::Owned = T
+pub type ratatoskr_backup_contracts::GitHubOwnerLogin::Err = ratatoskr_identifiers::error::IdentifierError
+pub type ratatoskr_backup_contracts::GitHubOwnerLogin::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_backup_contracts::GitHubOwnerLogin::Error = never
+pub type ratatoskr_backup_contracts::GitHubOwnerLogin::Error = ratatoskr_identifiers::error::IdentifierError
+pub type ratatoskr_backup_contracts::GitHubOwnerLogin::Owned = T
+pub type ratatoskr_backup_contracts::GitHubRepositoryName::Err = ratatoskr_identifiers::error::IdentifierError
+pub type ratatoskr_backup_contracts::GitHubRepositoryName::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_backup_contracts::GitHubRepositoryName::Error = never
+pub type ratatoskr_backup_contracts::GitHubRepositoryName::Error = ratatoskr_identifiers::error::IdentifierError
+pub type ratatoskr_backup_contracts::GitHubRepositoryName::Owned = T
+pub type ratatoskr_backup_contracts::GitHubRepositorySource::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_backup_contracts::GitHubRepositorySource::Error = never
+pub type ratatoskr_backup_contracts::GitHubRepositorySource::Owned = T
 pub type ratatoskr_backup_contracts::MirrorCadence::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_backup_contracts::MirrorCadence::Error = never
 pub type ratatoskr_backup_contracts::MirrorCadence::Owned = T
@@ -765,6 +968,9 @@ pub unsafe fn ratatoskr_backup_contracts::BackupExclusionScope::clone_to_uninit(
 pub unsafe fn ratatoskr_backup_contracts::BackupPriorityHint::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_backup_contracts::DesiredBackupPolicy::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_backup_contracts::ExclusionExpression::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_backup_contracts::GitHubOwnerLogin::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_backup_contracts::GitHubRepositoryName::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_backup_contracts::GitHubRepositorySource::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_backup_contracts::MirrorCadence::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_backup_contracts::PolicyAcknowledged::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_backup_contracts::PolicyOutcome::clone_to_uninit(&self, *mut u8)

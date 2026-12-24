@@ -230,6 +230,7 @@ Rules:
 
 - versions are monotonic and start above zero; succession between two documents is checked by `validate_policy_succession`, because one document cannot know its predecessor;
 - entries name repositories by the shared pointer grammar (`repository:<uuid>`), and two entries of one version never name the same repository;
+- an entry may carry the current GitHub owner and name of the repository, never a URL, and the users who may see its mirror; the identity stays the repository reference;
 - cadence class, priority hint, outcome and rejection codes are closed vocabularies: an unrecognized value stops processing instead of being guessed at, because guessing silently changes what is preserved;
 - exclusions only ever narrow the mirrored set, and their expressions are carrier-safe opaque text whose matching semantics belong to the consuming mirror implementation;
 - coverage is default-deny: a catalog repository a version does not name is out of scope until a successor names it (`uncovered_catalog_repositories`, `entries_absent_from_catalog`, `apply_exclusions` express this as pure functions);

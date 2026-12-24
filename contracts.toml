@@ -1312,7 +1312,7 @@ rust_path      = "ratatoskr_backup_contracts::DesiredBackupPolicy"
 output         = "schemas/json-schema/backup/desired-backup-policy.v1.schema.json"
 schema_id      = "urn:ratatoskr:contracts:backup:v1:DesiredBackupPolicy"
 unknown_policy = "preserve"
-privacy        = "boundary_metadata"
+privacy        = "user_content"
 
 [[contract.field]]
 pointer     = "/properties/produced_at"
@@ -2103,7 +2103,7 @@ rust_path      = "ratatoskr_backup_contracts::VaultBackupPolicyApplyRequested"
 output         = "schemas/json-schema/commands/vault-backup-policy-apply-requested.v1.schema.json"
 schema_id      = "urn:ratatoskr:contracts:commands:v1:VaultBackupPolicyApplyRequested"
 unknown_policy = "preserve"
-privacy        = "boundary_metadata"
+privacy        = "user_content"
 
 [contract.command]
 command_type = "vault.backup_policy.apply_requested.v1"
