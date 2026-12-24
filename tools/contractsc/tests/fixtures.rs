@@ -258,6 +258,9 @@ fn canonical(rust_path: &str, value: &serde_json::Value) -> Result<String, Strin
         "ratatoskr_event_envelope::CommandEnvelope" => {
             render!(ratatoskr_event_envelope::CommandEnvelope)
         }
+        "ratatoskr_github_contracts::GitHubSyncRequested" => {
+            render!(ratatoskr_github_contracts::GitHubSyncRequested)
+        }
         "ratatoskr_github_contracts::RepositoryActionRequest" => {
             render!(ratatoskr_github_contracts::RepositoryActionRequest)
         }

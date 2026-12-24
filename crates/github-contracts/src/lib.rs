@@ -1,9 +1,11 @@
-//! Repository-analysis requests and terminal facts exchanged by GitHub Catalog and Knowledge.
+//! Repository-analysis requests and terminal facts exchanged by GitHub Catalog and Knowledge, the
+//! repository interactions of Telegram, and the synchronization command of Platform's scheduler.
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
 mod events;
 mod interactions;
+mod sync;
 mod values;
 
 pub use crate::events::{
@@ -17,6 +19,7 @@ pub use crate::interactions::{
     RepositoryInteractionContractError, RepositoryMetadataOutcome, RepositoryPreviewRequest,
     RepositoryPreviewResponse, RepositoryPreviewTarget, RepositoryProviderStarOutcome,
 };
+pub use crate::sync::{GitHubSyncMode, GitHubSyncRequested};
 pub use crate::values::{
     AnalysisFailureCode, ReadmeAbsenceReason, ReadmeRevision, RepositoryAnalysisAttributes,
     RepositoryAnalysisContract, RepositoryAnalysisRevision, RepositoryDescription,

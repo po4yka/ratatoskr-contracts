@@ -1929,6 +1929,35 @@ command_type = "platform.operation.cancel_requested.v1"
 payload_type = "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
 
 # ---------------------------------------------------------------------------
+# GitHub synchronization. unknown_policy = "reject": a member that names one account must fail,
+# because the command covers every connected account of the tenant.
+# ---------------------------------------------------------------------------
+[[contract]]
+id             = "github.sync_requested"
+family         = "commands"
+major_version  = 1
+lifecycle      = "proposed"
+classification = "internal"
+owner          = "ratatoskr-github"
+producers      = ["ratatoskr-platform"]
+consumers      = ["ratatoskr-github"]
+crate_name     = "ratatoskr-github-contracts"
+canonical_path = "crates/github-contracts/src/sync.rs"
+fixtures_dir   = "fixtures/commands/github.sync.requested.v1"
+summary        = "Command: Platform's scheduler asks ratatoskr-github to synchronize the stars of every connected account of one user."
+
+[[contract.root_type]]
+rust_path      = "ratatoskr_github_contracts::GitHubSyncRequested"
+output         = "schemas/json-schema/commands/github-sync-requested.v1.schema.json"
+schema_id      = "urn:ratatoskr:contracts:commands:v1:GitHubSyncRequested"
+unknown_policy = "reject"
+privacy        = "boundary_metadata"
+
+[contract.command]
+command_type = "github.sync.requested.v1"
+payload_type = "ratatoskr_github_contracts::GitHubSyncRequested"
+
+# ---------------------------------------------------------------------------
 # Deletion acknowledgement and stream erasure (XR-021 CONTRACTS.md R5-11, R5-12).
 # ---------------------------------------------------------------------------
 [[contract]]
