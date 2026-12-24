@@ -31,6 +31,8 @@ and the comparison of the services.
 - The identity is the `event_id` or `command_id` of the payload. A message without one is rejected.
 - A handler returns `Applied`, `Skipped` or `Rejected`, and all three commit. After `Rejected` the bus stops the delivery. An error rolls
   back, and the bus delivers the message again.
+- A panic also rolls back, but the bus gets no answer. The consumer restarts, and the message returns after its acknowledgement wait. Only
+  a delivery limit of the durable ends this. A handler must return `Rejected` for a message that it can never process.
 - `Handler::settled` runs after the commit or the rollback, for an effect outside the database. It does not run after a panic.
 - `Inbox::delete_consumed` removes old rows. The age must exceed the 7 days for which the streams keep a message.
 
@@ -47,7 +49,8 @@ and the comparison of the services.
 - A task that returns, fails or panics is logged at once as an error with its cause. Its component is `restarting`, and it starts again after
   1 second, then after twice as long each time, up to 30 seconds. An attempt that lasted longer than 30 seconds resets the delay.
 - A consumer also stops when the bus ends the delivery, when two heartbeats of the bus are missing, or when the connection is lost, which
-  it checks every second.
+  it checks every second. It does not check while a message is in process, so a lost connection then withdraws readiness only after the
+  message ends or is overdue.
 - `Readiness::is_ready` is true only when at least one component is registered and all are ready. A component starts as `starting` and ends
   as `stopped`.
 - The relay is ready after its first pass. It is `publish_failed` while the oldest pending message has 3 failed attempts, or has failed and
