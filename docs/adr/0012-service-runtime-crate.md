@@ -20,7 +20,7 @@ The owner decided on 2026-12-24 that the machinery is written once (program "Clo
 ## Drivers
 
 1. A consumer that stops must be visible at once and must recover without a person.
-2. The code works on `EventEnvelope`, `CommandEnvelope` and the cancel command. Cargo treats the envelope types of two revisions of this repository as different types.
+2. The code works on `EventEnvelope`, `CommandEnvelope` and the payload of the cancel command. Cargo treats the envelope types of two revisions of this repository as different types.
 3. A service with 30 lines of domain logic must not become a user of a framework.
 
 ## Options

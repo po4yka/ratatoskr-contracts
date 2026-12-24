@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
+use ratatoskr_event_envelope::{CommandEnvelope, CommandError};
 use ratatoskr_identifiers::OperationId;
 use ratatoskr_operation_contracts::PlatformOperationCancelRequested;
 use tokio_util::sync::CancellationToken;
@@ -137,10 +138,14 @@ impl CancelListener {
     }
 }
 
+/// The cancel in a command envelope. An envelope with another command type is an error.
+fn read(message: &[u8]) -> Result<PlatformOperationCancelRequested, CommandError> {
+    CommandEnvelope::from_json(message)?.payload_as()
+}
+
 impl Processor for CancelListener {
     fn process(&self, message: &Incoming) -> impl Future<Output = Disposition> + Send {
-        let command = serde_json::from_slice::<PlatformOperationCancelRequested>(&message.payload);
-        std::future::ready(match command {
+        std::future::ready(match read(&message.payload) {
             Ok(command) => {
                 let running = self.registry.cancel(command.operation_id);
                 tracing::info!(operation_id = %command.operation_id.0, running, "a cancel arrived");

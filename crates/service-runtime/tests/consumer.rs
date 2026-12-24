@@ -326,6 +326,21 @@ async fn a_lost_connection_withdraws_readiness_until_it_is_back() {
     bus.remove().await;
 }
 
+/// The payload of a cancel in a command envelope of the given type.
+fn cancel_json(operation: OperationId, command_type: &str) -> serde_json::Value {
+    serde_json::json!({
+        "command_id": Uuid::now_v7(),
+        "command_type": command_type,
+        "issued_at": "2026-12-24T10:15:30Z",
+        "producer": "ratatoskr-platform",
+        "aggregate_id": operation.as_entity_ref(),
+        "correlation_id": operation.as_entity_ref(),
+        "tenant_id": "user:018f0000-0000-7000-8000-000000000005",
+        "schema_version": 1,
+        "payload": { "operation_id": operation }
+    })
+}
+
 #[tokio::test]
 async fn a_cancel_from_the_bus_cancels_the_running_operation() {
     let subject = "cmd.platform.operation.cancel_requested.v1";
@@ -338,12 +353,9 @@ async fn a_cancel_from_the_bus_cancels_the_running_operation() {
         spec(&bus, ACK_WAIT),
         CancelListener::new(registry.clone()),
     );
-    let fixture = include_str!(
-        "../../../fixtures/commands/platform.operation.cancel_requested.v1/valid/first-request.json"
-    );
-    let command: serde_json::Value = serde_json::from_str(fixture).unwrap();
-    let raw = command["operation_id"].as_str().unwrap();
-    let operation = registry.register(OperationId::parse(raw).unwrap());
+    let id = OperationId::new_v7();
+    let command = cancel_json(id, "platform.operation.cancel_requested.v1");
+    let operation = registry.register(id);
     let other = registry.register(OperationId::new_v7());
     bus.publish(&command).await;
     tokio::time::timeout(Duration::from_secs(10), operation.token().cancelled())
@@ -352,8 +364,12 @@ async fn a_cancel_from_the_bus_cancels_the_running_operation() {
     assert!(!other.token().is_cancelled());
     supervisor.drain(Duration::from_secs(5)).await.unwrap();
 
-    let invalid = Incoming::new(subject, "{}");
-    let disposition = CancelListener::new(registry).process(&invalid).await;
-    assert_eq!(disposition, Disposition::Reject("not_a_cancel_command"));
+    let listener = CancelListener::new(registry);
+    let payload_alone = command["payload"].to_string();
+    let other_type = cancel_json(id, "content.capture.requested.v1").to_string();
+    for refused in [payload_alone, other_type] {
+        let disposition = listener.process(&Incoming::new(subject, refused)).await;
+        assert_eq!(disposition, Disposition::Reject("not_a_cancel_command"));
+    }
     bus.remove().await;
 }

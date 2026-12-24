@@ -191,8 +191,7 @@ impl<H: Handler> InboxProcessor<H> {
 
 /// The `event_id` or the `command_id` of an envelope.
 ///
-/// The payload carries the identity, not the `Nats-Msg-Id` header: the two differ for the cancel
-/// command of Platform.
+/// The `Nats-Msg-Id` header holds the same id, but only the broker reads it, to drop a repeat.
 fn identity(payload: &[u8]) -> Option<Uuid> {
     #[derive(serde::Deserialize)]
     struct Envelope {
