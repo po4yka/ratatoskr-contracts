@@ -76,13 +76,33 @@ impl Document {
     /// # Errors
     ///
     /// Returns [`DocumentValidationError::DuplicateBlockIdentifier`] when two blocks use the same
-    /// stable identifier.
+    /// stable identifier, [`DocumentValidationError::EmptyList`] for a list without an item,
+    /// [`DocumentValidationError::EmptyTable`] for a table without a cell, and
+    /// [`DocumentValidationError::RaggedTable`] for a row whose width differs from the table's.
     pub fn validate(&self) -> Result<(), DocumentValidationError> {
         let mut identifiers = BTreeSet::new();
         for block in &self.blocks {
             let block_id = match block {
                 DocumentBlock::Heading { block_id, .. }
-                | DocumentBlock::Paragraph { block_id, .. } => *block_id,
+                | DocumentBlock::Paragraph { block_id, .. }
+                | DocumentBlock::Code { block_id, .. }
+                | DocumentBlock::Quote { block_id, .. } => *block_id,
+                DocumentBlock::List {
+                    block_id, items, ..
+                } => {
+                    if items.is_empty() {
+                        return Err(DocumentValidationError::EmptyList(*block_id));
+                    }
+                    *block_id
+                }
+                DocumentBlock::Table {
+                    block_id,
+                    header,
+                    rows,
+                } => {
+                    validate_table(*block_id, header, rows)?;
+                    *block_id
+                }
             };
             if !identifiers.insert(block_id) {
                 return Err(DocumentValidationError::DuplicateBlockIdentifier(block_id));
@@ -90,6 +110,34 @@ impl Document {
         }
         Ok(())
     }
+}
+
+/// Checks that a table has a cell and that every row is as wide as the header, or as the first row
+/// when the header is empty.
+fn validate_table(
+    block_id: BlockId,
+    header: &[String],
+    rows: &[Vec<String>],
+) -> Result<(), DocumentValidationError> {
+    let expected = if header.is_empty() {
+        rows.first().map_or(0, Vec::len)
+    } else {
+        header.len()
+    };
+    if expected == 0 {
+        return Err(DocumentValidationError::EmptyTable(block_id));
+    }
+    for (row_index, row) in rows.iter().enumerate() {
+        if row.len() != expected {
+            return Err(DocumentValidationError::RaggedTable {
+                block_id,
+                row_index,
+                expected,
+                actual: row.len(),
+            });
+        }
+    }
+    Ok(())
 }
 
 impl<'de> serde::Deserialize<'de> for Document {
@@ -132,11 +180,28 @@ impl From<DocumentWire> for Document {
     }
 }
 
-/// A cross-block invariant failure in immutable Document IR.
+/// An invariant failure in immutable Document IR.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum DocumentValidationError {
     /// Two blocks in one immutable document revision have the same identifier.
     DuplicateBlockIdentifier(BlockId),
+    /// The list with this identifier has no item.
+    EmptyList(BlockId),
+    /// The table with this identifier has neither a header cell nor a row cell.
+    EmptyTable(BlockId),
+    /// A table row has another number of cells than the header, or than the first row when the
+    /// header is empty.
+    RaggedTable {
+        /// The table.
+        block_id: BlockId,
+        /// Zero-based index of the row in `rows`.
+        row_index: usize,
+        /// The width of the table, in cells.
+        expected: usize,
+        /// The width of the row, in cells.
+        actual: usize,
+    },
 }
 
 impl fmt::Display for DocumentValidationError {
@@ -145,6 +210,17 @@ impl fmt::Display for DocumentValidationError {
             Self::DuplicateBlockIdentifier(block_id) => {
                 write!(formatter, "duplicate block identifier: {block_id}")
             }
+            Self::EmptyList(block_id) => write!(formatter, "a list has no item: {block_id}"),
+            Self::EmptyTable(block_id) => write!(formatter, "a table has no cell: {block_id}"),
+            Self::RaggedTable {
+                block_id,
+                row_index,
+                expected,
+                actual,
+            } => write!(
+                formatter,
+                "table row {row_index} has {actual} cells, expected {expected}: {block_id}"
+            ),
         }
     }
 }
@@ -154,7 +230,7 @@ impl std::error::Error for DocumentValidationError {}
 /// One typed block in document reading order.
 ///
 /// The variant set and its fields grow only through the block-kind extension procedure
-/// recorded in ADR-0010 (`docs/adr/0010-document-ir-block-kind-extension-procedure.md`):
+/// recorded in ADR-0011 (`docs/adr/0011-document-ir-block-kinds.md`):
 /// the producer proposes with a landed extraction path, the consumer accepts by naming a
 /// consumption site, and readers reject kinds they do not know at both layers.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
@@ -177,6 +253,57 @@ pub enum DocumentBlock {
         /// Paragraph text.
         text: String,
     },
+    /// A list. Nesting is the `depth` of each item, never a block inside a block.
+    List {
+        /// Stable typed identity within this immutable document revision.
+        block_id: BlockId,
+        /// Whether the source numbers the top level of the list.
+        ordered: bool,
+        /// The items in reading order. At least one.
+        #[schemars(length(min = 1))]
+        items: Vec<DocumentListItem>,
+    },
+    /// Preformatted source code.
+    Code {
+        /// Stable typed identity within this immutable document revision.
+        block_id: BlockId,
+        /// Programming language exactly as the source declares it. It is neither normalized nor
+        /// guessed, and it is absent when the source declares none.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        language: Option<String>,
+        /// The code with every space, tab and line break of the source.
+        text: String,
+    },
+    /// Text that the source quotes.
+    Quote {
+        /// Stable typed identity within this immutable document revision.
+        block_id: BlockId,
+        /// Quoted text.
+        text: String,
+    },
+    /// A plain rectangular table: text cells only, without spans, nested blocks or images.
+    ///
+    /// Every row has as many cells as the header, or as the first row when the header is empty. A
+    /// producer pads a short row with empty strings. JSON Schema cannot compare the lengths, so
+    /// the Rust type alone enforces this.
+    Table {
+        /// Stable typed identity within this immutable document revision.
+        block_id: BlockId,
+        /// Column headings. Empty when the source declares none.
+        header: Vec<String>,
+        /// The body rows in reading order, each a list of cell texts. The header is not repeated.
+        rows: Vec<Vec<String>>,
+    },
+}
+
+/// One item of a [`DocumentBlock::List`].
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct DocumentListItem {
+    /// Nesting level of the item: 0 for the top level, one more for each enclosing item.
+    pub depth: u8,
+    /// Item text, without the marker or the number.
+    pub text: String,
 }
 
 /// Evidence for how and from which stored bytes a document was extracted.

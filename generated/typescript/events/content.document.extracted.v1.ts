@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:194a2a0f4dd435fe84f6cd55f47ede9c6c0009562abf933e71a4b1df26d3a1de
+ * source_digest: sha256:9cb4ee1de18021c30f70cfa38fa1a734ce341f3916abfeac92102148dc77de96
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -152,11 +152,11 @@ export type DocumentAddress = string;
  * One typed block in document reading order.
  *
  * The variant set and its fields grow only through the block-kind extension procedure
- * recorded in ADR-0010 (`docs/adr/0010-document-ir-block-kind-extension-procedure.md`):
+ * recorded in ADR-0011 (`docs/adr/0011-document-ir-block-kinds.md`):
  * the producer proposes with a landed extraction path, the consumer accepts by naming a
  * consumption site, and readers reject kinds they do not know at both layers.
  */
-export type DocumentBlock = { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; kind: "heading"; /** * Source heading level. * * Format: uint8. */ level: number; /** * Heading text. */ text: string; } | { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; kind: "paragraph"; /** * Paragraph text. */ text: string; };
+export type DocumentBlock = { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; kind: "heading"; /** * Source heading level. * * Format: uint8. */ level: number; /** * Heading text. */ text: string; } | { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; kind: "paragraph"; /** * Paragraph text. */ text: string; } | { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; /** * The items in reading order. At least one. */ items: DocumentListItem[]; kind: "list"; /** * Whether the source numbers the top level of the list. */ ordered: boolean; } | { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; kind: "code"; /** * Programming language exactly as the source declares it. It is neither normalized nor * guessed, and it is absent when the source declares none. */ language?: string | null; /** * The code with every space, tab and line break of the source. */ text: string; } | { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; kind: "quote"; /** * Quoted text. */ text: string; } | { /** * Stable typed identity within this immutable document revision. */ block_id: BlockId; /** * Column headings. Empty when the source declares none. */ header: string[]; kind: "table"; /** * The body rows in reading order, each a list of cell texts. The header is not repeated. */ rows: string[][]; };
 
 /**
  * Identity of one normalized document. Bare canonical lowercase hyphenated UUID; not namespaced.
@@ -164,6 +164,22 @@ export type DocumentBlock = { /** * Stable typed identity within this immutable 
  * Format: uuid.
  */
 export type DocumentId = string;
+
+/**
+ * One item of a [`DocumentBlock::List`].
+ */
+export interface DocumentListItem {
+ /**
+  * Nesting level of the item: 0 for the top level, one more for each enclosing item.
+  *
+  * Format: uint8.
+  */
+ depth: number;
+ /**
+  * Item text, without the marker or the number.
+  */
+ text: string;
+}
 
 /**
  * Evidence for how and from which stored bytes a document was extracted.

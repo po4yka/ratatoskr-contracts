@@ -236,6 +236,41 @@ rejected_by    = ["serde"]
 error_contains = 'duplicate block identifier'
 reason         = "Block identifiers are unique within one immutable Document IR revision; JSON Schema cannot express the cross-array uniqueness invariant."
 
+["content/document/invalid/list-without-items.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'a list has no item'
+reason         = "A list without an item says nothing; the producer leaves the block out."
+
+["content/document/invalid/list-depth-out-of-range.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'invalid value: integer `256`'
+reason         = "Depth is an unsigned byte. A deeper nesting is not a document that a reader can render."
+
+["content/document/invalid/list-item-with-nested-block.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'unknown field `blocks`'
+reason         = "An item is one text at one depth. Nested blocks are refused by ADR-0011."
+
+["content/document/invalid/table-without-cells.json"]
+rejected_by    = ["serde"]
+error_contains = 'has no cell'
+reason         = "A table with neither a header nor a row says nothing; schema cannot relate the two members."
+
+["content/document/invalid/table-row-of-another-width.json"]
+rejected_by    = ["serde"]
+error_contains = 'table row 1 has 1 cells, expected 2'
+reason         = "Without spans, a short row leaves a reader to guess which column a cell belongs to. The producer pads it with empty strings; schema cannot compare lengths."
+
+["content/document/invalid/table-cell-with-span.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'expected a string'
+reason         = "A cell is plain text. Spans and nested content are refused by ADR-0011."
+
+["content/document/invalid/code-without-text.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'missing field `text`'
+reason         = "The text is the whole content of a code block."
+
 ["content/document/invalid/missing-provenance.json"]
 rejected_by    = ["json_schema", "serde"]
 error_contains = 'missing field `provenance`'
@@ -244,7 +279,7 @@ reason         = "Knowledge must be able to trace normalized blocks to the store
 ["content/document/invalid/unknown-kind.json"]
 rejected_by    = ["json_schema", "serde"]
 error_contains = 'unknown variant'
-reason         = "DocumentBlock major 1 is a closed two-variant set: readers reject a kind discriminant they do not know at both layers instead of preserving it. ADR-0010's procedure rests on this loud-rejection stance - a producer cannot emit a new kind ahead of consumer adoption, so every kind proposal must land in this repository first."
+reason         = "DocumentBlock major 1 is a closed set: readers reject a kind discriminant they do not know at both layers instead of preserving it. The procedure of ADR-0011 rests on this loud-rejection stance - a producer cannot emit a new kind ahead of consumer adoption, so every kind proposal must land in this repository first."
 
 # ---------------------------------------------------------------------------
 # platform/operation-snapshot

@@ -100,7 +100,7 @@ and never the only representation.
 - Do not add summaries or embeddings. They are Knowledge outputs, linked by a stable source identifier
   and content hash.
 - The set of block kinds is closed. Readers reject an unknown kind or field, so a new kind follows
-  [ADR-0010](adr/0010-document-ir-block-kind-extension-procedure.md) and reaches every consumer before
+  [ADR-0011](adr/0011-document-ir-block-kinds.md) and reaches every consumer before
   a producer emits it.
 
 ## Social contracts

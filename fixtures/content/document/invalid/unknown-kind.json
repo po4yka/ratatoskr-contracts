@@ -15,10 +15,9 @@
       "text": "An example"
     },
     {
-      "kind": "table",
+      "kind": "figure",
       "block_id": "018f0000-0000-7000-8000-000000000052",
-      "caption": "A kind this build does not know",
-      "cells": []
+      "caption": "A kind this build does not know"
     }
   ],
   "provenance": [

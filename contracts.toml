@@ -97,7 +97,9 @@ banned_property_names = [
 # `_sequence` is a gapless per-scope counter whose unit is the message itself: notes.file.changed.v1
 # carries `connection_sequence`, which starts at 1 for each vault connection and grows by exactly one
 # per published event of that connection, so a consumer can detect a missing event.
-required_numeric_suffixes = ["_bytes", "_seconds", "_ms", "_count", "_percent", "_index", "_version", "_numeric_id", "revision", "_sequence"]
+# `depth` is the nesting level of a list item (DocumentListItem): 0 for the top level, one more for
+# each enclosing item, so the whole property name is the unit.
+required_numeric_suffixes = ["_bytes", "_seconds", "_ms", "_count", "_percent", "_index", "_version", "_numeric_id", "revision", "_sequence", "depth"]
 # AGENTS.md principle 5: "Document whether a timestamp is provider-authored,
 # observed, received, or processed." Every `format: date-time` property must be
 # in this vocabulary.

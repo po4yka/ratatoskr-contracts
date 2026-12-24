@@ -9,6 +9,7 @@ impl core::clone::Clone for ratatoskr_document_contracts::Document
 impl core::clone::Clone for ratatoskr_document_contracts::DocumentAddress
 impl core::clone::Clone for ratatoskr_document_contracts::DocumentBlock
 impl core::clone::Clone for ratatoskr_document_contracts::DocumentExtractedError
+impl core::clone::Clone for ratatoskr_document_contracts::DocumentListItem
 impl core::clone::Clone for ratatoskr_document_contracts::DocumentProvenance
 impl core::clone::Clone for ratatoskr_document_contracts::DocumentValidationError
 impl core::clone::Clone for ratatoskr_document_contracts::ExtractionStrategy
@@ -32,6 +33,7 @@ impl core::cmp::PartialEq for ratatoskr_document_contracts::Document
 impl core::cmp::PartialEq for ratatoskr_document_contracts::DocumentAddress
 impl core::cmp::PartialEq for ratatoskr_document_contracts::DocumentBlock
 impl core::cmp::PartialEq for ratatoskr_document_contracts::DocumentExtractedError
+impl core::cmp::PartialEq for ratatoskr_document_contracts::DocumentListItem
 impl core::cmp::PartialEq for ratatoskr_document_contracts::DocumentProvenance
 impl core::cmp::PartialEq for ratatoskr_document_contracts::DocumentValidationError
 impl core::cmp::PartialEq for ratatoskr_document_contracts::ExtractionStrategy
@@ -60,6 +62,7 @@ impl core::fmt::Debug for ratatoskr_document_contracts::Document
 impl core::fmt::Debug for ratatoskr_document_contracts::DocumentAddress
 impl core::fmt::Debug for ratatoskr_document_contracts::DocumentBlock
 impl core::fmt::Debug for ratatoskr_document_contracts::DocumentExtractedError
+impl core::fmt::Debug for ratatoskr_document_contracts::DocumentListItem
 impl core::fmt::Debug for ratatoskr_document_contracts::DocumentProvenance
 impl core::fmt::Debug for ratatoskr_document_contracts::DocumentValidationError
 impl core::fmt::Debug for ratatoskr_document_contracts::ExtractionStrategy
@@ -84,6 +87,7 @@ impl core::marker::Forget for ratatoskr_document_contracts::Document
 impl core::marker::Forget for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::Forget for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::Forget for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Forget for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::Forget for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Forget for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Forget for ratatoskr_document_contracts::ExtractionStrategy
@@ -96,6 +100,7 @@ impl core::marker::Freeze for ratatoskr_document_contracts::Document
 impl core::marker::Freeze for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::Freeze for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::Freeze for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Freeze for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::Freeze for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Freeze for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Freeze for ratatoskr_document_contracts::ExtractionStrategy
@@ -108,6 +113,7 @@ impl core::marker::Move for ratatoskr_document_contracts::Document
 impl core::marker::Move for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::Move for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::Move for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Move for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::Move for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Move for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Move for ratatoskr_document_contracts::ExtractionStrategy
@@ -120,6 +126,7 @@ impl core::marker::Send for ratatoskr_document_contracts::Document
 impl core::marker::Send for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::Send for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::Send for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Send for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::Send for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Send for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Send for ratatoskr_document_contracts::ExtractionStrategy
@@ -132,6 +139,7 @@ impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::Documen
 impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::StructuralPartialEq for ratatoskr_document_contracts::ExtractionStrategy
@@ -144,6 +152,7 @@ impl core::marker::Sync for ratatoskr_document_contracts::Document
 impl core::marker::Sync for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::Sync for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::Sync for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Sync for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::Sync for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Sync for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Sync for ratatoskr_document_contracts::ExtractionStrategy
@@ -156,6 +165,7 @@ impl core::marker::Unpin for ratatoskr_document_contracts::Document
 impl core::marker::Unpin for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::Unpin for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::Unpin for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::Unpin for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::Unpin for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::Unpin for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::Unpin for ratatoskr_document_contracts::ExtractionStrategy
@@ -168,6 +178,7 @@ impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::Document
 impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::DocumentAddress
 impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::DocumentBlock
 impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::DocumentExtractedError
+impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::DocumentListItem
 impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::DocumentProvenance
 impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::DocumentValidationError
 impl core::marker::UnsafeUnpin for ratatoskr_document_contracts::ExtractionStrategy
@@ -180,6 +191,7 @@ impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::D
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::DocumentAddress
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::DocumentBlock
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::DocumentExtractedError
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::DocumentListItem
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::DocumentProvenance
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::DocumentValidationError
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_document_contracts::ExtractionStrategy
@@ -192,6 +204,7 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::Docu
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::DocumentAddress
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::DocumentBlock
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::DocumentExtractedError
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::DocumentListItem
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::DocumentProvenance
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::DocumentValidationError
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_document_contracts::ExtractionStrategy
@@ -215,6 +228,7 @@ impl schemars::JsonSchema for ratatoskr_document_contracts::ContentDocumentExtra
 impl schemars::JsonSchema for ratatoskr_document_contracts::Document
 impl schemars::JsonSchema for ratatoskr_document_contracts::DocumentAddress
 impl schemars::JsonSchema for ratatoskr_document_contracts::DocumentBlock
+impl schemars::JsonSchema for ratatoskr_document_contracts::DocumentListItem
 impl schemars::JsonSchema for ratatoskr_document_contracts::DocumentProvenance
 impl schemars::JsonSchema for ratatoskr_document_contracts::ExtractionStrategy
 impl schemars::JsonSchema for ratatoskr_document_contracts::LanguageTag
@@ -224,6 +238,7 @@ impl serde_core::ser::Serialize for ratatoskr_document_contracts::ContentDocumen
 impl serde_core::ser::Serialize for ratatoskr_document_contracts::Document
 impl serde_core::ser::Serialize for ratatoskr_document_contracts::DocumentAddress
 impl serde_core::ser::Serialize for ratatoskr_document_contracts::DocumentBlock
+impl serde_core::ser::Serialize for ratatoskr_document_contracts::DocumentListItem
 impl serde_core::ser::Serialize for ratatoskr_document_contracts::DocumentProvenance
 impl serde_core::ser::Serialize for ratatoskr_document_contracts::ExtractionStrategy
 impl serde_core::ser::Serialize for ratatoskr_document_contracts::LanguageTag
@@ -233,6 +248,7 @@ impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::Con
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::Document
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::DocumentAddress
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::DocumentBlock
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::DocumentListItem
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::DocumentProvenance
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::ExtractionStrategy
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_document_contracts::LanguageTag
@@ -244,6 +260,7 @@ impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::Document whe
 impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::DocumentAddress where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::DocumentBlock where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::DocumentExtractedError where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::DocumentListItem where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::DocumentProvenance where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::DocumentValidationError where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_document_contracts::ExtractionStrategy where U: core::convert::From<T>
@@ -256,6 +273,7 @@ impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::Document 
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::DocumentAddress where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::DocumentBlock where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::DocumentExtractedError where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::DocumentListItem where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::DocumentProvenance where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::DocumentValidationError where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_document_contracts::ExtractionStrategy where U: core::convert::Into<T>
@@ -268,6 +286,7 @@ impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::Document 
 impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::DocumentAddress where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::DocumentBlock where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::DocumentExtractedError where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::DocumentListItem where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::DocumentProvenance where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::DocumentValidationError where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_document_contracts::ExtractionStrategy where U: core::convert::TryFrom<T>
@@ -280,6 +299,7 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::Document where 
 impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::DocumentAddress where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::DocumentBlock where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::DocumentExtractedError where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::DocumentListItem where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::DocumentProvenance where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::DocumentValidationError where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_document_contracts::ExtractionStrategy where T: core::clone::Clone
@@ -299,6 +319,7 @@ impl<T> core::any::Any for ratatoskr_document_contracts::Document where T: 'stat
 impl<T> core::any::Any for ratatoskr_document_contracts::DocumentAddress where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_document_contracts::DocumentBlock where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_document_contracts::DocumentExtractedError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_document_contracts::DocumentListItem where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_document_contracts::DocumentProvenance where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_document_contracts::DocumentValidationError where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_document_contracts::ExtractionStrategy where T: 'static + ?core::marker::Sized
@@ -311,6 +332,7 @@ impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::Document where
 impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::DocumentAddress where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::DocumentBlock where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::DocumentExtractedError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::DocumentListItem where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::DocumentProvenance where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::DocumentValidationError where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_document_contracts::ExtractionStrategy where T: ?core::marker::Sized
@@ -323,6 +345,7 @@ impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::Document wh
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::DocumentAddress where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::DocumentBlock where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::DocumentExtractedError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::DocumentListItem where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::DocumentProvenance where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::DocumentValidationError where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_document_contracts::ExtractionStrategy where T: ?core::marker::Sized
@@ -335,6 +358,7 @@ impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::Document wh
 impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::DocumentAddress where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::DocumentBlock where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::DocumentExtractedError where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::DocumentListItem where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::DocumentProvenance where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::DocumentValidationError where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_document_contracts::ExtractionStrategy where T: core::clone::Clone
@@ -347,6 +371,7 @@ impl<T> core::convert::From<T> for ratatoskr_document_contracts::Document
 impl<T> core::convert::From<T> for ratatoskr_document_contracts::DocumentAddress
 impl<T> core::convert::From<T> for ratatoskr_document_contracts::DocumentBlock
 impl<T> core::convert::From<T> for ratatoskr_document_contracts::DocumentExtractedError
+impl<T> core::convert::From<T> for ratatoskr_document_contracts::DocumentListItem
 impl<T> core::convert::From<T> for ratatoskr_document_contracts::DocumentProvenance
 impl<T> core::convert::From<T> for ratatoskr_document_contracts::DocumentValidationError
 impl<T> core::convert::From<T> for ratatoskr_document_contracts::ExtractionStrategy
@@ -359,6 +384,7 @@ impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::Document where T: 
 impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::DocumentAddress where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::DocumentBlock where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::DocumentExtractedError where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::DocumentListItem where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::DocumentProvenance where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::DocumentValidationError where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_document_contracts::ExtractionStrategy where T: core::clone::Clone
@@ -369,6 +395,7 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::Conte
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::Document where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::DocumentAddress where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::DocumentBlock where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::DocumentListItem where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::DocumentProvenance where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::ExtractionStrategy where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_document_contracts::LanguageTag where T: for<'de> serde_core::de::Deserialize<'de>
@@ -387,7 +414,6 @@ pub const ratatoskr_document_contracts::ExtractionStrategy::PATTERN: &'static st
 pub const ratatoskr_document_contracts::LanguageTag::EXAMPLES: &'static [&'static str]
 pub const ratatoskr_document_contracts::LanguageTag::MAX_LEN: usize
 pub const ratatoskr_document_contracts::LanguageTag::PATTERN: &'static str
-pub enum ratatoskr_document_contracts::DocumentValidationError
 pub fn alloc::string::String::from(ratatoskr_document_contracts::CaptureUrl) -> Self
 pub fn alloc::string::String::from(ratatoskr_document_contracts::DocumentAddress) -> Self
 pub fn alloc::string::String::from(ratatoskr_document_contracts::ExtractionStrategy) -> Self
@@ -553,6 +579,25 @@ pub fn ratatoskr_document_contracts::DocumentExtractedError::to_string(&self) ->
 pub fn ratatoskr_document_contracts::DocumentExtractedError::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_document_contracts::DocumentExtractedError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_document_contracts::DocumentExtractedError::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_document_contracts::DocumentListItem::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_document_contracts::DocumentListItem::borrow(&self) -> &T
+pub fn ratatoskr_document_contracts::DocumentListItem::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_document_contracts::DocumentListItem::clone(&self) -> Self
+pub fn ratatoskr_document_contracts::DocumentListItem::clone_into(&self, &mut T)
+pub fn ratatoskr_document_contracts::DocumentListItem::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_document_contracts::DocumentListItem::eq(&self, &Self) -> bool
+pub fn ratatoskr_document_contracts::DocumentListItem::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_document_contracts::DocumentListItem::from(T) -> T
+pub fn ratatoskr_document_contracts::DocumentListItem::inline_schema() -> bool
+pub fn ratatoskr_document_contracts::DocumentListItem::into(self) -> U
+pub fn ratatoskr_document_contracts::DocumentListItem::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_document_contracts::DocumentListItem::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_document_contracts::DocumentListItem::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_document_contracts::DocumentListItem::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_document_contracts::DocumentListItem::to_owned(&self) -> T
+pub fn ratatoskr_document_contracts::DocumentListItem::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_document_contracts::DocumentListItem::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_document_contracts::DocumentListItem::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_document_contracts::DocumentProvenance::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_document_contracts::DocumentProvenance::borrow(&self) -> &T
 pub fn ratatoskr_document_contracts::DocumentProvenance::borrow_mut(&mut self) -> &mut T
@@ -656,25 +701,50 @@ pub ratatoskr_document_contracts::Document::language: core::option::Option<ratat
 pub ratatoskr_document_contracts::Document::provenance: alloc::vec::Vec<ratatoskr_document_contracts::DocumentProvenance>
 pub ratatoskr_document_contracts::Document::source_address: ratatoskr_document_contracts::DocumentAddress
 pub ratatoskr_document_contracts::Document::title: core::option::Option<alloc::string::String>
+pub ratatoskr_document_contracts::DocumentBlock::Code
+pub ratatoskr_document_contracts::DocumentBlock::Code::block_id: ratatoskr_identifiers::uuid_ids::BlockId
+pub ratatoskr_document_contracts::DocumentBlock::Code::language: core::option::Option<alloc::string::String>
+pub ratatoskr_document_contracts::DocumentBlock::Code::text: alloc::string::String
 pub ratatoskr_document_contracts::DocumentBlock::Heading
 pub ratatoskr_document_contracts::DocumentBlock::Heading::block_id: ratatoskr_identifiers::uuid_ids::BlockId
 pub ratatoskr_document_contracts::DocumentBlock::Heading::level: u8
 pub ratatoskr_document_contracts::DocumentBlock::Heading::text: alloc::string::String
+pub ratatoskr_document_contracts::DocumentBlock::List
+pub ratatoskr_document_contracts::DocumentBlock::List::block_id: ratatoskr_identifiers::uuid_ids::BlockId
+pub ratatoskr_document_contracts::DocumentBlock::List::items: alloc::vec::Vec<ratatoskr_document_contracts::DocumentListItem>
+pub ratatoskr_document_contracts::DocumentBlock::List::ordered: bool
 pub ratatoskr_document_contracts::DocumentBlock::Paragraph
 pub ratatoskr_document_contracts::DocumentBlock::Paragraph::block_id: ratatoskr_identifiers::uuid_ids::BlockId
 pub ratatoskr_document_contracts::DocumentBlock::Paragraph::text: alloc::string::String
+pub ratatoskr_document_contracts::DocumentBlock::Quote
+pub ratatoskr_document_contracts::DocumentBlock::Quote::block_id: ratatoskr_identifiers::uuid_ids::BlockId
+pub ratatoskr_document_contracts::DocumentBlock::Quote::text: alloc::string::String
+pub ratatoskr_document_contracts::DocumentBlock::Table
+pub ratatoskr_document_contracts::DocumentBlock::Table::block_id: ratatoskr_identifiers::uuid_ids::BlockId
+pub ratatoskr_document_contracts::DocumentBlock::Table::header: alloc::vec::Vec<alloc::string::String>
+pub ratatoskr_document_contracts::DocumentBlock::Table::rows: alloc::vec::Vec<alloc::vec::Vec<alloc::string::String>>
 pub ratatoskr_document_contracts::DocumentExtractedError::ForeignDocumentBlob
 pub ratatoskr_document_contracts::DocumentExtractedError::ForeignDocumentBlob::actual: alloc::string::String
 pub ratatoskr_document_contracts::DocumentExtractedError::InvalidDocument(ratatoskr_document_contracts::DocumentValidationError)
+pub ratatoskr_document_contracts::DocumentListItem::depth: u8
+pub ratatoskr_document_contracts::DocumentListItem::text: alloc::string::String
 pub ratatoskr_document_contracts::DocumentProvenance::block_index: u32
 pub ratatoskr_document_contracts::DocumentProvenance::extraction_strategy: ratatoskr_document_contracts::ExtractionStrategy
 pub ratatoskr_document_contracts::DocumentProvenance::source_blob: ratatoskr_identifiers::blob::BlobRef
 pub ratatoskr_document_contracts::DocumentValidationError::DuplicateBlockIdentifier(ratatoskr_identifiers::uuid_ids::BlockId)
+pub ratatoskr_document_contracts::DocumentValidationError::EmptyList(ratatoskr_identifiers::uuid_ids::BlockId)
+pub ratatoskr_document_contracts::DocumentValidationError::EmptyTable(ratatoskr_identifiers::uuid_ids::BlockId)
+pub ratatoskr_document_contracts::DocumentValidationError::RaggedTable
+pub ratatoskr_document_contracts::DocumentValidationError::RaggedTable::actual: usize
+pub ratatoskr_document_contracts::DocumentValidationError::RaggedTable::block_id: ratatoskr_identifiers::uuid_ids::BlockId
+pub ratatoskr_document_contracts::DocumentValidationError::RaggedTable::expected: usize
+pub ratatoskr_document_contracts::DocumentValidationError::RaggedTable::row_index: usize
 pub struct ratatoskr_document_contracts::CaptureUrl(_)
 pub struct ratatoskr_document_contracts::ContentCaptureRequested
 pub struct ratatoskr_document_contracts::ContentDocumentExtracted
 pub struct ratatoskr_document_contracts::Document
 pub struct ratatoskr_document_contracts::DocumentAddress(_)
+pub struct ratatoskr_document_contracts::DocumentListItem
 pub struct ratatoskr_document_contracts::DocumentProvenance
 pub struct ratatoskr_document_contracts::ExtractionStrategy(_)
 pub struct ratatoskr_document_contracts::LanguageTag(_)
@@ -706,6 +776,9 @@ pub type ratatoskr_document_contracts::DocumentBlock::Owned = T
 pub type ratatoskr_document_contracts::DocumentExtractedError::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_document_contracts::DocumentExtractedError::Error = never
 pub type ratatoskr_document_contracts::DocumentExtractedError::Owned = T
+pub type ratatoskr_document_contracts::DocumentListItem::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_document_contracts::DocumentListItem::Error = never
+pub type ratatoskr_document_contracts::DocumentListItem::Owned = T
 pub type ratatoskr_document_contracts::DocumentProvenance::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_document_contracts::DocumentProvenance::Error = never
 pub type ratatoskr_document_contracts::DocumentProvenance::Owned = T
@@ -730,6 +803,7 @@ pub unsafe fn ratatoskr_document_contracts::Document::clone_to_uninit(&self, *mu
 pub unsafe fn ratatoskr_document_contracts::DocumentAddress::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_document_contracts::DocumentBlock::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_document_contracts::DocumentExtractedError::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_document_contracts::DocumentListItem::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_document_contracts::DocumentProvenance::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_document_contracts::DocumentValidationError::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_document_contracts::ExtractionStrategy::clone_to_uninit(&self, *mut u8)

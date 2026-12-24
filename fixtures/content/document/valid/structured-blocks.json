@@ -1,0 +1,179 @@
+{
+  "document_id": "018f0000-0000-7000-8000-000000000060",
+  "source_address": "document:fixture-source",
+  "content_digest": {
+    "algorithm": "sha256",
+    "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "title": "An example",
+  "language": "en",
+  "blocks": [
+    {
+      "kind": "heading",
+      "block_id": "018f0000-0000-7000-8000-000000000041",
+      "level": 1,
+      "text": "An example"
+    },
+    {
+      "kind": "list",
+      "block_id": "018f0000-0000-7000-8000-000000000061",
+      "ordered": true,
+      "items": [
+        {
+          "depth": 0,
+          "text": "Install the tool."
+        },
+        {
+          "depth": 1,
+          "text": "Check the version."
+        },
+        {
+          "depth": 0,
+          "text": "Run it."
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "block_id": "018f0000-0000-7000-8000-000000000062",
+      "language": "rust",
+      "text": "fn main() {\n    println!(\"hi\");\n}\n"
+    },
+    {
+      "kind": "code",
+      "block_id": "018f0000-0000-7000-8000-000000000063",
+      "text": "\tplain  text\n\n"
+    },
+    {
+      "kind": "quote",
+      "block_id": "018f0000-0000-7000-8000-000000000064",
+      "text": "Simplicity is a feature."
+    },
+    {
+      "kind": "table",
+      "block_id": "018f0000-0000-7000-8000-000000000065",
+      "header": [
+        "Name",
+        "Size"
+      ],
+      "rows": [
+        [
+          "first",
+          "1 KiB"
+        ],
+        [
+          "second",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "block_id": "018f0000-0000-7000-8000-000000000066",
+      "header": [],
+      "rows": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "block_index": 0,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    },
+    {
+      "block_index": 1,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    },
+    {
+      "block_index": 2,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    },
+    {
+      "block_index": 3,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    },
+    {
+      "block_index": 4,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    },
+    {
+      "block_index": 5,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    },
+    {
+      "block_index": 6,
+      "extraction_strategy": "semantic_article",
+      "source_blob": {
+        "owner_service": "ratatoskr-extractor",
+        "digest": {
+          "algorithm": "sha256",
+          "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+        },
+        "media_type": "text/html",
+        "length_bytes": 42
+      }
+    }
+  ]
+}
