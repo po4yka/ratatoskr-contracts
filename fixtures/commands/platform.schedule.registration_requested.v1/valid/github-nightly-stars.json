@@ -6,7 +6,7 @@
   "command_type": "github.sync.requested.v1",
   "operation_kind": "github.sync",
   "payload": {
-    "account": "example_account"
+    "mode": "incremental"
   },
   "enabled": true
 }
