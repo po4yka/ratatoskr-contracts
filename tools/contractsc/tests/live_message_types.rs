@@ -126,25 +126,43 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-knowledge",
-        "R2-19: nothing in the fleet publishes evt.platform.notification.raised.v1; what raises a notification is a feature decision outside XR-021",
+        "no service publishes evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-github",
-        "R2-19: nothing in the fleet publishes evt.platform.notification.raised.v1; what raises a notification is a feature decision outside XR-021",
+        "no service publishes evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-vault",
-        "R2-19: nothing in the fleet publishes evt.platform.notification.raised.v1; what raises a notification is a feature decision outside XR-021",
+        "no service publishes evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-x",
-        "R2-19: nothing in the fleet publishes evt.platform.notification.raised.v1; what raises a notification is a feature decision outside XR-021",
+        "no service publishes evt.platform.notification.raised.v1 yet",
+    ),
+    (
+        "platform.notification_raised",
+        Side::Producer,
+        "ratatoskr-platform",
+        "no service publishes evt.platform.notification.raised.v1 yet",
+    ),
+    (
+        "platform.notification_raised",
+        Side::Producer,
+        "ratatoskr-sites",
+        "no service publishes evt.platform.notification.raised.v1 yet",
+    ),
+    (
+        "platform.operation_reported",
+        Side::Producer,
+        "ratatoskr-knowledge",
+        "Extractor still ends a capture itself, and Knowledge does not report the analysis yet",
     ),
     (
         "platform.operation_progressed",
@@ -409,6 +427,22 @@ const ROWS: &[Row] = &[
         &[],
         &["ratatoskr-telegram"],
     ),
+    (
+        "platform.operation.reported.v1",
+        Kind::Event,
+        &[
+            "ratatoskr-extractor",
+            "ratatoskr-x",
+            "ratatoskr-instagram",
+            "ratatoskr-threads",
+            "ratatoskr-chatgpt",
+            "ratatoskr-claude",
+            "ratatoskr-channel-digests",
+            "ratatoskr-notes",
+            "ratatoskr-sites",
+        ],
+        &["ratatoskr-platform", "ratatoskr-x"],
+    ),
     ("platform.operation.progressed.v1", Kind::Event, &[], &[]),
 ];
 
@@ -520,34 +554,6 @@ fn transfer_rows_are_http_counterparts_and_not_bus_messages() {
             contract.id
         );
     }
-}
-
-#[test]
-fn operation_reports_list_exactly_the_services_that_emit_them() {
-    let metadata = metadata();
-    let (kind, contract) = registered(&metadata, "platform.operation.reported.v1");
-    assert_eq!(kind, Kind::Event);
-    assert_eq!(
-        contract.producers,
-        names(&[
-            "ratatoskr-extractor",
-            "ratatoskr-x",
-            "ratatoskr-instagram",
-            "ratatoskr-threads",
-            "ratatoskr-chatgpt",
-            "ratatoskr-claude",
-            "ratatoskr-channel-digests",
-            "ratatoskr-notes",
-            "ratatoskr-sites",
-        ]),
-        "github, knowledge and vault do not emit operation reports; notes reports its connect and \
-         write operations (OBS-023, OBS-024) and sites its release builds (SITE-025)"
-    );
-    assert_eq!(
-        sorted(&contract.consumers),
-        sorted(&names(&["ratatoskr-platform", "ratatoskr-x"])),
-        "Platform projects the reports and X reads the extractor's"
-    );
 }
 
 #[test]

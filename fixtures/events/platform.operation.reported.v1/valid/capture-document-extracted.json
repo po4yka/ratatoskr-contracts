@@ -1,0 +1,11 @@
+{
+  "operation_id": "018f0000-0000-7000-8000-000000000a11",
+  "status": "running",
+  "stage": "analysis",
+  "results": [
+    {
+      "result_kind": "content.document",
+      "target": "document:018f0000-0000-7000-8000-000000000a12"
+    }
+  ]
+}

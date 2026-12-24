@@ -694,6 +694,7 @@ pub ratatoskr_document_contracts::ContentCaptureRequested::url: core::option::Op
 pub ratatoskr_document_contracts::ContentDocumentExtracted::document: ratatoskr_document_contracts::Document
 pub ratatoskr_document_contracts::ContentDocumentExtracted::document_blob: ratatoskr_identifiers::blob::BlobRef
 pub ratatoskr_document_contracts::ContentDocumentExtracted::extensions: ratatoskr_identifiers::wire::Extensions
+pub ratatoskr_document_contracts::ContentDocumentExtracted::operation_id: core::option::Option<ratatoskr_identifiers::uuid_ids::OperationId>
 pub ratatoskr_document_contracts::Document::blocks: alloc::vec::Vec<ratatoskr_document_contracts::DocumentBlock>
 pub ratatoskr_document_contracts::Document::content_digest: ratatoskr_identifiers::blob::ContentDigest
 pub ratatoskr_document_contracts::Document::document_id: ratatoskr_identifiers::uuid_ids::DocumentId

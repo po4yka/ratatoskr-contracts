@@ -16,6 +16,11 @@ use ratatoskr_identifiers::{BlobOwner, dropped_field_pointers};
 const FIXTURE: &str =
     include_str!("../../../fixtures/events/content.document.extracted.v1/valid/two-blocks.json");
 
+/// The event of a document whose analysis ends an operation.
+const ENDS_OPERATION: &str = include_str!(
+    "../../../fixtures/events/content.document.extracted.v1/valid/analysis-ends-operation.json"
+);
+
 /// A legal envelope carrying an empty payload, used as the carrier in the composition test.
 const ENVELOPE: &str = r#"{
   "event_id": "018f0000-0000-7000-8000-000000000c01",
@@ -100,5 +105,27 @@ fn document_extracted_round_trips_and_requires_extractor_owned_blob() {
     assert!(
         serde_json::from_value::<ContentDocumentExtracted>(wire).is_err(),
         "the duplicate does not survive decoding either"
+    );
+}
+
+/// Only the member itself tells a consumer that it ends an operation.
+#[test]
+fn only_the_operation_id_says_that_the_consumer_ends_the_operation() {
+    let payload: ContentDocumentExtracted =
+        serde_json::from_str(ENDS_OPERATION).expect("the fixture decodes");
+    assert!(
+        payload.extensions.is_empty(),
+        "operation_id is a typed member, not a preserved unknown one"
+    );
+
+    let mut wire = serde_json::to_value(fixture()).expect("serializes");
+    assert!(
+        wire.get("operation_id").is_none(),
+        "an absent operation stays absent"
+    );
+    wire["operation_id"] = "operation:018f0000-0000-7000-8000-000000000a11".into();
+    assert!(
+        serde_json::from_value::<ContentDocumentExtracted>(wire).is_err(),
+        "the member is a bare UUID, not a reference"
     );
 }

@@ -9,9 +9,9 @@
 
 use ratatoskr_notification_contracts::{NOTIFICATION_CLASS_REGISTRY_VERSION, NotificationClass};
 
-/// Registry version 1 speaks exactly these six classes, sorted for stable review diffs.
+/// Registry version 1 speaks exactly these eight classes, sorted for stable review diffs.
 #[test]
-fn registry_version_one_speaks_six_known_classes() {
+fn registry_version_one_speaks_eight_known_classes() {
     assert_eq!(NOTIFICATION_CLASS_REGISTRY_VERSION, 1);
     assert_eq!(
         NotificationClass::KNOWN,
@@ -19,8 +19,10 @@ fn registry_version_one_speaks_six_known_classes() {
             "analysis_ready",
             "archive_imported",
             "backup_outcome",
+            "budget_reached",
             "operation_completed",
             "operation_failed",
+            "site_published",
             "watch_triggered",
         ]
     );
@@ -30,12 +32,14 @@ fn registry_version_one_speaks_six_known_classes() {
 /// same token.
 #[test]
 fn known_classes_parse_to_named_variants() {
-    let cases: [(&str, NotificationClass); 6] = [
+    let cases: [(&str, NotificationClass); 8] = [
         ("analysis_ready", NotificationClass::AnalysisReady),
         ("archive_imported", NotificationClass::ArchiveImported),
         ("backup_outcome", NotificationClass::BackupOutcome),
+        ("budget_reached", NotificationClass::BudgetReached),
         ("operation_completed", NotificationClass::OperationCompleted),
         ("operation_failed", NotificationClass::OperationFailed),
+        ("site_published", NotificationClass::SitePublished),
         ("watch_triggered", NotificationClass::WatchTriggered),
     ];
 

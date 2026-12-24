@@ -31,8 +31,8 @@ pub struct NotificationRaised {
     pub notification_id: NotificationId,
 
     /// Registry version of the class taxonomy the producer speaks. Required; greater than zero.
-    /// A consumer that knows only registry version 1 reads a higher version as "may carry classes
-    /// I will hold as preserved".
+    /// It is 1 today, also for a class that joined version 1 later, so a consumer recognizes a
+    /// class by its token and not by this number.
     pub class_registry_version: u32,
 
     /// Which kind of thing happened. Required; see [`NotificationClass`]. Unknown tokens are

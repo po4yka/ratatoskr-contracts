@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:9cb4ee1de18021c30f70cfa38fa1a734ce341f3916abfeac92102148dc77de96
+ * source_digest: sha256:799b69d43d2f59290e48693332765c87fadc70ef5a4101a7d0fd1c63931c14e0
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -32,6 +32,19 @@ export interface ContentDocumentExtracted {
   * The extractor-owned blob that stores the Document IR bytes.
   */
  document_blob: BlobRef;
+ /**
+  * The operation that the consumer ends when its analysis of this document ends. Optional and
+  * omitted when absent; a bare canonical UUID.
+  *
+  * Present: the producer left the operation `running`, and the consumer that analyzes the
+  * document reports its terminal status. Absent: the producer has ended the operation already,
+  * and the consumer reports nothing.
+  *
+  * Only the presence of this member decides. A consumer MUST NOT take an operation from the
+  * `correlation_id` or the `causation_id` of the envelope: they trace the work and request
+  * nothing, and they can name an operation that has ended.
+  */
+ operation_id?: OperationId | null;
  [key: string]: unknown;
 }
 
@@ -215,3 +228,10 @@ export type LanguageTag = string;
  * Internet media type of stored bytes, without parameters.
  */
 export type MediaType = string;
+
+/**
+ * Identity of one long-running operation, stable for its whole lifecycle. Bare canonical lowercase hyphenated UUID; not namespaced.
+ *
+ * Format: uuid.
+ */
+export type OperationId = string;

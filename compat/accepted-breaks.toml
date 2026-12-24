@@ -11,8 +11,8 @@
 
 [[accepted]]
 schema = "schemas/events/content.document.extracted.v1.schema.json"
-sha256 = "6acef2f7f2ab25b9222b09cd3133275f76e39691ef747d2daeb5fa9c21615ea9"
-reason = "ADR-0011 adds four block kinds. Knowledge refuses a document with an unknown kind, so it adopts them before the extractor emits them."
+sha256 = "4f18f81851e001c35f9f83acd606f4103759a4d867c341a4c9452c7652a6d79a"
+reason = "The new definition OperationId is used only by the new optional member operation_id. Knowledge, the one consumer, keeps unknown members, and it adopts the member before the extractor sets it."
 
 [[accepted]]
 schema = "schemas/json-schema/content/document.v1.schema.json"

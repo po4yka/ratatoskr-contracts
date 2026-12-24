@@ -1,0 +1,10 @@
+{
+  "operation_id": "018f0000-0000-7000-8000-000000000a11",
+  "status": "succeeded",
+  "results": [
+    {
+      "result_kind": "knowledge.analysis",
+      "target": "analysis:018f0000-0000-7000-8000-000000000a13"
+    }
+  ]
+}

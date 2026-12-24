@@ -1,8 +1,8 @@
 # Notification contracts
 
 The one event with which a service raises a notification for a user. Declared producers are `ratatoskr-knowledge`,
-`ratatoskr-github`, `ratatoskr-vault` and `ratatoskr-x`; `ratatoskr-telegram` consumes it. No service publishes it yet,
-see [unwired audiences](unwired-audiences.md).
+`ratatoskr-github`, `ratatoskr-vault`, `ratatoskr-x`, `ratatoskr-platform` and `ratatoskr-sites`; `ratatoskr-telegram`
+consumes it. No service publishes it yet, see [unwired audiences](unwired-audiences.md).
 
 ## Payload
 
@@ -19,11 +19,15 @@ see [unwired audiences](unwired-audiences.md).
 ## Classes
 
 - Version 1 of the registry knows `operation_completed`, `operation_failed`, `analysis_ready`, `backup_outcome`,
-  `watch_triggered` and `archive_imported`.
+  `watch_triggered`, `archive_imported`, `budget_reached` and `site_published`.
+- `budget_reached`: a spending limit for AI work was reached, and the work that needs more waits for the next budget
+  period.
+- `site_published`: a new release of a site became current. A build that failed is `operation_failed`.
 - An unknown well-formed class is kept as it is and reported as unrecognized, never refused.
 - A class starts with a lowercase letter and has at most 32 characters: lowercase letters, digits, `_` and `-`.
   Anything else is refused by both layers.
-- `class_registry_version` is above zero and says which vocabulary the producer used.
+- `class_registry_version` is above zero, and it is 1 today. A new class joins version 1, so a consumer recognizes a
+  class by its token and not by this number.
 
 ## Delivery hints
 
