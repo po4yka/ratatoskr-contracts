@@ -469,7 +469,7 @@ pointer     = "/properties/captured_at"
 authority   = "observed"
 nullability = "required"
 unit        = "instant_rfc3339_utc_canonical"
-note        = "Instant the producing service captured or last refreshed this record into its library. The producer's clock, not the provider's."
+note        = "Instant the source was saved, by the clock of the device or service where that happened: the browser, Platform, or the producing service. Never the provider's clock, and not usable to order facts."
 
 # ---------------------------------------------------------------------------
 [[contract]]

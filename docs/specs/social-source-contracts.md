@@ -58,8 +58,28 @@ interpret or rewrite it.
 - A removed event carries the source id, the owner, the instant by the producer's clock, and a reason:
   `user_requested` or `retention_policy`. Another reason is refused by both layers. It says nothing about availability
   at the provider.
+- Every fact has its own `event_id`, a UUIDv7 that the producer mints when it writes the fact. The same id comes again
+  only when the same fact is sent again. A new capture never reuses one.
 - A payload travels only in an envelope whose `event_type` matches it. `payload_as` for another type fails with a
   payload-type error.
+
+## Time and order
+
+`captured_at` is the time when the source was saved, by the clock of the device or service where that happened:
+
+| The fact is about | Clock of `captured_at` |
+|---|---|
+| A capture with `browser_extension` | The browser |
+| A capture with `sent_link` | Platform, when it accepted the link |
+| A source that the producer read itself, such as a bookmark or an export | The producer |
+
+An updated fact can carry the first time again or a later time of the producer.
+
+- A reader may show `captured_at`. It does not order facts by it and does not compare it with `removed_at`: the clocks
+  differ, and the clock of a browser can be wrong by any amount.
+- `occurred_at` of the envelope does not help. A producer may copy `captured_at` into it, as X does.
+- A reader orders the facts about one source by `event_id`. One producer writes all of them, so all ids come from its
+  clock. If that clock is set back, the order of the ids can be wrong for that time.
 
 ## Evolution
 
