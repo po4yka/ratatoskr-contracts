@@ -5,6 +5,7 @@
 //! - [`OperationSnapshot`] — a point-in-time public view (`ARCHITECTURE.md` S5.4).
 //! - [`OperationReported`] — producer progress sent to Platform.
 //! - [`OperationProgressed`] — Platform's client-facing lifecycle snapshot event.
+//! - [`PlatformOperationCancelRequested`] — Platform's request to stop one operation.
 //! - [`OperationStatus`] — the closed lifecycle enum a client branches on.
 //!
 //! # Two vocabularies, on purpose
@@ -26,6 +27,7 @@ mod deletion_ack;
 mod error;
 mod events;
 mod kind;
+mod operation_cancel;
 mod percent;
 mod result_ref;
 mod schedule_registration;
@@ -42,6 +44,7 @@ pub use crate::deletion_ack::{
 pub use crate::error::OperationContractError;
 pub use crate::events::{OperationProgressed, OperationReported};
 pub use crate::kind::{OperationKind, OperationResultKind, OperationStage};
+pub use crate::operation_cancel::PlatformOperationCancelRequested;
 pub use crate::percent::ProgressPercent;
 pub use crate::result_ref::OperationResultRef;
 pub use crate::schedule_registration::{

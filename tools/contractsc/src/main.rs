@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use anyhow::Context as _;
 use clap::Parser as _;
 use ratatoskr_contractsc::compat::ReportFormat;
-use ratatoskr_contractsc::{GENERATOR_VERSION, Metadata, api, compat, generate};
+use ratatoskr_contractsc::{GENERATOR_VERSION, Metadata, api, compat, compat_tree, generate};
 
 /// Deterministic contract generator and gate for `ratatoskr-contracts`.
 #[derive(Debug, clap::Parser)]
@@ -50,6 +50,12 @@ enum Command {
         #[arg(long, value_enum, default_value = "text")]
         format: ReportFormat,
     },
+    /// Classify every generated schema of another checkout against this one. Exit 1 on a breaking
+    /// change that `compat/accepted-breaks.toml` does not accept, and on a stale acceptance.
+    CompatTree {
+        /// The root of the baseline checkout, the directory that holds `schemas/`.
+        base: PathBuf,
+    },
     /// Rewrite every contract crate's public-API baseline under `compat/api/`. Requires the
     /// `cargo-public-api` binary. This is the bless path for an approved public-API change:
     /// rerun, review the diff, commit it with the change that caused it.
@@ -71,6 +77,7 @@ fn main() -> anyhow::Result<std::process::ExitCode> {
         Command::Check => run_check(&root),
         Command::CheckTypescript => run_check_typescript(&root),
         Command::Compat { old, new, format } => run_compat(&old, &new, format),
+        Command::CompatTree { base } => run_compat_tree(&base, &root),
         Command::ApiWrite => run_api_write(&root),
         Command::ApiCheck => run_api_check(&root),
     }
@@ -182,6 +189,34 @@ fn run_compat(
         std::process::ExitCode::FAILURE
     } else {
         std::process::ExitCode::SUCCESS
+    })
+}
+
+/// `contractsc compat-tree`.
+fn run_compat_tree(base: &Path, root: &Path) -> anyhow::Result<std::process::ExitCode> {
+    // A mistyped baseline would otherwise compare nothing and pass.
+    anyhow::ensure!(
+        base.join(ratatoskr_contractsc::SCHEMAS_DIR).is_dir(),
+        "{} holds no schemas/ directory",
+        base.display()
+    );
+    let accepted = match std::fs::read_to_string(root.join(compat_tree::ACCEPTED_BREAKS_PATH)) {
+        Ok(text) => compat_tree::AcceptedBreaks::parse(&text)
+            .map_err(|detail| anyhow::anyhow!("{}: {detail}", compat_tree::ACCEPTED_BREAKS_PATH))?,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            compat_tree::AcceptedBreaks::default()
+        }
+        Err(error) => return Err(error).context("cannot read the accepted breaks"),
+    };
+    let baseline = compat_tree::read_schemas(base).map_err(anyhow::Error::msg)?;
+    let current = compat_tree::read_schemas(root).map_err(anyhow::Error::msg)?;
+    let report =
+        compat_tree::classify(&baseline, &current, &accepted).map_err(anyhow::Error::msg)?;
+    print!("{}", report.text);
+    Ok(if report.blocking == 0 {
+        std::process::ExitCode::SUCCESS
+    } else {
+        std::process::ExitCode::FAILURE
     })
 }
 

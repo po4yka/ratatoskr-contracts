@@ -1901,6 +1901,34 @@ command_type = "platform.schedule.registration_requested.v1"
 payload_type = "ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested"
 
 # ---------------------------------------------------------------------------
+# Operation cancel.
+# ---------------------------------------------------------------------------
+[[contract]]
+id             = "platform.operation_cancel_requested"
+family         = "commands"
+major_version  = 1
+lifecycle      = "proposed"
+classification = "internal"
+owner          = "ratatoskr-platform"
+producers      = ["ratatoskr-platform"]
+consumers      = ["ratatoskr-extractor", "ratatoskr-knowledge", "ratatoskr-chatgpt", "ratatoskr-claude"]
+crate_name     = "ratatoskr-operation-contracts"
+canonical_path = "crates/operation-contracts/src/operation_cancel.rs"
+fixtures_dir   = "fixtures/commands/platform.operation.cancel_requested.v1"
+summary        = "Command: Platform asks the service that runs one operation to stop it."
+
+[[contract.root_type]]
+rust_path      = "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
+output         = "schemas/json-schema/commands/platform-operation-cancel-requested.v1.schema.json"
+schema_id      = "urn:ratatoskr:contracts:commands:v1:PlatformOperationCancelRequested"
+unknown_policy = "preserve"
+privacy        = "boundary_metadata"
+
+[contract.command]
+command_type = "platform.operation.cancel_requested.v1"
+payload_type = "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
+
+# ---------------------------------------------------------------------------
 # Deletion acknowledgement and stream erasure (XR-021 CONTRACTS.md R5-11, R5-12).
 # ---------------------------------------------------------------------------
 [[contract]]

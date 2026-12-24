@@ -175,6 +175,8 @@ root_types! {
         => ratatoskr_operation_contracts::OperationReported,
     "ratatoskr_operation_contracts::OperationSnapshot"
         => ratatoskr_operation_contracts::OperationSnapshot,
+    "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
+        => ratatoskr_operation_contracts::PlatformOperationCancelRequested,
     "ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested"
         => ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested,
     "ratatoskr_operation_contracts::PlatformStreamErasureRequested"
@@ -324,6 +326,8 @@ pub fn command_payload_types() -> BTreeMap<&'static str, &'static str> {
             => ratatoskr_operation_contracts::AccountErasureRequested,
         "ratatoskr_social_contracts::SocialCaptureRequested"
             => ratatoskr_social_contracts::SocialCaptureRequested,
+        "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
+            => ratatoskr_operation_contracts::PlatformOperationCancelRequested,
         "ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested"
             => ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested,
         "ratatoskr_operation_contracts::PlatformStreamErasureRequested"

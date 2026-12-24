@@ -1,0 +1,10 @@
+# Breaking schema changes that a reviewer accepted. `cargo contracts compat-tree` reads this file,
+# and the `compatibility` job of .github/workflows/contracts.yml runs it.
+#
+# An entry covers one exact schema file, by its SHA-256, so it cannot cover the next change of the
+# same contract. When the schema changes again the entry is stale: delete it.
+#
+# [[accepted]]
+# schema = "schemas/json-schema/<family>/<name>.v1.schema.json"
+# sha256 = "<lowercase hex, which the failing command prints, or `removed`>"
+# reason = "<why no consumer breaks: who reads it, and in which order they adopt it>"

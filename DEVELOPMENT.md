@@ -12,7 +12,7 @@ Present: `contracts.toml` contract metadata; the fifteen contract crates under `
 
 Absent: OpenAPI in any form; generated Kotlin or Swift packages; and package publication. Those are the rest of milestone 10.
 
-Milestone 9 exists as two layers. The gate runs in `.github/workflows/ci.yml` unchanged, and fixture validation against current types has always been its job: `cargo contracts check` rejects a fixture that does not fail for its declared reason, and `cargo test --workspace --locked` asserts the JSON-Schema-layer expectations. On top of it, `.github/workflows/contracts.yml` carries three assurance jobs that are deliberately not gate steps — `compatibility` diffs every contract crate's public API against the frozen baselines under `compat/api/` and fails on any un-blessed difference (additive ones included), `determinism` regenerates on a clean checkout and requires the tree to survive byte for byte, and `package` uploads the TypeScript generation output as a workflow artifact. Package publication to a registry is milestone 10; an artifact is not publication.
+Milestone 9 exists as two layers. The gate runs in `.github/workflows/ci.yml` unchanged, and fixture validation against current types has always been its job: `cargo contracts check` rejects a fixture that does not fail for its declared reason, and `cargo test --workspace --locked` asserts the JSON-Schema-layer expectations. On top of it, `.github/workflows/contracts.yml` carries three assurance jobs that are deliberately not gate steps — `compatibility` classifies every schema change against the base commit, diffs every contract crate's public API against the frozen baselines under `compat/api/` and fails on any un-blessed difference (additive ones included), `determinism` regenerates on a clean checkout and requires the tree to survive byte for byte, and `package` uploads the TypeScript generation output as a workflow artifact. Package publication to a registry is milestone 10; an artifact is not publication.
 
 ## Intended toolchain
 
@@ -91,6 +91,15 @@ Classify a change between two schema files with:
 ```bash
 cargo contracts compat <OLD.json> <NEW.json>
 ```
+
+Classify every schema of a base checkout against this one, as the `compatibility` job of `.github/workflows/contracts.yml` does:
+
+```bash
+mkdir -p target/base && git archive origin/main schemas | tar -x -C target/base
+cargo contracts compat-tree target/base
+```
+
+A breaking or unclassified change fails until `compat/accepted-breaks.toml` accepts the exact new schema by its SHA-256; the failing command prints the digest. An entry that no longer matches its schema fails too, so it cannot cover a later change.
 
 Diff a crate's exported Rust surface against its frozen reference, and bless an intentional change:
 

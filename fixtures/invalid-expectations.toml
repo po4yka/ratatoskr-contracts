@@ -1366,3 +1366,17 @@ reason = "OBS-029: a write name must have no colon and no segment that ends in a
 rejected_by = ["json_schema", "serde"]
 error_contains = 'VaultPath "../outside.md" does not match'
 reason = "OBS-029: each stale path uses the existing relative vault path contract."
+
+# ---------------------------------------------------------------------------
+# platform.operation.cancel_requested
+# ---------------------------------------------------------------------------
+
+["commands/platform.operation.cancel_requested.v1/invalid/missing-operation.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'missing field `operation_id`'
+reason         = "The operation is the whole content of a cancel."
+
+["commands/platform.operation.cancel_requested.v1/invalid/operation-reference.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'OperationId'
+reason         = "The field is typed, so it holds a bare UUID. The reference operation:<uuid> belongs into the envelope (ADR-0007)."

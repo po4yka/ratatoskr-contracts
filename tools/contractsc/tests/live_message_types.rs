@@ -158,6 +158,30 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         "ratatoskr-knowledge",
         "Platform does not publish the event, so Knowledge has nothing to read",
     ),
+    (
+        "platform.operation_cancel_requested",
+        Side::Consumer,
+        "ratatoskr-extractor",
+        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
+    ),
+    (
+        "platform.operation_cancel_requested",
+        Side::Consumer,
+        "ratatoskr-knowledge",
+        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
+    ),
+    (
+        "platform.operation_cancel_requested",
+        Side::Consumer,
+        "ratatoskr-chatgpt",
+        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
+    ),
+    (
+        "platform.operation_cancel_requested",
+        Side::Consumer,
+        "ratatoskr-claude",
+        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
+    ),
 ];
 
 /// One row of the S01 table: (message type, kind, wired producers, wired consumers).
@@ -212,6 +236,13 @@ const ROWS: &[Row] = &[
         Kind::Command,
         &["ratatoskr-chatgpt", "ratatoskr-claude"],
         &["ratatoskr-platform"],
+    ),
+    // Published today; no service obeys a cancel yet (see `UNWIRED`).
+    (
+        "platform.operation.cancel_requested.v1",
+        Kind::Command,
+        &["ratatoskr-platform"],
+        &[],
     ),
     // Registered before XR-021 and stated by S01.
     (
