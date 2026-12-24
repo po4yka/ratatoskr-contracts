@@ -30,7 +30,13 @@ and the comparison of the services.
 - Each service exports the count of undeliverable messages from `Outbox::stats` as a metric. The crate names no metric.
 - Delivery is at least once. If the process dies between the acknowledgement and the update, the message goes out again, and JetStream drops
   it only within its duplicate window.
-- `Outbox::delete_published` removes old rows. The service decides when.
+- The relay deletes the rows that it published more than 7 days ago, at its start and then once an hour. It deletes up to 100 rows after a pass,
+  and goes on after the next pass while old rows are left. Pending and undeliverable rows stay. A failed deletion is a warning, is tried again
+  after an hour, and changes neither readiness nor the publishing.
+- 7 days are the time for which the streams keep a message. A service that derives the identity of a message from the message that caused it
+  needs the row for that long: it stops a redelivery of the cause from publishing again. After that, the same identity is queued as a new message.
+- `RelaySettings::keep_published` changes the time. `None` keeps every row. A service that sends published rows again until it gets an answer, or
+  whose tables refer to outbox rows, sets `None` and calls `Outbox::delete_published` for the rows that it no longer needs.
 
 ## Inbox
 
@@ -46,7 +52,12 @@ and the comparison of the services.
   must be safe to repeat.
 - A handler holds its transaction open. A service that does slow work first, such as an HTTP request, implements `Processor` itself, does the
   work, and then opens the transaction and calls `Inbox::record` in it.
-- `Inbox::delete_consumed` removes old rows. The age must exceed the 7 days for which the streams keep a message.
+- `InboxProcessor` deletes the rows of every consumer that are older than 8 days, one day more than the streams keep a message. It
+  does so after its first message and then after the first message of each hour, up to 1000 rows at a time, and goes on after the next message while old rows are left.
+  A failed deletion is a warning. A message that is published again with the same identity after that time is applied again.
+- A service that has only processors of its own calls `inbox.clean_up(&pool).await` in them, after the transaction and on one `Inbox` that it
+  keeps. The call returns at once when no deletion is due, and it cannot fail.
+- No table of the service may refer to an inbox row, because the reference would stop the deletion.
 
 ## Consumers
 
@@ -125,4 +136,4 @@ and the comparison of the services.
 
 The binary of the service chooses the TLS and nkey features of `sqlx` and `async-nats`.
 
-Tests: `crates/service-runtime/tests/outbox.rs`, `consumer.rs`, `connect.rs`, `units.rs` and `logging.rs`.
+Tests: `crates/service-runtime/tests/outbox.rs`, `consumer.rs`, `connect.rs`, `units.rs`, `cleanup.rs` and `logging.rs`.

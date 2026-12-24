@@ -145,8 +145,10 @@ async fn two_consumers_of_one_service_each_see_the_message() {
             .await;
         assert_eq!(first.unwrap(), expected, "{consumer}");
     }
-    let deleted = inbox.delete_consumed(&mut connection, Duration::ZERO).await;
-    assert_eq!(deleted.unwrap(), 2);
+    for expected in [1, 1, 0] {
+        let deleted = inbox.delete_consumed(&mut connection, Duration::ZERO, 1);
+        assert_eq!(deleted.await.unwrap(), expected, "the limit is one row");
+    }
 }
 
 #[tokio::test]

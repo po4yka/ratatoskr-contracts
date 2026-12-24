@@ -15,6 +15,7 @@
 
 mod backoff;
 mod cancel;
+mod cleanup;
 mod connect;
 mod consumer;
 mod error_text;

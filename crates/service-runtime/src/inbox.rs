@@ -1,21 +1,32 @@
 //! The inbox: each message changes the state of the service once.
 
 use std::future::Future;
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
 use sqlx::{AssertSqlSafe, PgConnection, PgPool, PgTransaction};
 use uuid::Uuid;
 
+use crate::cleanup::Cleanup;
 use crate::consumer::{Disposition, Incoming, Processor};
 use crate::error_text::describe;
 use crate::outbox::milliseconds;
 use crate::schema::SchemaName;
 use crate::supervisor::BoxError;
 
+/// How long a consumed message stays recorded: the 7 days for which the streams keep a message, and
+/// one more.
+const KEEP_CONSUMED: Duration = Duration::from_hours(8 * 24);
+
+/// Old rows that one turn deletes.
+const CLEANUP_BATCH: u32 = 1000;
+
 /// The `inbox` table of one service.
 #[derive(Debug, Clone)]
 pub struct Inbox {
     schema: SchemaName,
+    /// Shared by the clones.
+    cleanup: Arc<Mutex<Cleanup>>,
 }
 
 /// What a handler did with a message. All three commit the handler's transaction.
@@ -52,8 +63,11 @@ pub trait Handler: Send + Sync + 'static {
 impl Inbox {
     /// The inbox in the schema of a service.
     #[must_use]
-    pub const fn new(schema: SchemaName) -> Self {
-        Self { schema }
+    pub fn new(schema: SchemaName) -> Self {
+        Self {
+            schema,
+            cleanup: Arc::default(),
+        }
     }
 
     /// Records a message as applied in the caller's transaction. Returns `false` when `consumer` already
@@ -98,7 +112,30 @@ impl Inbox {
         Ok(())
     }
 
-    /// Deletes rows that were consumed more than `age` ago and returns how many.
+    /// Deletes up to 1000 rows that were consumed more than 8 days ago, when that is due: at the
+    /// first call, then once an hour, and again at the next call while old rows are left.
+    ///
+    /// [`InboxProcessor`] calls it after each message. A service that uses only [`Inbox::record`]
+    /// calls it itself, after its transaction and always on the same `Inbox` or a clone of it. A
+    /// failure is logged as a warning.
+    pub async fn clean_up(&self, pool: &PgPool) {
+        if !self.schedule().take_turn() {
+            return;
+        }
+        let deleted = async {
+            let mut connection = pool.acquire().await?;
+            self.delete_consumed(&mut connection, KEEP_CONSUMED, CLEANUP_BATCH)
+                .await
+        }
+        .await;
+        self.schedule().turn_ended("inbox", CLEANUP_BATCH, deleted);
+    }
+
+    fn schedule(&self) -> MutexGuard<'_, Cleanup> {
+        self.cleanup.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Deletes up to `limit` rows that were consumed more than `age` ago, and returns how many.
     ///
     /// `age` must exceed the 7 days for which the streams keep a message. A message that is
     /// delivered after its row is gone is applied again.
@@ -110,11 +147,18 @@ impl Inbox {
         &self,
         connection: &mut PgConnection,
         age: Duration,
+        limit: u32,
     ) -> Result<u64, sqlx::Error> {
-        let text = "delete from {schema}.inbox
-                     where consumed_at < clock_timestamp() - $1 * interval '1 millisecond'";
+        // Only a materialized query is certain to run once and so to keep the limit.
+        let text = "with old as materialized (
+                        select consumer, message_id from {schema}.inbox
+                         where consumed_at < clock_timestamp() - $1 * interval '1 millisecond'
+                         limit $2 for update skip locked)
+                    delete from {schema}.inbox as gone using old
+                     where gone.consumer = old.consumer and gone.message_id = old.message_id";
         let deleted = sqlx::query(AssertSqlSafe(self.schema.in_sql(text)))
             .bind(milliseconds(age))
+            .bind(i64::from(limit))
             .execute(connection)
             .await?;
         Ok(deleted.rows_affected())
@@ -208,8 +252,14 @@ impl<H: Handler> Processor for InboxProcessor<H> {
             return Disposition::Reject("no_message_identity");
         };
         match self.apply(message, message_id).await {
-            Ok(Some(Outcome::Rejected)) => Disposition::Reject("rejected_by_handler"),
-            Ok(_) => Disposition::Done,
+            Ok(outcome) => {
+                self.inbox.clean_up(&self.pool).await;
+                if outcome == Some(Outcome::Rejected) {
+                    Disposition::Reject("rejected_by_handler")
+                } else {
+                    Disposition::Done
+                }
+            }
             Err(error) => {
                 tracing::warn!(
                     consumer = %self.consumer,

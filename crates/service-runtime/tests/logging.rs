@@ -12,46 +12,14 @@
 
 mod support;
 
-use std::sync::Arc;
 use std::time::Duration;
 
 use ratatoskr_service_runtime::{
     Outbox, PublishError, Publisher, Readiness, Relay, RelaySettings, Supervisor,
 };
-use support::{database, message, schema};
+use sqlx::Executor as _;
+use support::{Log, database, eventually, message, schema};
 use tokio_util::sync::CancellationToken;
-
-/// Collects the log lines of one test.
-#[derive(Debug, Clone, Default)]
-struct Log(Arc<std::sync::Mutex<Vec<u8>>>);
-
-impl std::io::Write for Log {
-    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
-        self.0.lock().unwrap().extend_from_slice(bytes);
-        Ok(bytes.len())
-    }
-
-    fn flush(&mut self) -> std::io::Result<()> {
-        Ok(())
-    }
-}
-
-impl Log {
-    /// Collects the lines of this thread until the guard is dropped.
-    fn start(&self) -> tracing::subscriber::DefaultGuard {
-        let writer = self.clone();
-        tracing::subscriber::set_default(
-            tracing_subscriber::fmt()
-                .with_ansi(false)
-                .with_writer(move || writer.clone())
-                .finish(),
-        )
-    }
-
-    fn text(&self) -> String {
-        String::from_utf8(self.0.lock().unwrap().clone()).unwrap()
-    }
-}
 
 #[derive(Debug, thiserror::Error)]
 #[error("the durable cannot be read")]
@@ -120,4 +88,66 @@ async fn an_undeliverable_message_is_an_error_and_a_failed_attempt_a_warning() {
     assert_eq!(lines.len(), 2, "one line for each message: {text}");
     assert!(lines[0].contains("ERROR") && lines[0].contains("evt.too.large.v1"));
     assert!(lines[1].contains("WARN") && lines[1].contains("evt.not.answered.v1"));
+}
+
+/// Accepts every message.
+#[derive(Debug)]
+struct Accepting;
+
+impl Publisher for Accepting {
+    fn publish(
+        &self,
+        _: &str,
+        _: &str,
+        _: Vec<u8>,
+    ) -> impl Future<Output = Result<u64, PublishError>> + Send {
+        std::future::ready(Ok(1))
+    }
+}
+
+#[tokio::test]
+async fn a_failed_deletion_is_one_warning_and_the_relay_still_publishes() {
+    let pool = database().await;
+    pool.execute(
+        "insert into some_service.outbox (message_id, subject, payload, published_at)
+             values (gen_random_uuid(), 'evt.some.thing.happened.v1', '{}', now() - interval '8 days');
+         create function some_service.refuse() returns trigger language plpgsql
+             as $$ begin raise 'refused by the test'; end $$;
+         create trigger refuse before delete on some_service.outbox
+             for each row execute function some_service.refuse()",
+    )
+    .await
+    .unwrap();
+
+    let log = Log::default();
+    let _logging = log.start();
+    let readiness = Readiness::new();
+    let mut supervisor = Supervisor::new(readiness.clone(), CancellationToken::new());
+    let settings = RelaySettings {
+        poll: Duration::from_millis(10),
+        ..RelaySettings::default()
+    };
+    let outbox = Outbox::new(schema());
+    supervisor.spawn_relay(Relay::new(pool.clone(), outbox, Accepting, settings));
+    eventually("the deletion failed", || async {
+        log.text().contains("refused by the test")
+    })
+    .await;
+
+    let mut connection = pool.acquire().await.unwrap();
+    let later = message("evt.some.thing.happened.v1", 1);
+    let queued = Outbox::new(schema()).enqueue(&mut connection, &later).await;
+    assert!(queued.unwrap());
+    eventually("the message is published", || async {
+        let mut connection = pool.acquire().await.unwrap();
+        let outbox = Outbox::new(schema());
+        outbox.stats(&mut connection).await.unwrap().pending == 0
+    })
+    .await;
+    assert!(readiness.is_ready());
+    supervisor.drain(Duration::from_secs(5)).await.unwrap();
+
+    let text = log.text();
+    assert_eq!(text.lines().count(), 1, "not one for each pass: {text}");
+    assert!(text.contains("WARN"), "{text}");
 }
