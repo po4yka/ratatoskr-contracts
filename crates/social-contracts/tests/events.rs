@@ -46,6 +46,7 @@ fn event_type_constants_are_the_registered_names() {
 fn captured_payload_travels_inside_a_real_envelope() {
     let payload = SocialSourceCaptured {
         source: snapshot(),
+        operation_id: None,
         extensions: Extensions::new(),
     };
 
@@ -85,6 +86,7 @@ fn captured_payload_travels_inside_a_real_envelope() {
 fn updated_payload_carries_the_whole_snapshot() {
     let payload = SocialSourceUpdated {
         source: snapshot(),
+        operation_id: None,
         extensions: Extensions::new(),
     };
 
@@ -108,6 +110,7 @@ fn updated_payload_carries_the_whole_snapshot() {
 fn mismatched_social_payload_type_is_refused() {
     let payload = SocialSourceCaptured {
         source: snapshot(),
+        operation_id: None,
         extensions: Extensions::new(),
     };
     let mut envelope =
@@ -212,4 +215,46 @@ fn snapshot() -> SocialSourceSnapshot {
     let mut snapshot = snapshot_carrying_every_field();
     snapshot.completeness = CaptureCompleteness::Complete;
     snapshot
+}
+
+/// Only the member itself tells the consumer of a fact that it ends an operation.
+#[test]
+fn only_the_operation_id_says_that_the_consumer_ends_the_operation() {
+    fn check<T>(fixture: &str)
+    where
+        T: serde::de::DeserializeOwned + serde::Serialize,
+    {
+        let sent: serde_json::Value = serde_json::from_str(fixture).expect("the fixture is JSON");
+        let payload: T = serde_json::from_value(sent.clone()).expect("the fixture decodes");
+        assert_eq!(serde_json::to_value(payload).expect("serializes"), sent);
+
+        let mut nobody_waits = sent.clone();
+        nobody_waits
+            .as_object_mut()
+            .expect("an object")
+            .remove("operation_id");
+        let payload: T =
+            serde_json::from_value(nobody_waits.clone()).expect("the member is optional");
+        assert_eq!(
+            serde_json::to_value(payload).expect("serializes"),
+            nobody_waits,
+            "an absent operation stays absent"
+        );
+
+        let mut prefixed = sent;
+        prefixed.as_object_mut().expect("an object").insert(
+            "operation_id".to_owned(),
+            "operation:018f0000-0000-7000-8000-000000000a21".into(),
+        );
+        assert!(
+            serde_json::from_value::<T>(prefixed).is_err(),
+            "the member is a bare UUID, not a reference"
+        );
+    }
+    check::<SocialSourceCaptured>(include_str!(
+        "../../../fixtures/events/social.source.captured.v1/valid/analysis-ends-operation.json"
+    ));
+    check::<SocialSourceUpdated>(include_str!(
+        "../../../fixtures/events/social.source.updated.v1/valid/analysis-ends-operation.json"
+    ));
 }

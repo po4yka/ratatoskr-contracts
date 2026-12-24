@@ -11,7 +11,9 @@ This document describes the HTTP surface. The shape of the manifest, its canonic
 
 ## Canonical bytes
 
-The manifest is a closed, digest-verified artifact. Its canonical bytes are compact UTF-8 JSON with no trailing newline in which every object's keys appear in lexicographic order. `ChannelDigestManifest::to_canonical_bytes` produces them and refuses an invalid manifest; `ChannelDigestManifest::from_canonical_bytes` decodes them and refuses any byte sequence that is not the canonical rendering of the value it contains (reordered keys, pretty printing, a trailing newline, duplicate keys, an explicit `null`). The digest of a manifest is the SHA-256 of its canonical bytes, in lowercase hexadecimal (`sha256_hex`).
+The manifest is a closed, digest-verified artifact. Its canonical bytes are compact UTF-8 JSON with no trailing newline in which every object's keys appear in lexicographic order. `ChannelDigestManifest::to_canonical_bytes` produces them and refuses an invalid manifest; `ChannelDigestManifest::from_canonical_bytes` decodes them and refuses any byte sequence that is not the canonical rendering of the value it contains (reordered keys, pretty printing, a trailing newline, duplicate keys, an explicit `null`, an explicit `content_truncated: false`). The digest of a manifest is the SHA-256 of its canonical bytes, in lowercase hexadecimal (`sha256_hex`).
+
+The content of a source is the complete post, or its beginning with `content_truncated: true`. It is never truncated without that mark. A manifest without a truncated post has the same bytes as before the member existed.
 
 The digest service stores the canonical bytes and answers every read with exactly those bytes. It never serializes the stored value again, so the digest a consumer computes over a response is the digest the producer computed over the stored artifact.
 

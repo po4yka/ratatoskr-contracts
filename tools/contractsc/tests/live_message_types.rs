@@ -125,50 +125,26 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
     (
         "platform.notification_raised",
         Side::Producer,
-        "ratatoskr-knowledge",
-        "no service publishes evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
         "ratatoskr-github",
-        "no service publishes evt.platform.notification.raised.v1 yet",
+        "the service does not publish evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-vault",
-        "no service publishes evt.platform.notification.raised.v1 yet",
+        "the service does not publish evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-x",
-        "no service publishes evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-platform",
-        "no service publishes evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-sites",
-        "no service publishes evt.platform.notification.raised.v1 yet",
+        "the service does not publish evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-channel-digests",
-        "no service publishes evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.operation_reported",
-        Side::Producer,
-        "ratatoskr-knowledge",
-        "Extractor still ends a capture itself, and Knowledge does not report the analysis yet",
+        "the service does not publish evt.platform.notification.raised.v1 yet",
     ),
     (
         "platform.operation_progressed",
@@ -181,18 +157,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         Side::Consumer,
         "ratatoskr-knowledge",
         "Platform does not publish the event, so Knowledge has nothing to read",
-    ),
-    (
-        "platform.operation_cancel_requested",
-        Side::Consumer,
-        "ratatoskr-extractor",
-        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
-    ),
-    (
-        "platform.operation_cancel_requested",
-        Side::Consumer,
-        "ratatoskr-knowledge",
-        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
     ),
     (
         "platform.operation_cancel_requested",
@@ -261,14 +225,14 @@ const ROWS: &[Row] = &[
         &["ratatoskr-chatgpt", "ratatoskr-claude"],
         &["ratatoskr-platform"],
     ),
-    // Published today; no service obeys a cancel yet (see `UNWIRED`).
+    // ChatGPT and Claude do not read it yet (see `UNWIRED`).
     (
         "platform.operation.cancel_requested.v1",
         Kind::Command,
         &["ratatoskr-platform"],
-        &[],
+        &["ratatoskr-extractor", "ratatoskr-knowledge"],
     ),
-    // The scheduler publishes it; GitHub does not read the subject yet (see `UNWIRED`).
+    // The scheduler publishes it.
     (
         "github.sync.requested.v1",
         Kind::Command,
@@ -424,7 +388,11 @@ const ROWS: &[Row] = &[
     (
         "platform.notification.raised.v1",
         Kind::Event,
-        &[],
+        &[
+            "ratatoskr-knowledge",
+            "ratatoskr-platform",
+            "ratatoskr-sites",
+        ],
         &["ratatoskr-telegram"],
     ),
     (
@@ -441,6 +409,7 @@ const ROWS: &[Row] = &[
             "ratatoskr-channel-digests",
             "ratatoskr-notes",
             "ratatoskr-sites",
+            "ratatoskr-knowledge",
         ],
         &["ratatoskr-platform", "ratatoskr-x"],
     ),

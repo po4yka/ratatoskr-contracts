@@ -52,7 +52,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:c4d17be7cf81f68a14a2b69d4f6c8ba1114a92b8ec9ee6273ab3f44527573bf5",
+    "source_digest": "sha256:a068cc750392900f462f9fcb958c116e4725bf414fc1bd193dafc1eb074eba37",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "$defs": {
@@ -77,7 +77,7 @@
       ]
     },
     "ChannelDigestManifestSource": {
-      "description": "One immutable selected public-channel post revision.\n\n`content` is complete normalized untrusted text and is never truncated: a post that does not\nfit [`MAX_CONTENT_BYTES`] is not selectable.",
+      "description": "One immutable selected public-channel post revision.\n\n`content` is normalized untrusted text. It is the complete post, or its beginning with\n`content_truncated` set. It is never truncated without that mark.",
       "type": "object",
       "properties": {
         "channel_label": {
@@ -92,14 +92,18 @@
           "maxLength": 160
         },
         "content": {
-          "description": "Complete normalized post revision, 1 to 16384 UTF-8 bytes.",
+          "description": "Normalized post revision, 1 to 16384 UTF-8 bytes: complete, or only the beginning when\n`content_truncated` is true.",
           "type": "string",
           "maxLength": 16384,
           "minLength": 1
         },
         "content_digest": {
-          "description": "SHA-256 of the exact UTF-8 bytes of `content`.",
+          "description": "SHA-256 of the exact UTF-8 bytes of `content`, so of the beginning only when the content is\ntruncated. Two revisions that differ after the cut have the same digest.",
           "$ref": "#/$defs/ContentDigest"
+        },
+        "content_truncated": {
+          "description": "True when the post is longer than `content`, and the rest is missing here. Absent means\nfalse, and the canonical bytes leave a false out, so a manifest without a truncated post\nkeeps the bytes that it had before this member existed.",
+          "type": "boolean"
         },
         "message_id": {
           "description": "Provider message identity within the channel, a decimal integer of 1 to 32 digits.",

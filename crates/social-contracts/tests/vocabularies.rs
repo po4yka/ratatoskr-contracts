@@ -17,6 +17,7 @@ fn every_spelled_variant_parses_and_round_trips() {
         "official_api",
         "share_extension",
         "browser_extension",
+        "sent_link",
         "public_resolution",
         "data_export",
         "legacy_import",

@@ -1,4 +1,4 @@
-//! The explicit browser social-capture command payload.
+//! The explicit social-capture command payload.
 
 use ratatoskr_event_envelope::CommandPayload;
 use ratatoskr_identifiers::{ContentDigest, Extensions, OperationId, WireTimestamp};
@@ -51,11 +51,13 @@ pub struct SocialCaptureRequested {
     pub idempotency_key: ContentDigest,
     /// The original public HTTPS permalink the user captured.
     pub original_permalink: PostPermalink,
-    /// Instant the browser captured the permalink.
+    /// Instant the user captured the permalink: by the clock of the browser extension for
+    /// `browser_extension`, and by the clock of Platform when it accepted a `sent_link`.
     pub captured_at: WireTimestamp,
     /// The service that owns acquisition for this social provider.
     pub provider: SocialCaptureProvider,
-    /// This lane is an explicit browser-extension capture.
+    /// How the user sent the permalink: `browser_extension` or `sent_link`. The owner refuses every
+    /// other method on this lane.
     pub acquisition: AcquisitionMethod,
     /// This lane never claims native provider Saved/bookmark authority.
     pub saved_authority: SavedAuthority,

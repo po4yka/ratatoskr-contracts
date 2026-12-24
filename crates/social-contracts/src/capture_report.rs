@@ -2,14 +2,17 @@
 //! CD1).
 //!
 //! `ratatoskr-x`, `ratatoskr-instagram` and `ratatoskr-threads` report an explicit capture to
-//! Platform as `platform.operation.reported.v1`. Three facts are reported, and every service
+//! Platform as `platform.operation.reported.v1`. Four facts are reported, and every service
 //! builds them here so the wording, codes and retryability cannot drift apart:
 //!
 //! - [`queued_report`]: the capture was accepted and is waiting for resolution.
-//! - [`preserved_report`]: the post was resolved and preserved as a social source.
+//! - [`handed_over_report`]: the post was preserved, and the consumer of its fact ends the
+//!   operation after the analysis.
+//! - [`preserved_report`]: the post was preserved, and the operation ends with that.
 //! - [`unavailable_report`]: the post could not be preserved, and why ([`SourceUnavailability`]).
 //!
-//! Exactly one terminal report (preserved or unavailable) is sent per operation.
+//! Exactly one terminal report is sent per operation. The capture owner sends it (preserved or
+//! unavailable), or the consumer of the fact does after a hand-over.
 //! [`report_envelope`] wraps any of them in the canonical event envelope.
 
 use ratatoskr_error_contracts::ErrorEnvelope;
@@ -32,6 +35,10 @@ pub const STAGE_QUEUED: &str = "capture_queued";
 
 /// Stage of a capture that was resolved and preserved.
 pub const STAGE_PRESERVED: &str = "capture_preserved";
+
+/// Stage of a capture whose post is preserved and whose analysis goes on in another service. The
+/// extractor uses the same stage for a document.
+pub const STAGE_ANALYSIS: &str = "analysis";
 
 /// Stage of a capture that could not be preserved.
 pub const STAGE_UNAVAILABLE: &str = "capture_unavailable";
@@ -112,16 +119,47 @@ pub fn preserved_report(
     operation: OperationId,
     source: SocialSourceId,
 ) -> Result<OperationReported, SocialContractError> {
-    let mut preserved = report(operation, OperationStatus::Succeeded, STAGE_PRESERVED)?;
-    preserved.results.push(OperationResultRef {
+    with_post(
+        report(operation, OperationStatus::Succeeded, STAGE_PRESERVED)?,
+        source,
+    )
+}
+
+/// The report of a capture that preserved a post and handed the operation over: status `running`,
+/// stage `analysis` and one `social.post` result pointing at `social_source:<uuid>`. Carries no
+/// error and no warning.
+///
+/// Send it in the transaction that queues the `social.source.captured.v1` or
+/// `social.source.updated.v1` fact with this `operation_id`. Without such a fact nobody ends the
+/// operation: a capture that changes nothing and queues no fact reports [`preserved_report`].
+///
+/// # Errors
+///
+/// [`SocialContractError::ReportConstruction`] when a static member fails its grammar.
+pub fn handed_over_report(
+    operation: OperationId,
+    source: SocialSourceId,
+) -> Result<OperationReported, SocialContractError> {
+    with_post(
+        report(operation, OperationStatus::Running, STAGE_ANALYSIS)?,
+        source,
+    )
+}
+
+/// Adds the `social.post` result to `report`.
+fn with_post(
+    mut report: OperationReported,
+    source: SocialSourceId,
+) -> Result<OperationReported, SocialContractError> {
+    report.results.push(OperationResultRef {
         result_kind: OperationResultKind::parse(SOCIAL_POST_RESULT_KIND).map_err(construction)?,
         target: EntityRef::from(source),
         blob: None,
         ai_archive_import_summary: None,
         extensions: Extensions::new(),
     });
-    preserved.validate().map_err(construction)?;
-    Ok(preserved)
+    report.validate().map_err(construction)?;
+    Ok(report)
 }
 
 /// The report of a capture that could not preserve its post: status `failed`, stage

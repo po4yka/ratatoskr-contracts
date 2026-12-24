@@ -429,6 +429,11 @@ reason         = "A media item without its BlobRef names bytes nobody can resolv
 # events/social.source.captured.v1
 # ---------------------------------------------------------------------------
 
+["events/social.source.captured.v1/invalid/operation-id-with-kind-prefix.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'OperationId "operation:'
+reason         = "The member is the operation's own identity, a bare UUID (ADR-0007). A reference such as `operation:<uuid>` belongs in the envelope."
+
 ["events/social.source.captured.v1/invalid/missing-source.json"]
 rejected_by    = ["json_schema", "serde"]
 error_contains = 'missing field `source`'
@@ -437,6 +442,11 @@ reason         = "The payload is state-carried transfer: without the snapshot th
 # ---------------------------------------------------------------------------
 # events/social.source.updated.v1
 # ---------------------------------------------------------------------------
+
+["events/social.source.updated.v1/invalid/operation-id-with-kind-prefix.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'OperationId "operation:'
+reason         = "The member is the operation's own identity, a bare UUID (ADR-0007). A reference such as `operation:<uuid>` belongs in the envelope."
 
 ["events/social.source.updated.v1/invalid/source-missing-owner.json"]
 rejected_by    = ["json_schema", "serde"]

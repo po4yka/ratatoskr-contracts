@@ -1,7 +1,9 @@
 //! The social-source event payloads.
 
 use ratatoskr_event_envelope::EventPayload;
-use ratatoskr_identifiers::{ContentDigest, Extensions, SocialSourceId, TenantRef, WireTimestamp};
+use ratatoskr_identifiers::{
+    ContentDigest, Extensions, OperationId, SocialSourceId, TenantRef, WireTimestamp,
+};
 
 use crate::snapshot::SocialSourceSnapshot;
 use crate::vocabulary::RemovalReason;
@@ -15,6 +17,20 @@ use crate::vocabulary::RemovalReason;
 pub struct SocialSourceCaptured {
     /// The captured source, complete at the instant of the event.
     pub source: SocialSourceSnapshot,
+
+    /// The operation that the consumer ends when it is done with this fact. Optional and omitted
+    /// when absent; a bare canonical UUID.
+    ///
+    /// Present: a user waits for this post. The producer left the operation `running`, and the
+    /// consumer that analyzes the post reports its terminal status, also when it decides to analyze
+    /// nothing. Absent: nobody waits, as for a bookmark or an export, or the producer has ended the
+    /// operation already. The consumer then reports nothing.
+    ///
+    /// Only the presence of this member decides. A consumer MUST NOT take an operation from the
+    /// `correlation_id` or the `causation_id` of the envelope: they trace the work and request
+    /// nothing, and they can name an operation that has ended.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<OperationId>,
 
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]
@@ -34,6 +50,20 @@ impl EventPayload for SocialSourceCaptured {
 pub struct SocialSourceUpdated {
     /// The source's record as it now stands.
     pub source: SocialSourceSnapshot,
+
+    /// The operation that the consumer ends when it is done with this fact. Optional and omitted
+    /// when absent; a bare canonical UUID.
+    ///
+    /// Present: a user waits for this post. The producer left the operation `running`, and the
+    /// consumer that analyzes the post reports its terminal status, also when it decides to analyze
+    /// nothing. Absent: nobody waits, as for a bookmark or an export, or the producer has ended the
+    /// operation already. The consumer then reports nothing.
+    ///
+    /// Only the presence of this member decides. A consumer MUST NOT take an operation from the
+    /// `correlation_id` or the `causation_id` of the envelope: they trace the work and request
+    /// nothing, and they can name an operation that has ended.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<OperationId>,
 
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]

@@ -939,6 +939,7 @@ pub const ratatoskr_social_contracts::PostText::EXAMPLES: &'static [&'static str
 pub const ratatoskr_social_contracts::PostText::MAX_LEN: usize
 pub const ratatoskr_social_contracts::PostText::PATTERN: &'static str
 pub const ratatoskr_social_contracts::SOCIAL_POST_RESULT_KIND: &str
+pub const ratatoskr_social_contracts::STAGE_ANALYSIS: &str
 pub const ratatoskr_social_contracts::STAGE_PRESERVED: &str
 pub const ratatoskr_social_contracts::STAGE_QUEUED: &str
 pub const ratatoskr_social_contracts::STAGE_UNAVAILABLE: &str
@@ -1572,6 +1573,7 @@ pub fn ratatoskr_social_contracts::UpstreamAvailability::to_owned(&self) -> T
 pub fn ratatoskr_social_contracts::UpstreamAvailability::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_social_contracts::UpstreamAvailability::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_social_contracts::UpstreamAvailability::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_social_contracts::handed_over_report(ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_identifiers::uuid_ids::SocialSourceId) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::preserved_report(ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_identifiers::uuid_ids::SocialSourceId) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::queued_report(ratatoskr_identifiers::uuid_ids::OperationId) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::report_envelope(&str, ratatoskr_identifiers::uuid_ids::UserId, ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_identifiers::entity::EntityRef, ratatoskr_identifiers::uuid_ids::CommandId, ratatoskr_identifiers::uuid_ids::EventId, &ratatoskr_operation_contracts::events::OperationReported) -> core::result::Result<ratatoskr_event_envelope::envelope::EventEnvelope, ratatoskr_social_contracts::SocialContractError>
@@ -1582,6 +1584,7 @@ pub ratatoskr_social_contracts::AcquisitionMethod::DataExport
 pub ratatoskr_social_contracts::AcquisitionMethod::LegacyImport
 pub ratatoskr_social_contracts::AcquisitionMethod::OfficialApi
 pub ratatoskr_social_contracts::AcquisitionMethod::PublicResolution
+pub ratatoskr_social_contracts::AcquisitionMethod::SentLink
 pub ratatoskr_social_contracts::AcquisitionMethod::ShareExtension
 pub ratatoskr_social_contracts::CaptureCompleteness::Complete
 pub ratatoskr_social_contracts::CaptureCompleteness::Partial
@@ -1625,6 +1628,7 @@ pub ratatoskr_social_contracts::SocialSourceAnalysisCompleted::extensions: ratat
 pub ratatoskr_social_contracts::SocialSourceAnalysisCompleted::owner: ratatoskr_identifiers::entity::TenantRef
 pub ratatoskr_social_contracts::SocialSourceAnalysisCompleted::social_source_id: ratatoskr_identifiers::uuid_ids::SocialSourceId
 pub ratatoskr_social_contracts::SocialSourceCaptured::extensions: ratatoskr_identifiers::wire::Extensions
+pub ratatoskr_social_contracts::SocialSourceCaptured::operation_id: core::option::Option<ratatoskr_identifiers::uuid_ids::OperationId>
 pub ratatoskr_social_contracts::SocialSourceCaptured::source: ratatoskr_social_contracts::SocialSourceSnapshot
 pub ratatoskr_social_contracts::SocialSourceRemoved::extensions: ratatoskr_identifiers::wire::Extensions
 pub ratatoskr_social_contracts::SocialSourceRemoved::owner: ratatoskr_identifiers::entity::TenantRef
@@ -1653,6 +1657,7 @@ pub ratatoskr_social_contracts::SocialSourceSnapshot::text: core::option::Option
 pub ratatoskr_social_contracts::SocialSourceSnapshot::upstream_availability: ratatoskr_social_contracts::UpstreamAvailability
 pub ratatoskr_social_contracts::SocialSourceSnapshot::warnings: alloc::vec::Vec<ratatoskr_error_contracts::envelope::WarningEnvelope>
 pub ratatoskr_social_contracts::SocialSourceUpdated::extensions: ratatoskr_identifiers::wire::Extensions
+pub ratatoskr_social_contracts::SocialSourceUpdated::operation_id: core::option::Option<ratatoskr_identifiers::uuid_ids::OperationId>
 pub ratatoskr_social_contracts::SocialSourceUpdated::source: ratatoskr_social_contracts::SocialSourceSnapshot
 pub ratatoskr_social_contracts::SourceUnavailability::Deleted
 pub ratatoskr_social_contracts::SourceUnavailability::Inaccessible

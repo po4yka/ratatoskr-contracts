@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:a03c201bb7b1d3a637fa9a56b2a9a874db544a5ffe32d69ca5093e77a65ccfb5
+ * source_digest: sha256:810d37497c9145d057c129d85d7e616e752592ef5cde2c8640fd0180d90656f7
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -151,7 +151,7 @@ export interface SocialSourceSnapshot {
  * unrecognized method under a default is how provenance rots. Adding a variant is an additive
  * wire change that consumers adopt by upgrading.
  */
-export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "public_resolution" | "data_export" | "legacy_import";
+export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "sent_link" | "public_resolution" | "data_export" | "legacy_import";
 
 /**
  * A provider handle (screen name) in its bare form, without the `@` presentation prefix.

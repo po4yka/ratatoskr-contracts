@@ -2143,6 +2143,7 @@ pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::channel_lab
 pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::channel_ref: alloc::string::String
 pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::content: alloc::string::String
 pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::content_digest: ratatoskr_identifiers::blob::ContentDigest
+pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::content_truncated: bool
 pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::message_id: alloc::string::String
 pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::public_link: core::option::Option<alloc::string::String>
 pub ratatoskr_channel_digest_contracts::ChannelDigestManifestSource::published_at: ratatoskr_identifiers::timestamp::WireTimestamp

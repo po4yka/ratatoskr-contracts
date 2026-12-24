@@ -97,8 +97,8 @@ pub enum ChannelDigestManifestSchema {
 
 /// One immutable selected public-channel post revision.
 ///
-/// `content` is complete normalized untrusted text and is never truncated: a post that does not
-/// fit [`MAX_CONTENT_BYTES`] is not selectable.
+/// `content` is normalized untrusted text. It is the complete post, or its beginning with
+/// `content_truncated` set. It is never truncated without that mark.
 #[derive(
     Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
 )]
@@ -126,12 +126,20 @@ pub struct ChannelDigestManifestSource {
     /// Provider-authored publication instant of the message, canonical UTC.
     pub published_at: WireTimestamp,
 
-    /// Complete normalized post revision, 1 to 16384 UTF-8 bytes.
+    /// Normalized post revision, 1 to 16384 UTF-8 bytes: complete, or only the beginning when
+    /// `content_truncated` is true.
     #[schemars(length(min = 1, max = 16384))]
     pub content: String,
 
-    /// SHA-256 of the exact UTF-8 bytes of `content`.
+    /// SHA-256 of the exact UTF-8 bytes of `content`, so of the beginning only when the content is
+    /// truncated. Two revisions that differ after the cut have the same digest.
     pub content_digest: ContentDigest,
+
+    /// True when the post is longer than `content`, and the rest is missing here. Absent means
+    /// false, and the canonical bytes leave a false out, so a manifest without a truncated post
+    /// keeps the bytes that it had before this member existed.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub content_truncated: bool,
 
     /// Canonical public link, `https://t.me/<username>/<message_id>`, at most 512 characters
     /// and carrying no query string or fragment. Absent when the channel has no public username.
@@ -279,7 +287,8 @@ impl ChannelDigestManifest {
     /// manifest shape, [`ChannelDigestContractError::ManifestInvalid`] when the decoded manifest
     /// breaks a cross-field rule, and [`ChannelDigestContractError::ManifestIntegrity`] when
     /// re-canonicalizing the decoded value does not reproduce the input bytes (reordered keys,
-    /// pretty printing, a trailing newline, duplicate keys or an explicit null).
+    /// pretty printing, a trailing newline, duplicate keys, an explicit null or an explicit
+    /// `content_truncated: false`).
     pub fn from_canonical_bytes(bytes: &[u8]) -> Result<Self, ChannelDigestContractError> {
         let wire: ChannelDigestManifestWire = serde_json::from_slice(bytes)
             .map_err(|_| ChannelDigestContractError::ManifestEncoding)?;

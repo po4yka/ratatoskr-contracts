@@ -1,7 +1,7 @@
-# Social browser capture command
+# Social capture command
 
 The command envelope, the command `social.capture.requested.v1` with which Platform asks a social service to capture a
-post the user chose in the browser, and the outcome codes.
+post, and the outcome codes. The user chose the post in the browser extension or sent its link.
 
 ## Command envelope
 
@@ -22,8 +22,16 @@ post the user chose in the browser, and the outcome codes.
 
 - The payload carries `operation_id`, `idempotency_key`, the original public permalink, `captured_at`, and `provider`:
   `x`, `instagram` or `threads`. Owner and command id are in the envelope.
-- A browser capture uses the acquisition `browser_extension` and the authority `explicit_user_capture`. An unknown
-  provider, acquisition or authority is refused.
+- The authority is `explicit_user_capture`. An unknown provider, acquisition or authority is refused.
+- The acquisition says how the user sent the post. No other value belongs in this command, and the payload type does not
+  check that: the social service does.
+
+| `acquisition` | The user | `captured_at` |
+|---|---|---|
+| `browser_extension` | Captured the open post in the browser extension | By the clock of the extension |
+| `sent_link` | Sent the link itself through the bot, the web client or the share menu of a phone, and Platform routed it by its address | When Platform accepted it, by its clock |
+
+- The command does not say through which channel a sent link came.
 - It never carries provider credentials, cookies, a browser session, page content, or saved or bookmark state of the
   provider.
 

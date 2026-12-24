@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:50630be0984b43e2f073645838511a7b19ef00ea5d90cddab74196b997755ab6
+ * source_digest: sha256:fcb13f7202feb4422a34be20f66ffb3c8151d27019f2da1ead196546b8ced4f6
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -24,7 +24,8 @@ export interface RepositoryAnalysisRequested {
   */
  github_repository_numeric_id: number;
  /**
-  * Catalog-generated idempotency key for the same repository revision and contract.
+  * Catalog-generated idempotency key for one request. A redelivery repeats it. A new request
+  * has a new key, also when the repository is back at a revision that was requested before.
   */
  idempotency_key: ContentDigest;
  /**
