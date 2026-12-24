@@ -583,6 +583,37 @@ const NOTES_EVENT_TYPES: [&str; 3] = [
     "notes.file.changed.v1",
 ];
 
+/// A schedule fixture shows a service what to register, so its template must be a payload that the
+/// scheduled command accepts.
+#[test]
+fn schedule_fixtures_hold_a_payload_of_the_command_they_name() {
+    let commands = registry::command_payload_types();
+    let mut checked = 0;
+    for (tail, _, registration) in
+        acceptable_fixtures("fixtures/commands/platform.schedule.registration_requested.v1")
+    {
+        let member = |name: &str| {
+            registration
+                .get(name)
+                .unwrap_or_else(|| panic!("{tail} has no {name}"))
+        };
+        let command_type = member("command_type").as_str().expect("a string");
+        // Platform's scheduler builds this payload from the occurrence and ignores the template.
+        if command_type == "channel_digest.schedule.occurrence_requested.v1" {
+            continue;
+        }
+        let (rust_path, _) = commands
+            .iter()
+            .find(|(_, registered)| **registered == command_type)
+            .unwrap_or_else(|| panic!("{tail}: {command_type} is not a registered command"));
+        if let Err(error) = roundtrip(rust_path, member("payload")) {
+            panic!("{tail}: the payload is not a {command_type}: {error}");
+        }
+        checked += 1;
+    }
+    assert!(checked > 0, "no schedule fixture was checked");
+}
+
 /// Every invalid notes fixture is refused by serde and, where declared, by the published schema;
 /// and each of the three types has an `unknown-field` fixture that both layers refuse, because a
 /// notes event must never carry a member outside its schema (workspace spec

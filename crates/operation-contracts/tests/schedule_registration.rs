@@ -13,7 +13,7 @@ use serde_json::json;
 
 const OWNER: &str = "018f0000-0000-7000-8000-000000000005";
 
-/// Platform's own registration example for GitHub (its `crates/scheduling/tests/registration.rs`).
+/// The registration of a GitHub synchronization, as in the fixture `github-nightly-stars.json`.
 fn github() -> serde_json::Value {
     json!({
         "service_name": "ratatoskr-github",
@@ -22,7 +22,7 @@ fn github() -> serde_json::Value {
         "cron_expression": "0 3 * * *",
         "command_type": "github.sync.requested.v1",
         "operation_kind": "github.sync",
-        "payload": { "account": "example_account" },
+        "payload": { "mode": "incremental" },
         "enabled": true
     })
 }
