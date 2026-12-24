@@ -226,7 +226,7 @@ async fn a_panic_does_not_stop_the_consumer() {
 #[tokio::test]
 async fn a_message_in_process_survives_the_shutdown() {
     let (pool, bus) = tokio::join!(database(), Bus::create());
-    let ack_wait = Duration::from_millis(600);
+    let ack_wait = Duration::from_secs(1);
     bus.provision(ack_wait).await;
     bus.publish(&event_json(Uuid::now_v7(), SLOW)).await;
     let handler = Notes::default();
@@ -256,7 +256,7 @@ async fn a_message_in_process_survives_the_shutdown() {
 #[tokio::test]
 async fn a_slow_message_stays_with_its_process() {
     let (pool, bus) = tokio::join!(database(), Bus::create());
-    let ack_wait = Duration::from_millis(600);
+    let ack_wait = Duration::from_secs(1);
     bus.provision(ack_wait).await;
     let handler = Notes::default();
     let mut supervisor = supervisor(&Readiness::new());

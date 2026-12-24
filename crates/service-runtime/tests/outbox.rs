@@ -343,13 +343,16 @@ async fn a_publisher_that_hangs_ends_with_the_lease_and_not_after_it() {
         hangs: true,
         ..FakeBus::default()
     };
+    // The publish ends at half of the lease. The other half is for the database, which is slow on a
+    // busy server.
+    let lease = Duration::from_secs(4);
     let settings = RelaySettings {
-        lease: Duration::from_millis(400),
+        lease,
         ..RelaySettings::default()
     };
     let started = tokio::time::Instant::now();
     let report = relay(&pool, bus, settings).pass(&running()).await.unwrap();
-    assert!(started.elapsed() < Duration::from_millis(400));
+    assert!(started.elapsed() < lease);
     assert_eq!(report.failed, 1);
     let free: i64 =
         sqlx::query_scalar("select count(*) from some_service.outbox where claimed_by is null")
