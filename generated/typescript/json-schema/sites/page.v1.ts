@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:633c3fde781895764441c6cbc601a22e47da9b26889fa46faf3cffc900d192c3
+ * source_digest: sha256:120d6954c3a137b5b50d4ad3dcd7d060dd7c6605c428789e70a15be62c796122
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -173,9 +173,8 @@ export type PageTitle = string;
  * `/v1/sites/{site}/content/pages/{slug}`.
  *
  * Segments of lower-case ASCII letters, digits and `-`, separated by `/`, at most 1024
- * characters. The release builder takes the frontmatter key `slug`, or else the vault path
- * without `.md`, lower-cased, with each run of other characters than ASCII letters, digits
- * and `/` replaced by one `-` (workspace spec `site-publications`).
+ * characters. How the release builder derives a slug from a note is in
+ * `docs/specs/sites-releases.md` of `ratatoskr-sites`.
  */
 export type Slug = string;
 

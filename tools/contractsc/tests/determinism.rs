@@ -51,8 +51,8 @@ fn generate_twice_produces_identical_bytes() {
     assert_eq!(
         first.len(),
         170,
-        "eighty-three registered roots produce eighty-three JSON Schema artifacts plus \
-         eighty-three TypeScript counterparts; update this pin when the registry changes"
+        "eighty-five registered roots produce eighty-five JSON Schema artifacts plus \
+         eighty-five TypeScript counterparts; update this pin when the registry changes"
     );
 }
 
@@ -395,7 +395,7 @@ fn generated_typescript_artifacts_mirror_the_schema_tree() {
     assert_eq!(
         typescript.len(),
         85,
-        "eighty-three roots must yield eighty-three TypeScript files"
+        "eighty-five roots must yield eighty-five TypeScript files"
     );
 
     for (path, body) in &generated {
@@ -470,7 +470,7 @@ fn generated_typescript_is_byte_deterministic() {
     assert_eq!(
         first_typescript.len(),
         85,
-        "eighty-three roots must yield eighty-three TypeScript files"
+        "eighty-five roots must yield eighty-five TypeScript files"
     );
     assert_eq!(first_typescript, typescript_subset(&second));
 }
@@ -486,7 +486,7 @@ fn generated_typescript_contains_no_timestamps() {
     assert_eq!(
         typescript.len(),
         85,
-        "eighty-three roots must yield eighty-three TypeScript files"
+        "eighty-five roots must yield eighty-five TypeScript files"
     );
     for (path, body) in &typescript {
         if let Some(position) = iso_date_positions(&strip_block_comments(body)).first() {

@@ -67,7 +67,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:02113bed4200be687315fdc50ec6664f3827f9942ac0b1afceee84136d5c39f4",
+    "source_digest": "sha256:531484032bd7a2377615dfb40f4c80f63c4be3c91bda82a042ae89cff266acf2",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "$defs": {
@@ -875,7 +875,7 @@
     },
     "Slug": {
       "title": "Slug",
-      "description": "The slug of one page: unique in its release, and the last part of\n`/v1/sites/{site}/content/pages/{slug}`.\n\nSegments of lower-case ASCII letters, digits and `-`, separated by `/`, at most 1024\ncharacters. The release builder takes the frontmatter key `slug`, or else the vault path\nwithout `.md`, lower-cased, with each run of other characters than ASCII letters, digits\nand `/` replaced by one `-` (workspace spec `site-publications`).",
+      "description": "The slug of one page: unique in its release, and the last part of\n`/v1/sites/{site}/content/pages/{slug}`.\n\nSegments of lower-case ASCII letters, digits and `-`, separated by `/`, at most 1024\ncharacters. How the release builder derives a slug from a note is in\n`docs/specs/sites-releases.md` of `ratatoskr-sites`.",
       "type": "string",
       "examples": [
         "handbook/start",

@@ -44,9 +44,7 @@ pub use crate::deletion_ack::{
 pub use crate::error::OperationContractError;
 pub use crate::events::{OperationProgressed, OperationReported};
 pub use crate::kind::{OperationKind, OperationResultKind, OperationStage};
-pub use crate::operation_cancel::{
-    PlatformOperationCancelRequested, PlatformOperationCancelRequestedPayload,
-};
+pub use crate::operation_cancel::PlatformOperationCancelRequested;
 pub use crate::percent::ProgressPercent;
 pub use crate::result_ref::OperationResultRef;
 pub use crate::schedule_registration::{

@@ -6,6 +6,8 @@ impl core::clone::Clone for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::clone::Clone for ratatoskr_github_contracts::GitHubAccountRef
 impl core::clone::Clone for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::clone::Clone for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::clone::Clone for ratatoskr_github_contracts::GitHubSyncMode
+impl core::clone::Clone for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::clone::Clone for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::clone::Clone for ratatoskr_github_contracts::ReadmeRevision
 impl core::clone::Clone for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -37,6 +39,8 @@ impl core::cmp::Eq for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::cmp::Eq for ratatoskr_github_contracts::GitHubAccountRef
 impl core::cmp::Eq for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::cmp::Eq for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::cmp::Eq for ratatoskr_github_contracts::GitHubSyncMode
+impl core::cmp::Eq for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::cmp::Eq for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryActionAggregate
 impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryActionCapability
@@ -78,6 +82,8 @@ impl core::cmp::PartialEq for ratatoskr_github_contracts::ConfirmationEvidenceRe
 impl core::cmp::PartialEq for ratatoskr_github_contracts::GitHubAccountRef
 impl core::cmp::PartialEq for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::cmp::PartialEq for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::cmp::PartialEq for ratatoskr_github_contracts::GitHubSyncMode
+impl core::cmp::PartialEq for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::cmp::PartialEq for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::cmp::PartialEq for ratatoskr_github_contracts::ReadmeRevision
 impl core::cmp::PartialEq for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -142,6 +148,8 @@ impl core::fmt::Debug for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::fmt::Debug for ratatoskr_github_contracts::GitHubAccountRef
 impl core::fmt::Debug for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::fmt::Debug for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::fmt::Debug for ratatoskr_github_contracts::GitHubSyncMode
+impl core::fmt::Debug for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::fmt::Debug for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::fmt::Debug for ratatoskr_github_contracts::ReadmeRevision
 impl core::fmt::Debug for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -194,6 +202,8 @@ impl core::hash::Hash for ratatoskr_github_contracts::RepositoryFullName
 impl core::hash::Hash for ratatoskr_github_contracts::RepositoryLanguage
 impl core::marker::Copy for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Copy for ratatoskr_github_contracts::GitHubRepositoryNumericId
+impl core::marker::Copy for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Copy for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Copy for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Copy for ratatoskr_github_contracts::RepositoryActionAggregate
 impl core::marker::Copy for ratatoskr_github_contracts::RepositoryActionCapability
@@ -207,6 +217,8 @@ impl core::marker::Forget for ratatoskr_github_contracts::ConfirmationEvidenceRe
 impl core::marker::Forget for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::Forget for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::Forget for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Forget for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Forget for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Forget for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Forget for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::Forget for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -238,6 +250,8 @@ impl core::marker::Freeze for ratatoskr_github_contracts::ConfirmationEvidenceRe
 impl core::marker::Freeze for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::Freeze for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::Freeze for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Freeze for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Freeze for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Freeze for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Freeze for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -269,6 +283,8 @@ impl core::marker::Move for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Move for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::Move for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::Move for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Move for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Move for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Move for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Move for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::Move for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -300,6 +316,8 @@ impl core::marker::Send for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Send for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::Send for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::Send for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Send for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Send for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Send for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Send for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::Send for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -331,6 +349,8 @@ impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::Confirmat
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -362,6 +382,8 @@ impl core::marker::Sync for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Sync for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::Sync for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::Sync for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Sync for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Sync for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Sync for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Sync for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::Sync for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -393,6 +415,8 @@ impl core::marker::Unpin for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Unpin for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::Unpin for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::Unpin for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::Unpin for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::Unpin for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::Unpin for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::Unpin for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::Unpin for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -424,6 +448,8 @@ impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::ConfirmationEvide
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::GitHubAccountRef
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::GitHubSyncMode
+impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::ReadmeRevision
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -455,6 +481,8 @@ impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::Con
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::GitHubAccountRef
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::GitHubSyncMode
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::ReadmeRevision
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -486,6 +514,8 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::Confir
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::GitHubAccountRef
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::GitHubSyncMode
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::GitHubSyncRequested
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::ReadmeRevision
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -519,6 +549,7 @@ impl core::str::traits::FromStr for ratatoskr_github_contracts::RepositoryAction
 impl core::str::traits::FromStr for ratatoskr_github_contracts::RepositoryDescription
 impl core::str::traits::FromStr for ratatoskr_github_contracts::RepositoryFullName
 impl core::str::traits::FromStr for ratatoskr_github_contracts::RepositoryLanguage
+impl ratatoskr_event_envelope::command::CommandPayload for ratatoskr_github_contracts::GitHubSyncRequested
 impl ratatoskr_event_envelope::envelope::EventPayload for ratatoskr_github_contracts::RepositoryAnalysisCompleted
 impl ratatoskr_event_envelope::envelope::EventPayload for ratatoskr_github_contracts::RepositoryAnalysisFailed
 impl ratatoskr_event_envelope::envelope::EventPayload for ratatoskr_github_contracts::RepositoryAnalysisRequested
@@ -537,6 +568,8 @@ impl schemars::JsonSchema for ratatoskr_github_contracts::ConfirmationEvidenceRe
 impl schemars::JsonSchema for ratatoskr_github_contracts::GitHubAccountRef
 impl schemars::JsonSchema for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl schemars::JsonSchema for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl schemars::JsonSchema for ratatoskr_github_contracts::GitHubSyncMode
+impl schemars::JsonSchema for ratatoskr_github_contracts::GitHubSyncRequested
 impl schemars::JsonSchema for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl schemars::JsonSchema for ratatoskr_github_contracts::ReadmeRevision
 impl schemars::JsonSchema for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -567,6 +600,8 @@ impl serde_core::ser::Serialize for ratatoskr_github_contracts::ConfirmationEvid
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::GitHubAccountRef
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl serde_core::ser::Serialize for ratatoskr_github_contracts::GitHubSyncMode
+impl serde_core::ser::Serialize for ratatoskr_github_contracts::GitHubSyncRequested
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::ReadmeRevision
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -597,6 +632,8 @@ impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::Confi
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::GitHubAccountRef
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::GitHubSyncMode
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::GitHubSyncRequested
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::ReadmeRevision
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -627,6 +664,8 @@ impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::ConfirmationEv
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::GitHubAccountRef where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::GitHubRepositoryNumericId where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::GitHubRepositoryUrl where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::GitHubSyncMode where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::GitHubSyncRequested where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::ReadmeAbsenceReason where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::ReadmeRevision where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::RepositoryActionAggregate where U: core::convert::From<T>
@@ -658,6 +697,8 @@ impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::Confirmatio
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::GitHubAccountRef where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::GitHubRepositoryNumericId where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::GitHubRepositoryUrl where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::GitHubSyncMode where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::GitHubSyncRequested where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::ReadmeAbsenceReason where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::ReadmeRevision where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::RepositoryActionAggregate where U: core::convert::Into<T>
@@ -689,6 +730,8 @@ impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::Confirmatio
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::GitHubAccountRef where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::GitHubRepositoryNumericId where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::GitHubRepositoryUrl where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::GitHubSyncMode where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::GitHubSyncRequested where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::ReadmeAbsenceReason where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::ReadmeRevision where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::RepositoryActionAggregate where U: core::convert::TryFrom<T>
@@ -720,6 +763,8 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::ConfirmationEvide
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::GitHubAccountRef where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::GitHubRepositoryUrl where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::GitHubSyncMode where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::GitHubSyncRequested where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::ReadmeAbsenceReason where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::ReadmeRevision where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::RepositoryActionAggregate where T: core::clone::Clone
@@ -759,6 +804,8 @@ impl<T> core::any::Any for ratatoskr_github_contracts::ConfirmationEvidenceRef w
 impl<T> core::any::Any for ratatoskr_github_contracts::GitHubAccountRef where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::GitHubRepositoryUrl where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_github_contracts::GitHubSyncMode where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_github_contracts::GitHubSyncRequested where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::ReadmeAbsenceReason where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::ReadmeRevision where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::RepositoryActionAggregate where T: 'static + ?core::marker::Sized
@@ -790,6 +837,8 @@ impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::ConfirmationEvid
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::GitHubAccountRef where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::GitHubRepositoryUrl where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::GitHubSyncMode where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::GitHubSyncRequested where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::ReadmeAbsenceReason where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::ReadmeRevision where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::RepositoryActionAggregate where T: ?core::marker::Sized
@@ -821,6 +870,8 @@ impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::ConfirmationE
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::GitHubAccountRef where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::GitHubRepositoryUrl where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::GitHubSyncMode where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::GitHubSyncRequested where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::ReadmeAbsenceReason where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::ReadmeRevision where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::RepositoryActionAggregate where T: ?core::marker::Sized
@@ -852,6 +903,8 @@ impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::ConfirmationE
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::GitHubAccountRef where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::GitHubRepositoryUrl where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::GitHubSyncMode where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::GitHubSyncRequested where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::ReadmeAbsenceReason where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::ReadmeRevision where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::RepositoryActionAggregate where T: core::clone::Clone
@@ -883,6 +936,8 @@ impl<T> core::convert::From<T> for ratatoskr_github_contracts::ConfirmationEvide
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::GitHubAccountRef
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::GitHubRepositoryNumericId
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::GitHubRepositoryUrl
+impl<T> core::convert::From<T> for ratatoskr_github_contracts::GitHubSyncMode
+impl<T> core::convert::From<T> for ratatoskr_github_contracts::GitHubSyncRequested
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::ReadmeAbsenceReason
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::ReadmeRevision
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::RepositoryActionAggregate
@@ -914,6 +969,8 @@ impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::ConfirmationEvidence
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::GitHubAccountRef where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::GitHubRepositoryUrl where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::GitHubSyncMode where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::GitHubSyncRequested where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::ReadmeAbsenceReason where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::ReadmeRevision where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::RepositoryActionAggregate where T: core::clone::Clone
@@ -945,6 +1002,8 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::Confirm
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::GitHubAccountRef where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::GitHubRepositoryNumericId where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::GitHubRepositoryUrl where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::GitHubSyncMode where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::GitHubSyncRequested where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::ReadmeAbsenceReason where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::ReadmeRevision where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::RepositoryActionAggregate where T: for<'de> serde_core::de::Deserialize<'de>
@@ -980,6 +1039,7 @@ pub const ratatoskr_github_contracts::GitHubAccountRef::PATTERN: &'static str
 pub const ratatoskr_github_contracts::GitHubRepositoryUrl::EXAMPLES: &'static [&'static str]
 pub const ratatoskr_github_contracts::GitHubRepositoryUrl::MAX_LEN: usize
 pub const ratatoskr_github_contracts::GitHubRepositoryUrl::PATTERN: &'static str
+pub const ratatoskr_github_contracts::GitHubSyncRequested::COMMAND_TYPE: &'static str
 pub const ratatoskr_github_contracts::RepositoryActionIdempotencyKey::EXAMPLES: &'static [&'static str]
 pub const ratatoskr_github_contracts::RepositoryActionIdempotencyKey::MAX_LEN: usize
 pub const ratatoskr_github_contracts::RepositoryActionIdempotencyKey::PATTERN: &'static str
@@ -995,6 +1055,7 @@ pub const ratatoskr_github_contracts::RepositoryFullName::PATTERN: &'static str
 pub const ratatoskr_github_contracts::RepositoryLanguage::EXAMPLES: &'static [&'static str]
 pub const ratatoskr_github_contracts::RepositoryLanguage::MAX_LEN: usize
 pub const ratatoskr_github_contracts::RepositoryLanguage::PATTERN: &'static str
+pub enum ratatoskr_github_contracts::GitHubSyncMode
 pub enum ratatoskr_github_contracts::RepositoryInteractionContractError
 pub fn alloc::string::String::from(ratatoskr_github_contracts::ConfirmationEvidenceRef) -> Self
 pub fn alloc::string::String::from(ratatoskr_github_contracts::GitHubAccountRef) -> Self
@@ -1126,6 +1187,44 @@ pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_from(U) -> core::res
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::GitHubRepositoryUrl::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_github_contracts::GitHubSyncMode::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_github_contracts::GitHubSyncMode::borrow(&self) -> &T
+pub fn ratatoskr_github_contracts::GitHubSyncMode::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_github_contracts::GitHubSyncMode::clone(&self) -> Self
+pub fn ratatoskr_github_contracts::GitHubSyncMode::clone_into(&self, &mut T)
+pub fn ratatoskr_github_contracts::GitHubSyncMode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_github_contracts::GitHubSyncMode::eq(&self, &Self) -> bool
+pub fn ratatoskr_github_contracts::GitHubSyncMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_github_contracts::GitHubSyncMode::from(T) -> T
+pub fn ratatoskr_github_contracts::GitHubSyncMode::inline_schema() -> bool
+pub fn ratatoskr_github_contracts::GitHubSyncMode::into(self) -> U
+pub fn ratatoskr_github_contracts::GitHubSyncMode::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_github_contracts::GitHubSyncMode::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_github_contracts::GitHubSyncMode::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_github_contracts::GitHubSyncMode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_github_contracts::GitHubSyncMode::to_owned(&self) -> T
+pub fn ratatoskr_github_contracts::GitHubSyncMode::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_github_contracts::GitHubSyncMode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_github_contracts::GitHubSyncMode::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::borrow(&self) -> &T
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::clone(&self) -> Self
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::clone_into(&self, &mut T)
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::eq(&self, &Self) -> bool
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::from(T) -> T
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::inline_schema() -> bool
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::into(self) -> U
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::to_owned(&self) -> T
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_github_contracts::GitHubSyncRequested::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::ReadmeAbsenceReason::borrow_mut(&mut self) -> &mut T
@@ -1670,6 +1769,9 @@ pub ratatoskr_github_contracts::AnalysisFailureCode::ContractInvalid
 pub ratatoskr_github_contracts::AnalysisFailureCode::DependencyUnavailable
 pub ratatoskr_github_contracts::AnalysisFailureCode::NotAuthorized
 pub ratatoskr_github_contracts::AnalysisFailureCode::SourceUnavailable
+pub ratatoskr_github_contracts::GitHubSyncMode::Full
+pub ratatoskr_github_contracts::GitHubSyncMode::Incremental
+pub ratatoskr_github_contracts::GitHubSyncRequested::mode: ratatoskr_github_contracts::GitHubSyncMode
 pub ratatoskr_github_contracts::ReadmeAbsenceReason::NotAuthorized
 pub ratatoskr_github_contracts::ReadmeAbsenceReason::NotFound
 pub ratatoskr_github_contracts::ReadmeAbsenceReason::NotPreserved
@@ -1778,6 +1880,7 @@ pub struct ratatoskr_github_contracts::ConfirmationEvidenceRef(_)
 pub struct ratatoskr_github_contracts::GitHubAccountRef(_)
 pub struct ratatoskr_github_contracts::GitHubRepositoryNumericId(_)
 pub struct ratatoskr_github_contracts::GitHubRepositoryUrl(_)
+pub struct ratatoskr_github_contracts::GitHubSyncRequested
 pub struct ratatoskr_github_contracts::RepositoryActionIdempotencyKey(_)
 pub struct ratatoskr_github_contracts::RepositoryActionRequest
 pub struct ratatoskr_github_contracts::RepositoryActionResult
@@ -1814,6 +1917,12 @@ pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = <U as core::co
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = never
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_github_contracts::GitHubRepositoryUrl::Owned = T
+pub type ratatoskr_github_contracts::GitHubSyncMode::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_github_contracts::GitHubSyncMode::Error = never
+pub type ratatoskr_github_contracts::GitHubSyncMode::Owned = T
+pub type ratatoskr_github_contracts::GitHubSyncRequested::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_github_contracts::GitHubSyncRequested::Error = never
+pub type ratatoskr_github_contracts::GitHubSyncRequested::Owned = T
 pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Error = never
 pub type ratatoskr_github_contracts::ReadmeAbsenceReason::Owned = T
@@ -1905,6 +2014,8 @@ pub unsafe fn ratatoskr_github_contracts::ConfirmationEvidenceRef::clone_to_unin
 pub unsafe fn ratatoskr_github_contracts::GitHubAccountRef::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::GitHubRepositoryNumericId::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::GitHubRepositoryUrl::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_github_contracts::GitHubSyncMode::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_github_contracts::GitHubSyncRequested::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::ReadmeAbsenceReason::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::ReadmeRevision::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::RepositoryActionAggregate::clone_to_uninit(&self, *mut u8)

@@ -62,8 +62,6 @@ known = [
 #                 `notes_conflict:<uuid>` names one conflict of a connected vault.
 #   site          the `origin` of notes.file.write_requested.v1: `site:<site id>` names the site
 #                 whose owner sent the write; a site id has 3 to 40 lower-case letters, digits and -.
-#   correlation   the correlation Platform mints for work that starts outside an operation, as
-#                 `correlation:<uuid>`; platform.operation.cancel_requested.v1 carries it.
 # Adding a token here is a review decision: it widens what a fixture may contain,
 # never what the wire type understands. `ratatoskr-mobile` and
 # `ratatoskr-export-agent` are upload-capable clients; they appear as transfer
@@ -78,7 +76,7 @@ known = [
   "channel-digest-manifest", "channel-digest-result", "github-account", "repository",
   "schedule", "schedule-occurrence", "social_source", "telegram-confirmation", "x-post",
   "channel-post-revision", "telegram-public-channel", "privacy_request",
-  "notes_connection", "notes_file", "notes_conflict", "site", "correlation",
+  "notes_connection", "notes_file", "notes_conflict", "site",
 ]
 
 # ---------------------------------------------------------------------------
@@ -105,7 +103,7 @@ required_numeric_suffixes = ["_bytes", "_seconds", "_ms", "_count", "_percent", 
 # AGENTS.md principle 5: "Document whether a timestamp is provider-authored,
 # observed, received, or processed." Every `format: date-time` property must be
 # in this vocabulary.
-timestamp_property_names = ["occurred_at", "accepted_at", "status_changed_at", "terminated_at", "published_at", "captured_at", "issued_at", "imported_at", "observed_at", "produced_at", "completed_at", "failed_at", "provider_created_at", "provider_updated_at", "removed_at", "expires_at", "generated_at", "next_due_at", "previous_due_at", "start_at", "end_at", "due_at", "created_at", "acknowledged_at", "requested_at"]
+timestamp_property_names = ["occurred_at", "accepted_at", "status_changed_at", "terminated_at", "published_at", "captured_at", "issued_at", "imported_at", "observed_at", "produced_at", "completed_at", "failed_at", "provider_created_at", "provider_updated_at", "removed_at", "expires_at", "generated_at", "next_due_at", "previous_due_at", "start_at", "end_at", "due_at", "created_at", "acknowledged_at"]
 min_waiver_justification_chars = 40
 
 # ---------------------------------------------------------------------------
@@ -1905,8 +1903,7 @@ command_type = "platform.schedule.registration_requested.v1"
 payload_type = "ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested"
 
 # ---------------------------------------------------------------------------
-# Operation cancel. Platform's message is not a core.command_envelope, so the first root type is
-# the whole message and the fixtures hold whole messages; the second is its payload member.
+# Operation cancel.
 # ---------------------------------------------------------------------------
 [[contract]]
 id             = "platform.operation_cancel_requested"
@@ -1924,39 +1921,43 @@ summary        = "Command: Platform asks the service that runs one operation to 
 
 [[contract.root_type]]
 rust_path      = "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
-output         = "schemas/json-schema/commands/operation-cancel-requested.v1.schema.json"
+output         = "schemas/json-schema/commands/platform-operation-cancel-requested.v1.schema.json"
 schema_id      = "urn:ratatoskr:contracts:commands:v1:PlatformOperationCancelRequested"
 unknown_policy = "preserve"
 privacy        = "boundary_metadata"
 
-[[contract.root_type]]
-rust_path      = "ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload"
-output         = "schemas/json-schema/commands/platform-operation-cancel-requested.v1.schema.json"
-schema_id      = "urn:ratatoskr:contracts:commands:v1:PlatformOperationCancelRequestedPayload"
-unknown_policy = "preserve"
-privacy        = "boundary_metadata"
-
-[[contract.field]]
-pointer     = "/properties/requested_at"
-authority   = "producer_asserted"
-nullability = "required"
-unit        = "instant_rfc3339_utc_canonical"
-note        = "Instant at which Platform recorded the stop request, according to Platform's clock."
-
-[[contract.field]]
-pointer     = "PlatformOperationCancelRequestedPayload#/properties/requested_at"
-authority   = "producer_asserted"
-nullability = "required"
-unit        = "instant_rfc3339_utc_canonical"
-note        = "The same instant as requested_at of the enclosing message."
-
-[[contract.vague_field_waiver]]
-pointer       = "/properties/payload"
-justification = "The member name of Platform's command envelope. Its content is the one typed body PlatformOperationCancelRequestedPayload, not an open object."
-
 [contract.command]
 command_type = "platform.operation.cancel_requested.v1"
-payload_type = "ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload"
+payload_type = "ratatoskr_operation_contracts::PlatformOperationCancelRequested"
+
+# ---------------------------------------------------------------------------
+# GitHub synchronization. unknown_policy = "reject": a member that names one account must fail,
+# because the command covers every connected account of the tenant.
+# ---------------------------------------------------------------------------
+[[contract]]
+id             = "github.sync_requested"
+family         = "commands"
+major_version  = 1
+lifecycle      = "proposed"
+classification = "internal"
+owner          = "ratatoskr-github"
+producers      = ["ratatoskr-platform"]
+consumers      = ["ratatoskr-github"]
+crate_name     = "ratatoskr-github-contracts"
+canonical_path = "crates/github-contracts/src/sync.rs"
+fixtures_dir   = "fixtures/commands/github.sync.requested.v1"
+summary        = "Command: Platform's scheduler asks ratatoskr-github to synchronize the stars of every connected account of one user."
+
+[[contract.root_type]]
+rust_path      = "ratatoskr_github_contracts::GitHubSyncRequested"
+output         = "schemas/json-schema/commands/github-sync-requested.v1.schema.json"
+schema_id      = "urn:ratatoskr:contracts:commands:v1:GitHubSyncRequested"
+unknown_policy = "reject"
+privacy        = "boundary_metadata"
+
+[contract.command]
+command_type = "github.sync.requested.v1"
+payload_type = "ratatoskr_github_contracts::GitHubSyncRequested"
 
 # ---------------------------------------------------------------------------
 # Deletion acknowledgement and stream erasure (XR-021 CONTRACTS.md R5-11, R5-12).

@@ -127,19 +127,6 @@ pub enum OperationContractError {
         next: u64,
     },
 
-    /// A cancel message that carries another command type.
-    #[error("expected command type `{expected}`; got `{actual}`")]
-    CancelCommandType {
-        /// The only command type a cancel message carries.
-        expected: &'static str,
-        /// The command type that was present.
-        actual: String,
-    },
-
-    /// A cancel message whose idempotency key names another operation.
-    #[error("the cancel idempotency_key must equal operation_id")]
-    CancelIdempotencyKey,
-
     /// An identifier inside an operation contract failed to parse.
     #[error(transparent)]
     Identifier(#[from] ratatoskr_identifiers::IdentifierError),
