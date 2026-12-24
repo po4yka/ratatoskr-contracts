@@ -1,0 +1,8 @@
+{
+  "notification_id": "018f0000-0000-7000-8000-00000000070a",
+  "class_registry_version": 1,
+  "class": "budget_reached",
+  "recipient": "user:018f0000-0000-7000-8000-000000000005",
+  "title": "Daily AI budget reached",
+  "message": "New analyses wait until the budget renews."
+}

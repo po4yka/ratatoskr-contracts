@@ -259,9 +259,11 @@ pub mod ratatoskr_notification_contracts
 pub ratatoskr_notification_contracts::NotificationClass::AnalysisReady
 pub ratatoskr_notification_contracts::NotificationClass::ArchiveImported
 pub ratatoskr_notification_contracts::NotificationClass::BackupOutcome
+pub ratatoskr_notification_contracts::NotificationClass::BudgetReached
 pub ratatoskr_notification_contracts::NotificationClass::OperationCompleted
 pub ratatoskr_notification_contracts::NotificationClass::OperationFailed
 pub ratatoskr_notification_contracts::NotificationClass::Other(alloc::string::String)
+pub ratatoskr_notification_contracts::NotificationClass::SitePublished
 pub ratatoskr_notification_contracts::NotificationClass::WatchTriggered
 pub ratatoskr_notification_contracts::NotificationContractError::MalformedClassToken
 pub ratatoskr_notification_contracts::NotificationContractError::MalformedClassToken::input: alloc::string::String

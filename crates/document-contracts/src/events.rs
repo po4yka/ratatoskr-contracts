@@ -2,7 +2,7 @@
 //! S09).
 
 use ratatoskr_event_envelope::EventPayload;
-use ratatoskr_identifiers::{BlobRef, Extensions};
+use ratatoskr_identifiers::{BlobRef, Extensions, OperationId};
 
 use crate::{Document, DocumentValidationError};
 
@@ -42,6 +42,19 @@ pub struct ContentDocumentExtracted {
 
     /// The extractor-owned blob that stores the Document IR bytes.
     pub document_blob: BlobRef,
+
+    /// The operation that the consumer ends when its analysis of this document ends. Optional and
+    /// omitted when absent; a bare canonical UUID.
+    ///
+    /// Present: the producer left the operation `running`, and the consumer that analyzes the
+    /// document reports its terminal status. Absent: the producer has ended the operation already,
+    /// and the consumer reports nothing.
+    ///
+    /// Only the presence of this member decides. A consumer MUST NOT take an operation from the
+    /// `correlation_id` or the `causation_id` of the envelope: they trace the work and request
+    /// nothing, and they can name an operation that has ended.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<OperationId>,
 
     /// Unknown-but-preserved additive payload members.
     #[serde(flatten)]

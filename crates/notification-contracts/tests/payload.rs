@@ -62,6 +62,8 @@ fn every_class_round_trips_losslessly() {
         NotificationClass::BackupOutcome,
         NotificationClass::WatchTriggered,
         NotificationClass::ArchiveImported,
+        NotificationClass::BudgetReached,
+        NotificationClass::SitePublished,
     ];
 
     for class in classes {

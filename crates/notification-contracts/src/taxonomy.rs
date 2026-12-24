@@ -5,10 +5,10 @@ use crate::error::NotificationContractError;
 
 /// Registry version of the class taxonomy this build speaks.
 ///
-/// Starts at 1. It MUST be bumped whenever the known set below grows, so a consumer that knows
-/// only version 1 can tell a recognized class from one it is merely preserving. The payload
-/// carries the value as `class_registry_version`; this constant is what a producer stamps into
-/// it.
+/// The payload carries the value as `class_registry_version`; this constant is what a producer
+/// stamps into it. While Ratatoskr keeps one version of its contracts, a new class joins version 1
+/// and the number stays 1. A consumer therefore recognizes a class by its token and never by this
+/// number: one built before the class was added preserves the token as [`NotificationClass::Other`].
 pub const NOTIFICATION_CLASS_REGISTRY_VERSION: u32 = 1;
 
 /// Which kind of thing happened, drawn from the notification-class taxonomy.
@@ -22,7 +22,7 @@ pub const NOTIFICATION_CLASS_REGISTRY_VERSION: u32 = 1;
 ///
 /// The known set at registry version 1 — [`Self::KNOWN`], sorted for stable review diffs — is:
 /// `operation_completed`, `operation_failed`, `analysis_ready`, `backup_outcome`,
-/// `watch_triggered`, `archive_imported`.
+/// `watch_triggered`, `archive_imported`, `budget_reached`, `site_published`.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[non_exhaustive]
 pub enum NotificationClass {
@@ -38,6 +38,12 @@ pub enum NotificationClass {
     WatchTriggered,
     /// A provider AI-archive export finished importing as normalized evidence.
     ArchiveImported,
+    /// A spending limit for AI work was reached, and the work that needs more waits for the next
+    /// budget period.
+    BudgetReached,
+    /// A new release of one of the user's sites became current. A build that failed is
+    /// `operation_failed`.
+    SitePublished,
     /// A well-formed token this build does not know, preserved exactly as received.
     Other(String),
 }
@@ -56,8 +62,10 @@ impl NotificationClass {
         "analysis_ready",
         "archive_imported",
         "backup_outcome",
+        "budget_reached",
         "operation_completed",
         "operation_failed",
+        "site_published",
         "watch_triggered",
     ];
 
@@ -103,8 +111,10 @@ impl NotificationClass {
             "analysis_ready" => Self::AnalysisReady,
             "archive_imported" => Self::ArchiveImported,
             "backup_outcome" => Self::BackupOutcome,
+            "budget_reached" => Self::BudgetReached,
             "operation_completed" => Self::OperationCompleted,
             "operation_failed" => Self::OperationFailed,
+            "site_published" => Self::SitePublished,
             "watch_triggered" => Self::WatchTriggered,
             other => Self::Other(other.to_owned()),
         }
@@ -120,6 +130,8 @@ impl NotificationClass {
             Self::BackupOutcome => "backup_outcome",
             Self::WatchTriggered => "watch_triggered",
             Self::ArchiveImported => "archive_imported",
+            Self::BudgetReached => "budget_reached",
+            Self::SitePublished => "site_published",
             Self::Other(token) => token,
         }
     }

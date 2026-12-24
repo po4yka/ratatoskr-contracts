@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:0e0b719d3fd0040ae344234866642236336a531d7a5580881d46ced1eedae2ab
+ * source_digest: sha256:375adc4658fbef02afa3ec37c4e65d001bdfa3ac413c584e9b6f249bccf79e6c
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -41,8 +41,8 @@ export interface NotificationRaised {
  class: NotificationClass;
  /**
   * Registry version of the class taxonomy the producer speaks. Required; greater than zero.
-  * A consumer that knows only registry version 1 reads a higher version as "may carry classes
-  * I will hold as preserved".
+  * It is 1 today, also for a class that joined version 1 later, so a consumer recognizes a
+  * class by its token and not by this number.
   *
   * Format: uint32.
   */
