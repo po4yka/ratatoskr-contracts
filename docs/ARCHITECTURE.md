@@ -259,7 +259,7 @@ Rules:
 
 - `platform.notification.raised.v1` is a fact, not an order (`AGENTS.md` principle 9): the producer's judgment is complete before the payload exists, and nothing on this wire obliges Telegram to send anything;
 - the class taxonomy is open like `EntityKind`: an unrecognized but well-formed token is preserved verbatim as `NotificationClass::Other` so a later producer's class still reaches its audience, while a token violating the grammar stops processing;
-- `class_registry_version` (floor 1) tells a consumer whether it recognizes or merely preserves a value; bumping it accompanies every growth of the known set, which stays an additive payload-major-1 change;
+- `class_registry_version` (floor 1) names the class registry of the producer and is 1 today; a new class joins version 1 as an additive change, so a consumer recognizes a class by its token and not by this number;
 - the recipient uses the closed tenancy grammar `user:<uuid>`; correlation references are opaque `<kind>:<local_id>` pointers whose referent kinds this crate never interprets;
 - `priority_hint` and `quiet_hours` are advisory only. Priority is a closed vocabulary because a guessed level silently reorders delivery; quiet hours are two offsets from UTC midnight in seconds, each bounded to one day, wrap-around permitted, equal bounds refused because they cannot say whether they mean an empty day or a full one;
 - delivery guarantees are the bus's own at-least-once semantics; dedupe and preference filtering belong to Telegram, with `notification_id` as the logical suppression key and the envelope aggregate spelled `notification:<uuid>`.

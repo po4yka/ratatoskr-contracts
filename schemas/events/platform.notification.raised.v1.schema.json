@@ -21,7 +21,7 @@
       "$ref": "#/$defs/NotificationClass"
     },
     "class_registry_version": {
-      "description": "Registry version of the class taxonomy the producer speaks. Required; greater than zero.\nA consumer that knows only registry version 1 reads a higher version as \"may carry classes\nI will hold as preserved\".",
+      "description": "Registry version of the class taxonomy the producer speaks. Required; greater than zero.\nIt is 1 today, also for a class that joined version 1 later, so a consumer recognizes a\nclass by its token and not by this number.",
       "type": "integer",
       "format": "uint32",
       "minimum": 0
@@ -99,7 +99,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:2e77070288f7d617d31ac9d8b011a503cd632e939021244e37585edf14797246",
+    "source_digest": "sha256:bb6b0df975d42c5c370b8c09fdbcb3e1f1da9565a3d044b80e06ae2599237e69",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",

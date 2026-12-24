@@ -1,0 +1,9 @@
+{
+  "notification_id": "018f0000-0000-7000-8000-00000000070b",
+  "class_registry_version": 1,
+  "class": "site_published",
+  "recipient": "user:018f0000-0000-7000-8000-000000000005",
+  "title": "Site published",
+  "message": "A new release of your site is live.",
+  "operation_ref": "operation:018f0000-0000-7000-8000-000000000305"
+}

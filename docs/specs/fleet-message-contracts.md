@@ -10,6 +10,24 @@ Validators, builders and constants that several services share, so that each rul
 - `succeeded` with an error (`SucceededWithError`);
 - `partially_succeeded` with neither a warning nor an error (`PartialWithoutDiagnostic`).
 
+### A capture that Platform issued
+
+Two services report one operation. It lasts until the analysis ends.
+
+| Report | Producer | Status | Result |
+|---|---|---|---|
+| The document is extracted | `ratatoskr-extractor` | `running`, stage `analysis` | `content.document`, `document:<uuid>` |
+| The analysis ended | `ratatoskr-knowledge` | `succeeded` | `knowledge.analysis`, `analysis:<uuid>` |
+
+- The second report does not repeat the document.
+- An analysis that fails ends the operation with `failed` and an error, or `partially_succeeded` with a warning.
+- Extractor ends a capture that `ratatoskr-x` issued with `succeeded`, because X waits for that report, and Knowledge does
+  not report it.
+- `result_kind` and `stage` are open vocabularies, and this repository checks only their grammar.
+
+Planned: today Extractor ends every capture itself, and Knowledge sends no report. `content.document.extracted.v1` does
+not name the operation, so Knowledge cannot make the second report yet.
+
 ## AI archive receipt
 
 The `platform_receipt` module of `ratatoskr-ai-archive-contracts` exports the receipt path, the media type, the
@@ -47,7 +65,7 @@ One set of builders makes the reports, and `report_envelope` wraps them in the e
 ## Live message registry
 
 `contracts.toml` lists the producers and consumers of each live message, and a test compares them with the bus table
-of the fleet. `platform.operation_reported` lists exactly the services that emit it. The bus table is in
+of the fleet. The bus table is in
 `docs/specs/fleet-bus-topology.md` of `ratatoskr-workspace`; how declared-only audiences are marked is in
 [unwired audiences](unwired-audiences.md).
 
