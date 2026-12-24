@@ -1,0 +1,106 @@
+# Service runtime
+
+The crate `ratatoskr-service-runtime` moves messages between the database of a service and the bus, and keeps the tasks that do so
+alive. It knows nothing about what a message means. [ADR-0012](../adr/0012-service-runtime-crate.md) has the reasons, the boundary
+and the comparison of the services.
+
+## Outbox
+
+- `Outbox::enqueue` writes a message in the transaction of the caller. A second message with the same identity changes nothing.
+- `OutboxMessage::event` and `OutboxMessage::command` take the identity and the subject from the envelope. `OutboxMessage::new` takes both
+  from the caller.
+- The identity goes out as the `Nats-Msg-Id` header. `published_at` and `stream_sequence` are set after the acknowledgement of JetStream.
+
+## Relay
+
+- A pass takes up to 50 due messages for a lease of 30 seconds and publishes them in the order of their insertion. It stops starting
+  publishes after half of the lease, and gives the rest back. Several relays can share one table.
+- A failed message waits 2 seconds, then twice as long after each failure, up to 300 seconds. It is never given up, unless the service sets
+  `max_attempts`. `last_error` holds the class `publish_failed`.
+- With `RelayOrder::Independent`, later messages are still published. With `RelayOrder::Strict`, they wait. The strict order is the order of
+  the inserts: a transaction that inserts first and commits last can be overtaken.
+- A message larger than `max_payload` minus 1 KiB is undeliverable at once, with the class `payload_too_large`. It does not block the
+  strict order and does not affect readiness.
+- Delivery is at least once. If the process dies between the acknowledgement and the update, the message goes out again, and JetStream drops
+  it only within its duplicate window.
+- `Outbox::delete_published` removes old rows. The service decides when.
+
+## Inbox
+
+- `InboxProcessor` records `(consumer, message identity)` in the transaction of the handler. A duplicate does not reach the handler.
+- The identity is the `event_id` or `command_id` of the payload. A message without one is rejected.
+- A handler returns `Applied`, `Skipped` or `Rejected`, and all three commit. After `Rejected` the bus stops the delivery. An error rolls
+  back, and the bus delivers the message again.
+- A panic also rolls back, but the bus gets no answer. The consumer restarts, and the message returns after its acknowledgement wait. Only
+  a delivery limit of the durable ends this. A handler must return `Rejected` for a message that it can never process.
+- `Handler::settled` runs after the commit or the rollback, for an effect outside the database. It does not run after a panic.
+- `Inbox::delete_consumed` removes old rows. The age must exceed the 7 days for which the streams keep a message.
+
+## Consumers
+
+- A consumer finds the durable by its name and compares the filters, the explicit acknowledgement, the wait and the delivery limit. It
+  never creates or changes a durable.
+- It asks for one message at a time and processes it to the end. While it works, it reports progress every third of the wait.
+- A message that is in process for more than 10 minutes makes the component `message_overdue` until it ends. It is not interrupted.
+- `Retry` asks for the message again after 2 seconds, or after the delay that the service sets.
+
+## Supervision and readiness
+
+- A task that returns, fails or panics is logged at once as an error with its cause. Its component is `restarting`, and it starts again after
+  1 second, then after twice as long each time, up to 30 seconds. An attempt that lasted longer than 30 seconds resets the delay.
+- A consumer also stops when the bus ends the delivery, when two heartbeats of the bus are missing, or when the connection is lost, which
+  it checks every second. It does not check while a message is in process, so a lost connection then withdraws readiness only after the
+  message ends or is overdue.
+- `Readiness::is_ready` is true only when at least one component is registered and all are ready. A component starts as `starting` and ends
+  as `stopped`.
+- The relay is ready after its first pass. It is `publish_failed` while the oldest pending message has 3 failed attempts, or has failed and
+  is older than 300 seconds. Later messages that go out do not make it ready.
+- `Supervisor::drain` cancels the token and waits. A relay finishes the publish in flight and a consumer finishes its message and its
+  acknowledgement. A task that is still running at the deadline is aborted, and `drain` returns an error with the number of such tasks.
+
+## Cancellation
+
+- `CancelRegistry::register` gives a token for an operation and forgets the operation when the returned value is dropped.
+- `CancelListener` reads the [cancel command](operation-cancel.md) and cancels the token. A cancel of an operation that does not run is
+  acknowledged and remembered, because it can overtake the command that starts the work. The registry keeps the latest 1024 of them.
+- The registry is in memory. A service that queues accepted operations in its database must record the cancel there itself, with a handler of its own.
+- One durable gives a cancel to one process. A service that runs in several processes needs a durable for each.
+- The token only asks. The service stops the work, and reports `cancelled` with `platform.operation.reported.v1`.
+
+## How a service adopts it
+
+1. Add the crate at the same revision as the other contract crates. The versions of `sqlx`, `async-nats` and `tokio` must match the ones in
+   `Cargo.toml` of this repository.
+2. Copy `crates/service-runtime/sql/messaging.sql` into `schema.sql`, with the schema name in place of `{schema}`. Add a check that lists the
+   subjects of the service. An added column must accept null or have a default.
+3. Queue messages with `Outbox::enqueue` in the transaction that changes the state.
+4. Open the NATS connection as today, with the nkey and the inbox prefix. Then start the tasks:
+
+   ```rust
+   let readiness = Readiness::new();
+   let shutdown = CancellationToken::new();
+   let mut tasks = Supervisor::new(readiness.clone(), shutdown.clone());
+
+   let outbox = Outbox::new(schema.clone());
+   let publisher = NatsPublisher::new(client.clone());
+   tasks.spawn_relay(Relay::new(pool.clone(), outbox, publisher, RelaySettings::default()));
+
+   let durable = "ratatoskr_sites_approvals";
+   let spec = ConsumerSpec::new(
+       "ratatoskr_events",
+       durable,
+       ["evt.platform.site_approval.changed.v1"],
+       Duration::from_secs(30),
+   );
+   let approvals = InboxProcessor::new(pool, Inbox::new(schema), durable, ApprovalHandler);
+   tasks.spawn_consumer(client, spec, approvals);
+   ```
+
+5. Answer the readiness route from `readiness.is_ready()` and `readiness.components()`.
+6. At the shutdown, stop the HTTP server first and then call `tasks.drain(limit)`. Exit with an error when it fails.
+7. To read cancels, ask for a durable in Platform's table, with the filter `cmd.platform.operation.cancel_requested.v1` and the permissions
+   of its owner. Then spawn a `CancelListener` on it.
+
+The binary of the service chooses the TLS and nkey features of `sqlx` and `async-nats`.
+
+Tests: `crates/service-runtime/tests/outbox.rs`, `consumer.rs`, `units.rs` and `logging.rs`.

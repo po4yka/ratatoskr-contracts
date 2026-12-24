@@ -32,6 +32,8 @@ It is intended to provide:
 
 It is **not** a shared domain-model repository, ORM layer, utility dumping ground, or replacement for service-owned entities.
 
+One crate is not a contract. `ratatoskr-service-runtime` carries the messages of a service between its database and the bus: outbox relay, inbox, supervised consumers, readiness and cancellation. [ADR-0012](docs/adr/0012-service-runtime-crate.md) sets its boundary and [its specification](docs/specs/service-runtime.md) says how a service adopts it. No service uses it yet.
+
 ## Contract families
 
 The full contract surface is expected to include the tree below. `(now)` marks what exists today; every other entry is a later milestone and is deliberately absent, because this repository does not create speculative schemas.
@@ -52,7 +54,8 @@ crates/
 ├── notification-contracts/    (now)
 ├── notes-contracts/           (now)
 ├── sites-contracts/           (now)
-└── blob-transfer-contracts/   (now)
+├── blob-transfer-contracts/   (now)
+└── service-runtime/           (now, not a contract: ADR-0012)
 
 schemas/
 ├── events/                 (now, generated)

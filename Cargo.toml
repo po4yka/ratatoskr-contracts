@@ -16,6 +16,7 @@ members = [
     "crates/sites-contracts",
     "crates/blob-transfer-contracts",
     "crates/github-contracts",
+    "crates/service-runtime",
     "tools/contractsc",
 ]
 
@@ -56,6 +57,14 @@ regex     = { version = "1.13.2", default-features = false, features = ["std"] }
 thiserror = "2.0.22"
 sha2      = "0.11.3"
 
+# ---- service runtime only (ADR-0012): the versions the services pin ----
+async-nats   = { version = "0.53.0", default-features = false, features = ["aws-lc-rs", "jetstream", "server_2_10"] }
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+sqlx         = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "postgres", "uuid", "json"] }
+tokio        = { version = "1.55.0", features = ["macros", "rt", "sync", "time"] }
+tokio-util   = "0.7.20"
+tracing      = "0.1.45"
+
 # ---- generator only ----
 clap   = { version = "4.6.10", features = ["derive"] }
 toml   = "1.2.3"
@@ -65,6 +74,7 @@ anyhow = "1.0.105"
 # ---- dev only ----
 proptest   = "1.12.0"
 jsonschema = "0.67.0"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }
 
 [workspace.lints.rust]
 unsafe_code                   = "forbid"

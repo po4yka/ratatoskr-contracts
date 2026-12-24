@@ -1,0 +1,30 @@
+[package]
+name        = "ratatoskr-service-runtime"
+description = "Outbox relay, inbox, supervised JetStream consumers, readiness and cancellation for Ratatoskr services."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+
+[dependencies]
+ratatoskr-identifiers.workspace         = true
+ratatoskr-event-envelope.workspace      = true
+ratatoskr-operation-contracts.workspace = true
+async-nats.workspace   = true
+futures-util.workspace = true
+serde.workspace        = true
+serde_json.workspace   = true
+sqlx.workspace         = true
+thiserror.workspace    = true
+tokio.workspace        = true
+tokio-util.workspace   = true
+tracing.workspace      = true
+uuid.workspace         = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
+tokio = { workspace = true, features = ["io-util", "net", "test-util"] }
+
+[lints]
+workspace = true

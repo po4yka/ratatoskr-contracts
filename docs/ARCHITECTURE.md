@@ -6,7 +6,7 @@
 
 `ratatoskr-contracts` is the system-of-record for public and inter-service wire contracts used by Ratatoskr repositories. It standardizes how services exchange commands, events, API payloads, identifiers, errors, operation state, documents, social sources, and AI archive records.
 
-The repository exists to make distributed evolution explicit and testable. It is not a shared domain model, shared ORM layer, or general utilities repository.
+The repository exists to make distributed evolution explicit and testable. It is not a shared domain model, shared ORM layer, or general utilities repository. One crate, `service-runtime`, is not a contract: it carries messages between the database of a service and the bus ([ADR-0012](adr/0012-service-runtime-crate.md)).
 
 ## 2. Architectural position
 
@@ -28,7 +28,7 @@ flowchart LR
     Workspace --> Contracts
 ```
 
-Services own domain behavior and persistence. This repository owns only serialized boundaries and the rules required to evolve them safely.
+Services own domain behavior and persistence. This repository owns only serialized boundaries, the rules required to evolve them safely, and the message machinery of `service-runtime`, which holds no domain behavior and owns no table.
 
 ## 3. Repository structure
 
@@ -48,6 +48,7 @@ ratatoskr-contracts/
 │   ├── github-contracts/
 │   ├── notification-contracts/
 │   ├── notes-contracts/
+│   ├── service-runtime/    (not a contract)
 │   ├── sites-contracts/
 │   └── error-contracts/
 ├── schemas/
