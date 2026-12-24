@@ -20,21 +20,16 @@ sha256 = "a6d112069d2b6fd06c7470a5cfae5cc33bebc6eb777dd89aa626e6a083671a7f"
 reason = "ADR-0011 adds four block kinds. Knowledge refuses a document with an unknown kind, so it adopts them before the extractor emits them."
 
 [[accepted]]
-schema = "schemas/events/social.source.captured.v1.schema.json"
-sha256 = "7698ab61b0b8380a5803075a7f810b57585b60834ce89e7fc447aa56af0dea60"
-reason = "The new definition OperationId is used only by the new optional member operation_id. A reader of the closed acquisition refuses sent_link, so Knowledge, the one consumer, adopts both before X, Instagram and Threads send them."
-
-[[accepted]]
-schema = "schemas/events/social.source.updated.v1.schema.json"
-sha256 = "45feccb9a1785e50d2a2f6bcfbae2e559f535f5aa73a3cd7b188ca704a5175e4"
-reason = "The same two additions and the same order as social.source.captured.v1."
-
-[[accepted]]
 schema = "schemas/json-schema/commands/capture-requested.v1.schema.json"
 sha256 = "54f40e33456aff218822d1d0f7cb7faac37678a9d607fd5e31817de23469df1f"
 reason = "X, Instagram and Threads refuse a command with sent_link until they adopt it, so they adopt it before Platform sends it."
 
 [[accepted]]
-schema = "schemas/json-schema/social/social-source-snapshot.v1.schema.json"
-sha256 = "b2336dfb45c59b6003103b95c0e5f202fcd124996a884d005103b591b4879968"
-reason = "The snapshot travels only in the two social facts, so the order of social.source.captured.v1 covers it."
+schema = "schemas/json-schema/backup/desired-backup-policy.v1.schema.json"
+sha256 = "66faad5ac7d8276ca9577eeba15a55d0c078df20f0d4f4a24428740e3d921a8f"
+reason = "The four new definitions are used only by the new optional members source and user_ids. Vault, the one consumer, drops an unknown member of an entry, so it reads both before GitHub sends them."
+
+[[accepted]]
+schema = "schemas/json-schema/commands/vault-backup-policy-apply-requested.v1.schema.json"
+sha256 = "156bd0cc6576dc0e5f1b287d5b93e42a80388e4811dfc1b027fe8e2049f9c822"
+reason = "The four new definitions are used only by the new optional members source and user_ids. Vault, the one consumer, drops an unknown member of an entry, so it reads both before GitHub sends them."

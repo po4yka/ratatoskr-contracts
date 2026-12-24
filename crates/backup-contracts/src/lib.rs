@@ -6,8 +6,11 @@
 //! # What is on the wire
 //!
 //! - [`DesiredBackupPolicy`] — the versioned policy document: a monotonic `policy_version`,
-//!   per-repository entries carrying a repository reference, a mirror cadence class, priority
-//!   and size hints, and explicit exclusions.
+//!   per-repository entries carrying a repository reference, the current GitHub name, the users who
+//!   have the repository in their catalog, a mirror cadence class, priority and size hints, and
+//!   explicit exclusions.
+//! - [`GitHubRepositorySource`] — the owner and the name of a repository on github.com, never a
+//!   URL.
 //! - [`VaultBackupPolicyApplyRequested`] — payload of `vault.backup_policy.apply_requested.v1`:
 //!   the command that carries one policy version from GitHub to Vault.
 //! - [`PolicyAcknowledged`] — payload of `vault.backup_policy.acknowledged.v1`: an accepted or
@@ -23,8 +26,11 @@
 //! # What is deliberately absent
 //!
 //! No retention or tombstone vocabulary, no scheduler mechanics, no concrete cadence intervals,
-//! no ownership or tenant fields: a policy names repositories, not people. The publication
-//! transport is the services' choice and is not modeled here.
+//! no clone URL and no credential. The publication transport is the services' choice and is not
+//! modeled here.
+//!
+//! A policy has no tenant, because it covers the catalogs of all users. The `user_ids` of an entry
+//! only say who may see its mirror. They do not say who owns the repository on GitHub.
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
@@ -32,6 +38,7 @@ mod commands;
 mod error;
 mod events;
 mod policy;
+mod source;
 
 pub use crate::commands::VaultBackupPolicyApplyRequested;
 pub use crate::error::BackupContractError;
@@ -43,3 +50,4 @@ pub use crate::policy::{
     ExclusionExpression, MirrorCadence, RepositoryBackupEntry, apply_exclusions,
     entries_absent_from_catalog, uncovered_catalog_repositories, validate_policy_succession,
 };
+pub use crate::source::{GitHubOwnerLogin, GitHubRepositoryName, GitHubRepositorySource};

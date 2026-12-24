@@ -2,7 +2,7 @@
   "$id": "urn:ratatoskr:contracts:backup:v1:DesiredBackupPolicy",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "DesiredBackupPolicy",
-  "description": "The versioned policy document GitHub publishes: which repositories must be preserved and at\nwhat depth.\n\nNamed `DesiredBackupPolicy`, not `BackupPolicy`, because it states intent, not achieved\nstate: Vault answers each version through [`PolicyAcknowledged`]\n(`crate::PolicyAcknowledged`). Successive documents for the same estate carry strictly\nincreasing `policy_version` values; succession itself is checked by\n[`validate_policy_succession`], because one document cannot know its predecessor.\n\n`Deserialize` is hand-written because two invariants are cross-field: the version floor and\nper-document uniqueness of repository references. It parses a private mirror struct and then\nchecks. A field added to the public struct and not to the mirror would be silently dropped;\nthe committed full-policy fixture round-trips through `cargo contracts check`, which fails\nthe moment that happens.",
+  "description": "The versioned policy document GitHub publishes: which repositories must be preserved and at\nwhat depth.\n\nNamed `DesiredBackupPolicy`, not `BackupPolicy`, because it states intent, not achieved\nstate: Vault answers each version through [`PolicyAcknowledged`]\n(`crate::PolicyAcknowledged`). Successive documents for the same estate carry strictly\nincreasing `policy_version` values; succession itself is checked by\n[`validate_policy_succession`], because one document cannot know its predecessor.\n\n`Deserialize` is hand-written because three invariants need a check after the parse: the\nversion floor, per-document uniqueness of repository references and the order of `user_ids`. It\nparses a private mirror struct and then checks. A field added to the public struct and not to\nthe mirror would be silently dropped; the committed full-policy fixture round-trips through\n`cargo contracts check`, which fails the moment that happens.",
   "type": "object",
   "properties": {
     "policy_version": {
@@ -41,7 +41,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:1bd1819d2739eeeeb86d755e114618e13d4b7a3d936a9b7d07dca181d62cc8c1",
+    "source_digest": "sha256:b99aeb5b083f4fd1d293c2aeec0b48d2dbc775857ad8a5fa4a5765bcd6cebe9c",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -121,6 +121,45 @@
       "maxLength": 256,
       "minLength": 1
     },
+    "GitHubOwnerLogin": {
+      "title": "GitHubOwnerLogin",
+      "description": "Login of the GitHub user or organization that owns a repository. Letters, digits, `_` and\n`-`, and the first character is a letter or a digit.",
+      "type": "string",
+      "examples": [
+        "example-owner"
+      ],
+      "maxLength": 39,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,38}$"
+    },
+    "GitHubRepositoryName": {
+      "title": "GitHubRepositoryName",
+      "description": "Name of a GitHub repository without its owner. Letters, digits, `.`, `_` and `-`, and never\n`.` or `..`.",
+      "type": "string",
+      "examples": [
+        "repository",
+        ".github"
+      ],
+      "maxLength": 100,
+      "pattern": "^(?:[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}|\\.[A-Za-z0-9_-][A-Za-z0-9._-]{0,98}|\\.\\.[A-Za-z0-9._-]{1,98})$"
+    },
+    "GitHubRepositorySource": {
+      "description": "The current name of a repository on github.com.\n\nIt is not an identity: a repository can be renamed, and another one can take its old name. It is\nno URL on purpose. The consumer builds `https://github.com/<owner>/<name>.git` itself, so a\nmessage cannot point Git at another host.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Name of the repository without its owner. Required.",
+          "$ref": "#/$defs/GitHubRepositoryName"
+        },
+        "owner": {
+          "description": "Login of the user or organization that owns the repository. Required.",
+          "$ref": "#/$defs/GitHubOwnerLogin"
+        }
+      },
+      "required": [
+        "name",
+        "owner"
+      ]
+    },
     "MirrorCadence": {
       "description": "How often a repository's mirror is refreshed.\n\n**Closed on purpose.** The class decides backup frequency, so an unrecognized value must stop\nprocessing instead of being read as some default cadence. Coarse classes only: mapping a\nclass onto concrete intervals is Vault-scheduler territory, not wire grammar. Adding a\nvariant later is an additive, non-breaking expansion.",
       "oneOf": [
@@ -183,6 +222,25 @@
           ],
           "format": "uint64",
           "minimum": 0
+        },
+        "source": {
+          "description": "The current name of the repository on github.com, observed by the producer. Omitted when the\nproducer does not know it; the consumer then clones nothing and says so.\n\nThe identity stays `repository_ref`. A new name with the same reference is a rename, and the\nconsumer keeps the mirror.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GitHubRepositorySource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "user_ids": {
+          "description": "The users in whose catalog the repository is, as bare UUIDs in ascending order without\nrepetition. Omitted when unknown, and an empty list means the same.\n\nOnly these users may see the mirror. When they are unknown, no user may.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/UserId"
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -190,6 +248,16 @@
         "priority_hint",
         "repository_ref"
       ]
+    },
+    "UserId": {
+      "title": "UserId",
+      "description": "Identity of a Ratatoskr end user. Bare canonical lowercase hyphenated UUID; not namespaced.",
+      "type": "string",
+      "format": "uuid",
+      "examples": [
+        "018f0000-0000-7000-8000-000000000001"
+      ],
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
     "WireTimestamp": {
       "title": "WireTimestamp",

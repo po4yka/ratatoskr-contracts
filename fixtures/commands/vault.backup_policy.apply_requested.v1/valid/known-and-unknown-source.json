@@ -1,0 +1,27 @@
+{
+  "policy": {
+    "policy_version": 4,
+    "producing_service": "ratatoskr-github",
+    "produced_at": "2026-12-24T09:00:00Z",
+    "repositories": [
+      {
+        "repository_ref": "repository:018f0000-0000-7000-8000-000000000501",
+        "source": {
+          "owner": "example-owner",
+          "name": ".github"
+        },
+        "user_ids": [
+          "018f0000-0000-7000-8000-000000000005",
+          "018f0000-0000-7000-8000-000000000006"
+        ],
+        "mirror_cadence": "daily",
+        "priority_hint": "standard"
+      },
+      {
+        "repository_ref": "repository:018f0000-0000-7000-8000-000000000502",
+        "mirror_cadence": "daily",
+        "priority_hint": "standard"
+      }
+    ]
+  }
+}

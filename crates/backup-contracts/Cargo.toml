@@ -12,6 +12,7 @@ ratatoskr-identifiers.workspace = true
 # Needed for `impl EventPayload for PolicyAcknowledged`; the orphan rule leaves
 # this crate as the only legal home for that impl.
 ratatoskr-event-envelope.workspace = true
+regex.workspace      = true
 serde.workspace      = true
 serde_json.workspace = true
 schemars.workspace   = true

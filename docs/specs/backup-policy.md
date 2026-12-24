@@ -10,10 +10,32 @@ How GitHub tells Vault which repositories to keep and how, and how Vault answers
   such as `...:00.000Z` is refused by the Rust type.
 - Each entry has `repository_ref` (`repository:<uuid>`), a cadence, a priority hint, an optional size hint in bytes
   and its exclusions. No repository appears twice.
+- An entry may have `source`, the current name of the repository on github.com, and `user_ids`, see below.
 - Cadence is `eager`, `daily` or `weekly`. Priority is `critical`, `standard` or `bulk`. Any other value is refused
   by the schema and by the Rust type.
 - An exclusion has the scope `refs_matching` or `paths_matching` and an expression: not empty, at most 256 bytes, no
   control character.
+
+### The source
+
+`source` is `{ "owner": "...", "name": "..." }`.
+
+- `owner` has 1 to 39 characters: letters, digits, `_` and `-`, and it starts with a letter or a digit. `name` has 1 to
+  100 characters: letters, digits, `.`, `_` and `-`, and it is never `.` or `..`. Anything else is refused by both
+  layers.
+- The policy has no URL. The consumer builds `https://github.com/<owner>/<name>.git` itself, so a message cannot point
+  Git at another host.
+- Absent means that the producer does not know the name. The consumer then clones nothing and says so.
+- The identity stays `repository_ref`. A new name with the same reference is a rename, and the mirror is kept.
+
+### The users
+
+`user_ids` holds the users in whose catalog the repository is: bare UUIDs in ascending order without repetition.
+
+- Only these users may see the mirror. An empty or absent list means that the users are unknown, and then no user sees
+  it. The producer leaves an empty list out.
+- The Rust type refuses a repeated or unsorted list.
+- The number of entries and of users is not limited by the contract. The message must fit the limit of the broker.
 
 ## The acknowledgement
 
@@ -38,7 +60,8 @@ Vault answers a policy version with one `vault.backup_policy.acknowledged.v1` ev
 
 ## Schema and Rust type
 
-The JSON Schema is a lower bound. It accepts a zero version, a duplicated repository and a control character in an
-expression; the Rust type refuses them.
+The JSON Schema is a lower bound. It accepts a zero version, a duplicated repository, users out of order and a
+control character in an expression; the Rust type refuses them.
 
-Tests: `crates/backup-contracts/tests/policy.rs`, `crates/backup-contracts/tests/events.rs`.
+Tests: `crates/backup-contracts/tests/policy.rs`, `crates/backup-contracts/tests/events.rs`,
+`crates/backup-contracts/tests/commands.rs`.

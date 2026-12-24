@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:1dfa1373cd2e77b032d5d8608a7ec43f2014771d283ec9d9e958dfc4da13111e
+ * source_digest: sha256:2c71b75658cc6dd490edf54f96ec3d62ba71dd67067e00a7bb56f0ef961dada0
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -74,11 +74,11 @@ export type BackupPriorityHint = "critical" | "standard" | "bulk";
  * increasing `policy_version` values; succession itself is checked by
  * [`validate_policy_succession`], because one document cannot know its predecessor.
  *
- * `Deserialize` is hand-written because two invariants are cross-field: the version floor and
- * per-document uniqueness of repository references. It parses a private mirror struct and then
- * checks. A field added to the public struct and not to the mirror would be silently dropped;
- * the committed full-policy fixture round-trips through `cargo contracts check`, which fails
- * the moment that happens.
+ * `Deserialize` is hand-written because three invariants need a check after the parse: the
+ * version floor, per-document uniqueness of repository references and the order of `user_ids`. It
+ * parses a private mirror struct and then checks. A field added to the public struct and not to
+ * the mirror would be silently dropped; the committed full-policy fixture round-trips through
+ * `cargo contracts check`, which fails the moment that happens.
  */
 export interface DesiredBackupPolicy {
  /**
@@ -115,6 +115,36 @@ export type EntityRef = string;
  * One exclusion expression: carrier-safe opaque text whose interpretation - refname globs or path patterns - follows the enclosing exclusion's scope. Non-empty and at most 256 UTF-8 bytes; the ban on C0 control characters and DEL is enforced by the Rust type and is narrower than this schema.
  */
 export type ExclusionExpression = string;
+
+/**
+ * Login of the GitHub user or organization that owns a repository. Letters, digits, `_` and
+ * `-`, and the first character is a letter or a digit.
+ */
+export type GitHubOwnerLogin = string;
+
+/**
+ * Name of a GitHub repository without its owner. Letters, digits, `.`, `_` and `-`, and never
+ * `.` or `..`.
+ */
+export type GitHubRepositoryName = string;
+
+/**
+ * The current name of a repository on github.com.
+ *
+ * It is not an identity: a repository can be renamed, and another one can take its old name. It is
+ * no URL on purpose. The consumer builds `https://github.com/<owner>/<name>.git` itself, so a
+ * message cannot point Git at another host.
+ */
+export interface GitHubRepositorySource {
+ /**
+  * Name of the repository without its owner. Required.
+  */
+ name: GitHubRepositoryName;
+ /**
+  * Login of the user or organization that owns the repository. Required.
+  */
+ owner: GitHubOwnerLogin;
+}
 
 /**
  * How often a repository's mirror is refreshed.
@@ -165,7 +195,29 @@ export interface RepositoryBackupEntry {
   * Format: uint64.
   */
  size_hint_bytes?: number | null;
+ /**
+  * The current name of the repository on github.com, observed by the producer. Omitted when the
+  * producer does not know it; the consumer then clones nothing and says so.
+  *
+  * The identity stays `repository_ref`. A new name with the same reference is a rename, and the
+  * consumer keeps the mirror.
+  */
+ source?: GitHubRepositorySource | null;
+ /**
+  * The users in whose catalog the repository is, as bare UUIDs in ascending order without
+  * repetition. Omitted when unknown, and an empty list means the same.
+  *
+  * Only these users may see the mirror. When they are unknown, no user may.
+  */
+ user_ids?: UserId[];
 }
+
+/**
+ * Identity of a Ratatoskr end user. Bare canonical lowercase hyphenated UUID; not namespaced.
+ *
+ * Format: uuid.
+ */
+export type UserId = string;
 
 /**
  * An instant on the wire: RFC 3339 in UTC with the literal `Z` designator. Exactly one spelling is accepted per instant — an input that does not re-render to itself is rejected. The field holding it declares the clock authority.

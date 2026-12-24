@@ -547,6 +547,31 @@ rejected_by    = ["serde"]
 error_contains = 'in more than one entry'
 reason         = "Two entries naming one repository contradict the document about what that repository's depth is, and no draft 2020-12 keyword expresses uniqueness across array members - so only the Rust type rejects it."
 
+["backup/desired-backup-policy/invalid/source-name-with-slash.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'GitHubRepositoryName'
+reason         = "The consumer puts the name into a clone URL. A slash would add a path segment and name another repository."
+
+["backup/desired-backup-policy/invalid/source-name-dot-dot.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'GitHubRepositoryName'
+reason         = "A URL parser resolves `..`, so the clone URL would leave the owner. GitHub has no repository with this name."
+
+["backup/desired-backup-policy/invalid/source-owner-leading-hyphen.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'GitHubOwnerLogin'
+reason         = "No GitHub login starts with a hyphen, and a value that does can be read as an option of a command."
+
+["backup/desired-backup-policy/invalid/repeated-user.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'sorted without repetition'
+reason         = "The users are a set. One set has one spelling, so that a producer can compare two policies."
+
+["backup/desired-backup-policy/invalid/unsorted-users.json"]
+rejected_by    = ["serde"]
+error_contains = 'sorted without repetition'
+reason         = "The same set in another order is a second spelling. JSON Schema cannot express an order, so only the Rust type refuses it."
+
 ["backup/desired-backup-policy/invalid/unknown-mirror-cadence.json"]
 rejected_by    = ["json_schema", "serde"]
 error_contains = 'unknown variant `hourly`'

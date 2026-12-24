@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:f59a351042062f2da7adb8c3dfd38c34a3ae47cf4a0d5e238d48088904555664
+ * source_digest: sha256:8c515b82e5d4a90268b0b37545bcd89712253b0e8484ddf7fa21dae45aebf4a3
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -383,8 +383,17 @@ export interface SocialSourceSnapshot {
   */
  author?: SocialAuthor | null;
  /**
-  * Instant the producing service captured or last refreshed this record into the library.
-  * Observed: the producer's clock, not the provider's.
+  * Instant the source was saved, by the clock of the device or service where that happened.
+  * Observed, and never the provider's clock.
+  *
+  * For an explicit capture it is the time when the user saved the post: the clock of the browser
+  * for `browser_extension`, and the clock of Platform for `sent_link`. For a record that the
+  * producer read itself, such as a bookmark or an export, it is the producer's clock. An updated
+  * fact can carry the first time again or a later time of the producer.
+  *
+  * A reader may show it. It MUST NOT order facts by it or compare it with `removed_at`, because
+  * the clocks differ. The `event_id` of the envelope gives the order of the facts about one
+  * source: the producer mints it as a `UUIDv7` when it writes the fact.
   */
  captured_at: WireTimestamp;
  /**

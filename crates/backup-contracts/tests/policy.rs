@@ -12,9 +12,9 @@
 )]
 
 use ratatoskr_backup_contracts::{
-    BackupContractError, BackupPriorityHint, MirrorCadence, RepositoryBackupEntry,
-    apply_exclusions, entries_absent_from_catalog, uncovered_catalog_repositories,
-    validate_policy_succession,
+    BackupContractError, BackupPriorityHint, DesiredBackupPolicy, MirrorCadence,
+    RepositoryBackupEntry, apply_exclusions, entries_absent_from_catalog,
+    uncovered_catalog_repositories, validate_policy_succession,
 };
 use ratatoskr_identifiers::EntityRef;
 
@@ -28,6 +28,8 @@ fn repo_ref(tail: &str) -> EntityRef {
 fn entry(repository_ref: EntityRef) -> RepositoryBackupEntry {
     RepositoryBackupEntry {
         repository_ref,
+        source: None,
+        user_ids: Vec::new(),
         mirror_cadence: MirrorCadence::Daily,
         priority_hint: BackupPriorityHint::Standard,
         size_hint_bytes: None,
@@ -133,5 +135,100 @@ fn apply_exclusions_yields_a_subset_preserving_order() {
         kept,
         vec![&"refs/heads/main", &"refs/tags/v1"],
         "matched candidates drop; everything else keeps its order"
+    );
+}
+
+/// Decodes a policy whose one entry has `members` beside the required ones, and returns the entry
+/// as it is written again.
+fn decode_with(members: &serde_json::Value) -> Result<serde_json::Value, String> {
+    let mut entry = serde_json::json!({
+        "repository_ref": "repository:018f0000-0000-7000-8000-000000000501",
+        "mirror_cadence": "daily",
+        "priority_hint": "standard",
+    });
+    entry
+        .as_object_mut()
+        .expect("an object")
+        .extend(members.as_object().expect("an object").clone());
+    let policy: DesiredBackupPolicy = serde_json::from_value(serde_json::json!({
+        "policy_version": 1,
+        "producing_service": "ratatoskr-github",
+        "produced_at": "2026-12-24T09:00:00Z",
+        "repositories": [entry],
+    }))
+    .map_err(|error| error.to_string())?;
+    let written = serde_json::to_value(policy).expect("serializes");
+    Ok(written
+        .pointer("/repositories/0")
+        .expect("the entry")
+        .clone())
+}
+
+/// The name of the repository survives, and every spelling that is no GitHub name is refused, so
+/// that a consumer can put both parts into a URL and into a path.
+#[test]
+fn source_is_a_github_name_and_nothing_else() {
+    let decode = |owner: &str, name: &str| {
+        decode_with(&serde_json::json!({ "source": { "owner": owner, "name": name } }))
+    };
+    let owner_39 = "o".repeat(39);
+    let name_100 = "n".repeat(100);
+    for (owner, name) in [
+        ("example-owner", "repository"),
+        ("9lives_corp", ".github"),
+        ("a", "..."),
+        ("a", "..a"),
+        ("a", "-_.x"),
+        ("a", "_"),
+        (owner_39.as_str(), name_100.as_str()),
+    ] {
+        let entry = decode(owner, name).expect("a GitHub name");
+        assert_eq!(
+            entry.get("source"),
+            Some(&serde_json::json!({ "owner": owner, "name": name }))
+        );
+    }
+
+    let owner_40 = "o".repeat(40);
+    let name_101 = "n".repeat(101);
+    for owner in [
+        "", "-example", "_example", ".", "a.b", "a/b", "a@b", "a:b", "é", "a\n", &owner_40,
+    ] {
+        assert!(decode(owner, "repository").is_err(), "owner {owner:?}");
+    }
+    for name in [
+        "", ".", "..", "a/b", "a\\b", "a?b", "a#b", "a%2fb", "a b", "a\n", "é", &name_101,
+    ] {
+        assert!(decode("example", name).is_err(), "name {name:?}");
+    }
+    assert!(decode_with(&serde_json::json!({ "source": { "owner": "example" } })).is_err());
+}
+
+/// The users are a set with one spelling, and unknown is written by leaving the member out.
+#[test]
+fn users_are_sorted_without_repetition() {
+    let first = "018f0000-0000-7000-8000-000000000005";
+    let second = "018f0000-0000-7000-8000-000000000006";
+    let decode = |users: &[&str]| decode_with(&serde_json::json!({ "user_ids": users }));
+
+    let entry = decode(&[first, second]).expect("a sorted list");
+    assert_eq!(
+        entry.get("user_ids"),
+        Some(&serde_json::json!([first, second]))
+    );
+    for users in [&[first, first][..], &[second, first][..]] {
+        let error = decode(users).expect_err("not a sorted set");
+        assert!(error.contains("sorted without repetition"), "{error}");
+    }
+    assert!(
+        decode(&["user:018f0000-0000-7000-8000-000000000005"]).is_err(),
+        "the member holds bare ids, not references"
+    );
+
+    let unknown = decode(&[]).expect("an empty list decodes");
+    assert_eq!(unknown.get("user_ids"), None);
+    assert_eq!(
+        decode_with(&serde_json::json!({})).expect("both members are optional"),
+        unknown
     );
 }

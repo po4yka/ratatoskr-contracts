@@ -91,8 +91,17 @@ pub struct SocialSourceSnapshot {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub published_at: Option<WireTimestamp>,
 
-    /// Instant the producing service captured or last refreshed this record into the library.
-    /// Observed: the producer's clock, not the provider's.
+    /// Instant the source was saved, by the clock of the device or service where that happened.
+    /// Observed, and never the provider's clock.
+    ///
+    /// For an explicit capture it is the time when the user saved the post: the clock of the browser
+    /// for `browser_extension`, and the clock of Platform for `sent_link`. For a record that the
+    /// producer read itself, such as a bookmark or an export, it is the producer's clock. An updated
+    /// fact can carry the first time again or a later time of the producer.
+    ///
+    /// A reader may show it. It MUST NOT order facts by it or compare it with `removed_at`, because
+    /// the clocks differ. The `event_id` of the envelope gives the order of the facts about one
+    /// source: the producer mints it as a `UUIDv7` when it writes the fact.
     pub captured_at: WireTimestamp,
 
     /// Normalized text of the post, with line breaks preserved. Absent for media-only posts

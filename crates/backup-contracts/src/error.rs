@@ -30,6 +30,13 @@ pub enum BackupContractError {
         /// The duplicated repository reference.
         repository_ref: String,
     },
+    /// The users of one entry were out of order or repeated, so one set of users would have more
+    /// than one spelling.
+    #[error("user_ids of repository {repository_ref} must be sorted without repetition")]
+    UsersNotSortedSet {
+        /// The repository of the entry.
+        repository_ref: String,
+    },
     /// An exclusion expression was the empty string, which matches nothing and only obscures
     /// the entry's intent.
     #[error("exclusion expression must not be empty")]

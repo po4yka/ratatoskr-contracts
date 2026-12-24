@@ -33,7 +33,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:ed69832dafa9163afefc3ad7a98e41e35b398b7db5ca7c68be96565f2ac8c1b0",
+    "source_digest": "sha256:eb2150d109fa3cd3e05f2df4733471a91563dee73dc7867cd8434174d5eddcff",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -485,7 +485,7 @@
           ]
         },
         "captured_at": {
-          "description": "Instant the producing service captured or last refreshed this record into the library.\nObserved: the producer's clock, not the provider's.",
+          "description": "Instant the source was saved, by the clock of the device or service where that happened.\nObserved, and never the provider's clock.\n\nFor an explicit capture it is the time when the user saved the post: the clock of the browser\nfor `browser_extension`, and the clock of Platform for `sent_link`. For a record that the\nproducer read itself, such as a bookmark or an export, it is the producer's clock. An updated\nfact can carry the first time again or a later time of the producer.\n\nA reader may show it. It MUST NOT order facts by it or compare it with `removed_at`, because\nthe clocks differ. The `event_id` of the envelope gives the order of the facts about one\nsource: the producer mints it as a `UUIDv7` when it writes the fact.",
           "$ref": "#/$defs/WireTimestamp"
         },
         "checkpoint": {
