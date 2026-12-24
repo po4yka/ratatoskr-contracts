@@ -61,6 +61,7 @@ schemas/
 
 fixtures/                   (now)
 compat/api/                 (now: frozen public-API baselines)
+compat/accepted-breaks.toml (now: schema breaks that a reviewer accepted)
 generated/typescript/       (now)
 tools/                      (now: contractsc)
 ```

@@ -1,5 +1,5 @@
-# Milestone-9 assurance beyond the documented gate: the public-API compatibility check against
-# the frozen baselines under compat/api/, the proof that regeneration reproduces the committed
+# Milestone-9 assurance beyond the documented gate: the classified difference of every schema, the
+# public-API compatibility check against the frozen baselines under compat/api/, the proof that regeneration reproduces the committed
 # bytes end to end, and the packaged TypeScript artifact consumers trial before milestone 10.
 #
 # These are deliberately NOT steps of the gate. The gate list in DEVELOPMENT.md and the `- run:`
@@ -39,6 +39,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The schema comparison below needs the first parent.
+          fetch-depth: 2
 
       - name: Show the pinned toolchain
         run: rustup show           # rust-toolchain.toml is the only supported toolchain
@@ -46,6 +48,16 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - run: cargo fetch --locked
+
+      # The first parent is the tip of the base branch in both cases: a pull request is checked out as
+      # its merge commit, and `main` receives one commit for each pull request. The classifier fails
+      # on a breaking change that compat/accepted-breaks.toml does not accept.
+      - name: Classify every schema change against the base
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base"
+          git archive HEAD^1 schemas | tar -x -C "$RUNNER_TEMP/base"
+          cargo contracts compat-tree "$RUNNER_TEMP/base"
 
       # cargo-public-api builds rustdoc JSON, which needs a nightly compiler, and it never
       # installs one itself. Run it with this named toolchain rather than a floating `nightly`

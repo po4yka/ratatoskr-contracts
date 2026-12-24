@@ -20,6 +20,7 @@
 pub mod api;
 pub mod check;
 pub mod compat;
+pub mod compat_tree;
 pub mod fixtures;
 pub mod lint;
 pub mod metadata;
