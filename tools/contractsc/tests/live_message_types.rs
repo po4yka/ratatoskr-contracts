@@ -167,12 +167,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
     (
         "platform.operation_reported",
         Side::Producer,
-        "ratatoskr-github",
-        "the service does not report the operations of github.sync yet",
-    ),
-    (
-        "platform.operation_reported",
-        Side::Producer,
         "ratatoskr-knowledge",
         "Extractor still ends a capture itself, and Knowledge does not report the analysis yet",
     ),
@@ -211,12 +205,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         Side::Consumer,
         "ratatoskr-claude",
         "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
-    ),
-    (
-        "github.sync_requested",
-        Side::Consumer,
-        "ratatoskr-github",
-        "the scheduler publishes the command and the service only parses it in tests, so a scheduled sync has no effect",
     ),
 ];
 
@@ -285,7 +273,7 @@ const ROWS: &[Row] = &[
         "github.sync.requested.v1",
         Kind::Command,
         &["ratatoskr-platform"],
-        &[],
+        &["ratatoskr-github"],
     ),
     // Registered before XR-021 and stated by S01.
     (
@@ -444,6 +432,7 @@ const ROWS: &[Row] = &[
         Kind::Event,
         &[
             "ratatoskr-extractor",
+            "ratatoskr-github",
             "ratatoskr-x",
             "ratatoskr-instagram",
             "ratatoskr-threads",

@@ -15,8 +15,4 @@
   one with the `account` member of older schedule rows.
 - Delivery is at least once.
 
-Planned: Platform still writes this command with its older envelope, which `CommandEnvelope` refuses, and
-`ratatoskr-github` does not read the subject. The test of the [unwired audiences](unwired-audiences.md) lists it with that
-reason.
-
 Tests: `crates/github-contracts/tests/sync_requested.rs`, `tools/contractsc/tests/live_message_types.rs`.

@@ -24,8 +24,10 @@ and the comparison of the services.
 - Before the first connection to the bus, each attempt fails at once and the message stays pending. No message is judged by its size, because
   only the broker knows its limit. These attempts count for the delay, for readiness and for `max_attempts`.
 - A message larger than `max_payload` minus 1 KiB is undeliverable at once, with the class `payload_too_large`. It does not block the
-  strict order and does not affect readiness. The relay logs it as a warning, and `Outbox::stats` counts the undeliverable messages. Nothing
-  else shows them, so a service should export this count.
+  strict order.
+- An undeliverable message is lost work that only a person can repair. The relay logs it as an error when it gives it up, and a failed attempt
+  as a warning. Readiness does not change, because a restart repairs nothing.
+- Each service exports the count of undeliverable messages from `Outbox::stats` as a metric. The crate names no metric.
 - Delivery is at least once. If the process dies between the acknowledgement and the update, the message goes out again, and JetStream drops
   it only within its duplicate window.
 - `Outbox::delete_published` removes old rows. The service decides when.

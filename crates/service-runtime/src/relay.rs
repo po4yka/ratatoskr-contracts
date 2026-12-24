@@ -257,14 +257,14 @@ impl<P: Publisher> Relay<P> {
                 delay: self.settings.retry.delay(failures),
             },
         };
-        tracing::warn!(
-            message_id = %message.message_id,
-            subject = %message.subject,
-            failures,
-            undeliverable = matches!(end, AttemptEnd::Undeliverable { .. }),
-            error = %describe(&error),
-            "a message was not published"
-        );
+        let (message_id, subject) = (&message.message_id, &message.subject);
+        let error = describe(&error);
+        if let AttemptEnd::Undeliverable { class } = end {
+            // Lost work that only a person can repair.
+            tracing::error!(%message_id, %subject, failures, class, %error, "a message is undeliverable");
+        } else {
+            tracing::warn!(%message_id, %subject, failures, %error, "a message was not published");
+        }
         end
     }
 
