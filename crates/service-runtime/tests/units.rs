@@ -14,7 +14,8 @@ use std::time::Duration;
 
 use ratatoskr_identifiers::OperationId;
 use ratatoskr_service_runtime::{
-    Backoff, CancelRegistry, ComponentState, DrainError, Readiness, SchemaName, Supervisor,
+    Backoff, CancelRegistry, ComponentState, DrainError, Readiness, RelayOrder, RelaySettings,
+    SchemaName, Supervisor,
 };
 use tokio::time::Instant;
 use tokio_util::sync::CancellationToken;
@@ -49,6 +50,14 @@ fn a_delay_doubles_up_to_its_cap() {
         .map(|failures| delay.delay(failures).as_secs())
         .to_vec();
     assert_eq!(seconds, [1, 1, 2, 4, 16, 30, 30, 30]);
+}
+
+#[test]
+fn a_strict_relay_holds_its_queue_back_for_at_most_30_seconds() {
+    let settings = RelaySettings::strict();
+    assert_eq!(settings.order, RelayOrder::Strict);
+    assert_eq!(settings.retry.delay(1), Duration::from_secs(2));
+    assert_eq!(settings.retry.delay(5000), Duration::from_secs(30));
 }
 
 #[test]

@@ -133,6 +133,22 @@ impl Default for RelaySettings {
     }
 }
 
+impl RelaySettings {
+    /// The settings for [`RelayOrder::Strict`]: the wait after a failed attempt stops at 30 seconds,
+    /// because every later message waits too.
+    ///
+    /// The default waits longer. In [`RelayOrder::Independent`] each message that the bus does not
+    /// answer takes seconds of a pass, so frequent retries of a few would hold up all the others.
+    #[must_use]
+    pub fn strict() -> Self {
+        Self {
+            order: RelayOrder::Strict,
+            retry: Backoff::new(Duration::from_secs(2), Duration::from_secs(30)),
+            ..Self::default()
+        }
+    }
+}
+
 /// What one pass did.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 #[non_exhaustive]

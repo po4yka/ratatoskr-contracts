@@ -68,12 +68,15 @@ pub(crate) async fn proxy(listener: TcpListener) {
     }
 }
 
-/// A client that retries its first connection, and the free port on which a test starts the broker
-/// later with [`proxy`].
-pub(crate) async fn client_before_its_broker() -> (async_nats::Client, SocketAddr) {
+/// A free port on which nothing listens. A test starts the broker there later with [`proxy`].
+pub(crate) async fn closed_port() -> SocketAddr {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let address = listener.local_addr().unwrap();
-    drop(listener);
+    listener.local_addr().unwrap()
+}
+
+/// A client that retries its first connection, and the port of its broker.
+pub(crate) async fn client_before_its_broker() -> (async_nats::Client, SocketAddr) {
+    let address = closed_port().await;
     let client = async_nats::ConnectOptions::new()
         .retry_on_initial_connect()
         .connect(address.to_string())

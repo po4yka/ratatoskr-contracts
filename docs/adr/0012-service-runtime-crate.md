@@ -67,7 +67,7 @@ The owner decided on 2026-12-24 that the machinery is written once (program "Clo
 | Work longer than the acknowledgement wait | Progress acknowledgements (Knowledge recap); redelivery (the others) | Progress acknowledgements | |
 | Check of the durable | All fields, or the wait left out (X, Instagram and threads captures) | Filters, policy, wait and delivery limit | The names, as literals that the workspace harness reads |
 | Stopped consumer | Restart after 1 or 30 s; exit; retry only before the first start (ChatGPT, Claude) | Restart from 1 s up to 30 s | |
-| Lost connection | Exit at once (GitHub, vault); 5 s of grace (threads); left to the client | Noticed within 1 s, then as a stopped consumer | Opening the connection, with its nkey and inbox prefix |
+| Lost connection | Exit at once (GitHub, vault); 5 s of grace (threads); left to the client | Noticed within 1 s, then as a stopped consumer | Opening the connection, with its nkey and inbox prefix. `connect_when_up` only repeats it |
 | Relay health | 3 attempts or 300 s (extractor, GitHub, vault, X, Instagram); last pass (ChatGPT, Claude); none (notes, sites, threads) | 3 attempts, or a failure and 300 s, of the oldest message. Later messages that go out do not clear it | |
 | Readiness route | `/ready` or `/health/ready`, with several bodies | The state | The route and the body |
 | Shutdown | Token, watch channel, oneshot or abort; 5 to 25 s, or no limit | Token and a drain deadline | The order of HTTP and bus |
