@@ -160,7 +160,9 @@ impl Outbox {
         })
     }
 
-    /// Deletes messages that were published more than `age` ago and returns how many.
+    /// Deletes up to `limit` messages that were published more than `age` ago, and returns how many.
+    ///
+    /// The relay does this by itself, unless [`RelaySettings::keep_published`] is `None`.
     ///
     /// # Errors
     ///
@@ -169,13 +171,20 @@ impl Outbox {
         &self,
         connection: &mut PgConnection,
         age: Duration,
+        limit: u32,
     ) -> Result<u64, sqlx::Error> {
+        // Only a materialized query is certain to run once and so to keep the limit.
         let deleted = self
             .statement(
-                "delete from {schema}.outbox
-                  where published_at < clock_timestamp() - $1 * interval '1 millisecond'",
+                "with old as materialized (
+                     select message_id from {schema}.outbox
+                      where published_at < clock_timestamp() - $1 * interval '1 millisecond'
+                      limit $2 for update skip locked)
+                 delete from {schema}.outbox as gone using old
+                  where gone.message_id = old.message_id",
             )
             .bind(milliseconds(age))
+            .bind(i64::from(limit))
             .execute(connection)
             .await?;
         Ok(deleted.rows_affected())

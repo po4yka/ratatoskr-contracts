@@ -485,7 +485,7 @@ async fn old_published_messages_can_be_deleted() {
     .await;
     let mut connection = pool.acquire().await.unwrap();
     let deleted = Outbox::new(schema())
-        .delete_published(&mut connection, Duration::from_mins(90))
+        .delete_published(&mut connection, Duration::from_mins(90), 10)
         .await
         .unwrap();
     assert_eq!(deleted, 1);

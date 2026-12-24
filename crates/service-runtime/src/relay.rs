@@ -9,6 +9,7 @@ use tokio::time::Instant;
 use tokio_util::sync::CancellationToken;
 
 use crate::backoff::Backoff;
+use crate::cleanup::Cleanup;
 use crate::error_text::describe;
 use crate::outbox::{AttemptEnd, Claimed, Outbox, RelayOrder};
 use crate::supervisor::{Attempt, BoxError};
@@ -24,6 +25,9 @@ const STUCK_ATTEMPTS: i32 = 3;
 
 /// Age of a failed oldest message above which the relay is not ready.
 const STUCK_AGE_SECONDS: i64 = 300;
+
+/// Old rows that one turn deletes. A payload can have several megabytes.
+const CLEANUP_BATCH: u32 = 100;
 
 /// Why a message was not published.
 #[derive(Debug, thiserror::Error)]
@@ -118,6 +122,16 @@ pub struct RelaySettings {
     /// Failed attempts after which a message becomes undeliverable. The default is `None`: a
     /// message that can be published later is never given up.
     pub max_attempts: Option<u32>,
+    /// How long a published message stays in the table. The default is 7 days, for which the
+    /// streams keep a message.
+    ///
+    /// A shorter time is safe only when each message has a random identity. When the identity comes
+    /// from the message that caused it, the row is what stops a redelivery of the cause from
+    /// publishing again.
+    ///
+    /// `None` keeps every row, for a service that sends a published message again or refers to
+    /// its row. That service calls [`Outbox::delete_published`] itself.
+    pub keep_published: Option<Duration>,
 }
 
 impl Default for RelaySettings {
@@ -129,6 +143,7 @@ impl Default for RelaySettings {
             lease: Duration::from_secs(30),
             retry: Backoff::new(Duration::from_secs(2), Duration::from_secs(300)),
             max_attempts: None,
+            keep_published: Some(Duration::from_hours(7 * 24)),
         }
     }
 }
@@ -278,9 +293,28 @@ impl<P: Publisher> Relay<P> {
         }))
     }
 
+    /// Deletes a batch of old published messages when that is due.
+    async fn clean_up(&self, cleanup: &mut Cleanup) {
+        let Some(age) = self.settings.keep_published else {
+            return;
+        };
+        if !cleanup.take_turn() {
+            return;
+        }
+        let deleted = async {
+            let mut connection = self.pool.acquire().await?;
+            self.outbox
+                .delete_published(&mut connection, age, CLEANUP_BATCH)
+                .await
+        }
+        .await;
+        cleanup.turn_ended("outbox", CLEANUP_BATCH, deleted);
+    }
+
     /// Publishes until the shutdown. A database error ends the attempt.
     pub(crate) async fn run(&self, attempt: Attempt) -> Result<(), BoxError> {
         let mut was_stuck = false;
+        let mut cleanup = Cleanup::default();
         while !attempt.shutdown.is_cancelled() {
             let report = self.pass(&attempt.shutdown).await?;
             let stuck = self.is_stuck().await?;
@@ -293,6 +327,7 @@ impl<P: Publisher> Relay<P> {
                 tracing::error!("the outbox is stuck; readiness is withdrawn");
             }
             was_stuck = stuck;
+            self.clean_up(&mut cleanup).await;
             if report.published > 0 && report.failed == 0 {
                 continue;
             }
