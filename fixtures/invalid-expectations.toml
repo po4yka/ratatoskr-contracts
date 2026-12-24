@@ -1366,3 +1366,27 @@ reason = "OBS-029: a write name must have no colon and no segment that ends in a
 rejected_by = ["json_schema", "serde"]
 error_contains = 'VaultPath "../outside.md" does not match'
 reason = "OBS-029: each stale path uses the existing relative vault path contract."
+
+# ---------------------------------------------------------------------------
+# platform.operation.cancel_requested
+# ---------------------------------------------------------------------------
+
+["commands/platform.operation.cancel_requested.v1/invalid/missing-tenant.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'missing field `tenant_id`'
+reason         = "The tenant is the owner of the operation. A service must not stop work without knowing for whom."
+
+["commands/platform.operation.cancel_requested.v1/invalid/payload-without-instant.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'missing field `requested_at`'
+reason         = "Platform always writes the instant of the request into the payload, and it is the only member there."
+
+["commands/platform.operation.cancel_requested.v1/invalid/idempotency-key-of-another-operation.json"]
+rejected_by    = ["serde"]
+error_contains = 'idempotency_key must equal operation_id'
+reason         = "The operation is the idempotency domain of a cancel; schema cannot compare two members."
+
+["commands/platform.operation.cancel_requested.v1/invalid/other-command-type.json"]
+rejected_by    = ["serde"]
+error_contains = 'expected command type `platform.operation.cancel_requested.v1`'
+reason         = "A message of another type on this subject must not stop an operation; the schema of a command type fixes only its grammar."

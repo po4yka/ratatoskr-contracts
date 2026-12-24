@@ -17,6 +17,8 @@ impl core::clone::Clone for ratatoskr_operation_contracts::OperationResultRef
 impl core::clone::Clone for ratatoskr_operation_contracts::OperationSnapshot
 impl core::clone::Clone for ratatoskr_operation_contracts::OperationStage
 impl core::clone::Clone for ratatoskr_operation_contracts::OperationStatus
+impl core::clone::Clone for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::clone::Clone for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::clone::Clone for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::clone::Clone for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::clone::Clone for ratatoskr_operation_contracts::ProgressPercent
@@ -61,6 +63,8 @@ impl core::cmp::PartialEq for ratatoskr_operation_contracts::OperationResultRef
 impl core::cmp::PartialEq for ratatoskr_operation_contracts::OperationSnapshot
 impl core::cmp::PartialEq for ratatoskr_operation_contracts::OperationStage
 impl core::cmp::PartialEq for ratatoskr_operation_contracts::OperationStatus
+impl core::cmp::PartialEq for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::cmp::PartialEq for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::cmp::PartialEq for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::cmp::PartialEq for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::cmp::PartialEq for ratatoskr_operation_contracts::ProgressPercent
@@ -107,6 +111,8 @@ impl core::fmt::Debug for ratatoskr_operation_contracts::OperationResultRef
 impl core::fmt::Debug for ratatoskr_operation_contracts::OperationSnapshot
 impl core::fmt::Debug for ratatoskr_operation_contracts::OperationStage
 impl core::fmt::Debug for ratatoskr_operation_contracts::OperationStatus
+impl core::fmt::Debug for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::fmt::Debug for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::fmt::Debug for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::fmt::Debug for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::fmt::Debug for ratatoskr_operation_contracts::ProgressPercent
@@ -153,6 +159,8 @@ impl core::marker::Forget for ratatoskr_operation_contracts::OperationResultRef
 impl core::marker::Forget for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::Forget for ratatoskr_operation_contracts::OperationStage
 impl core::marker::Forget for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Forget for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::Forget for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::Forget for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::Forget for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::Forget for ratatoskr_operation_contracts::ProgressPercent
@@ -174,6 +182,8 @@ impl core::marker::Freeze for ratatoskr_operation_contracts::OperationResultRef
 impl core::marker::Freeze for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::Freeze for ratatoskr_operation_contracts::OperationStage
 impl core::marker::Freeze for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Freeze for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::Freeze for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::Freeze for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::Freeze for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::Freeze for ratatoskr_operation_contracts::ProgressPercent
@@ -195,6 +205,8 @@ impl core::marker::Move for ratatoskr_operation_contracts::OperationResultRef
 impl core::marker::Move for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::Move for ratatoskr_operation_contracts::OperationStage
 impl core::marker::Move for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Move for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::Move for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::Move for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::Move for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::Move for ratatoskr_operation_contracts::ProgressPercent
@@ -216,6 +228,8 @@ impl core::marker::Send for ratatoskr_operation_contracts::OperationResultRef
 impl core::marker::Send for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::Send for ratatoskr_operation_contracts::OperationStage
 impl core::marker::Send for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Send for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::Send for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::Send for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::Send for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::Send for ratatoskr_operation_contracts::ProgressPercent
@@ -237,6 +251,8 @@ impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::Operat
 impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::OperationStage
 impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::StructuralPartialEq for ratatoskr_operation_contracts::ProgressPercent
@@ -258,6 +274,8 @@ impl core::marker::Sync for ratatoskr_operation_contracts::OperationResultRef
 impl core::marker::Sync for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::Sync for ratatoskr_operation_contracts::OperationStage
 impl core::marker::Sync for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Sync for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::Sync for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::Sync for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::Sync for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::Sync for ratatoskr_operation_contracts::ProgressPercent
@@ -279,6 +297,8 @@ impl core::marker::Unpin for ratatoskr_operation_contracts::OperationResultRef
 impl core::marker::Unpin for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::Unpin for ratatoskr_operation_contracts::OperationStage
 impl core::marker::Unpin for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::Unpin for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::Unpin for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::Unpin for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::Unpin for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::Unpin for ratatoskr_operation_contracts::ProgressPercent
@@ -300,6 +320,8 @@ impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::OperationResul
 impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::OperationSnapshot
 impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::OperationStage
 impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::OperationStatus
+impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::marker::UnsafeUnpin for ratatoskr_operation_contracts::ProgressPercent
@@ -321,6 +343,8 @@ impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::OperationSnapshot
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::OperationStage
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::OperationStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_operation_contracts::ProgressPercent
@@ -342,6 +366,8 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::Ope
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::OperationSnapshot
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::OperationStage
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::OperationStatus
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_operation_contracts::ProgressPercent
@@ -353,6 +379,7 @@ impl core::str::traits::FromStr for ratatoskr_operation_contracts::OperationStag
 impl core::str::traits::FromStr for ratatoskr_operation_contracts::ScheduleCronExpression
 impl core::str::traits::FromStr for ratatoskr_operation_contracts::ScheduleRegistrationLabel
 impl ratatoskr_event_envelope::command::CommandPayload for ratatoskr_operation_contracts::AccountErasureRequested
+impl ratatoskr_event_envelope::command::CommandPayload for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl ratatoskr_event_envelope::command::CommandPayload for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl ratatoskr_event_envelope::command::CommandPayload for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl ratatoskr_event_envelope::envelope::EventPayload for ratatoskr_operation_contracts::AccountErasureAcknowledged
@@ -367,6 +394,7 @@ impl ratatoskr_operation_contracts::OperationResultRef
 impl ratatoskr_operation_contracts::OperationSnapshot
 impl ratatoskr_operation_contracts::OperationStage
 impl ratatoskr_operation_contracts::OperationStatus
+impl ratatoskr_operation_contracts::PlatformOperationCancelRequested
 impl ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl ratatoskr_operation_contracts::ProgressPercent
 impl ratatoskr_operation_contracts::ScheduleCronExpression
@@ -386,6 +414,8 @@ impl schemars::JsonSchema for ratatoskr_operation_contracts::OperationResultRef
 impl schemars::JsonSchema for ratatoskr_operation_contracts::OperationSnapshot
 impl schemars::JsonSchema for ratatoskr_operation_contracts::OperationStage
 impl schemars::JsonSchema for ratatoskr_operation_contracts::OperationStatus
+impl schemars::JsonSchema for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl schemars::JsonSchema for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl schemars::JsonSchema for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl schemars::JsonSchema for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl schemars::JsonSchema for ratatoskr_operation_contracts::ProgressPercent
@@ -406,6 +436,8 @@ impl serde_core::ser::Serialize for ratatoskr_operation_contracts::OperationResu
 impl serde_core::ser::Serialize for ratatoskr_operation_contracts::OperationSnapshot
 impl serde_core::ser::Serialize for ratatoskr_operation_contracts::OperationStage
 impl serde_core::ser::Serialize for ratatoskr_operation_contracts::OperationStatus
+impl serde_core::ser::Serialize for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl serde_core::ser::Serialize for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl serde_core::ser::Serialize for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl serde_core::ser::Serialize for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl serde_core::ser::Serialize for ratatoskr_operation_contracts::ProgressPercent
@@ -426,6 +458,8 @@ impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::Op
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::OperationSnapshot
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::OperationStage
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::OperationStatus
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_operation_contracts::ProgressPercent
@@ -447,6 +481,8 @@ impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::OperationRe
 impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::OperationSnapshot where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::OperationStage where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::OperationStatus where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::PlatformOperationCancelRequested where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::PlatformStreamErasureRequested where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_operation_contracts::ProgressPercent where U: core::convert::From<T>
@@ -468,6 +504,8 @@ impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::Operatio
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::OperationSnapshot where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::OperationStage where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::OperationStatus where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::PlatformOperationCancelRequested where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::PlatformStreamErasureRequested where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_operation_contracts::ProgressPercent where U: core::convert::Into<T>
@@ -489,6 +527,8 @@ impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::Operatio
 impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::OperationSnapshot where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::OperationStage where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::OperationStatus where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::PlatformOperationCancelRequested where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::PlatformStreamErasureRequested where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_operation_contracts::ProgressPercent where U: core::convert::TryFrom<T>
@@ -510,6 +550,8 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::OperationResul
 impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::OperationSnapshot where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::OperationStage where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::OperationStatus where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_operation_contracts::ProgressPercent where T: core::clone::Clone
@@ -539,6 +581,8 @@ impl<T> core::any::Any for ratatoskr_operation_contracts::OperationResultRef whe
 impl<T> core::any::Any for ratatoskr_operation_contracts::OperationSnapshot where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_operation_contracts::OperationStage where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_operation_contracts::OperationStatus where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_operation_contracts::ProgressPercent where T: 'static + ?core::marker::Sized
@@ -560,6 +604,8 @@ impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::OperationResu
 impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::OperationSnapshot where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::OperationStage where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::OperationStatus where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_operation_contracts::ProgressPercent where T: ?core::marker::Sized
@@ -581,6 +627,8 @@ impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::OperationR
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::OperationSnapshot where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::OperationStage where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::OperationStatus where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_operation_contracts::ProgressPercent where T: ?core::marker::Sized
@@ -602,6 +650,8 @@ impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::OperationR
 impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::OperationSnapshot where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::OperationStage where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::OperationStatus where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_operation_contracts::ProgressPercent where T: core::clone::Clone
@@ -623,6 +673,8 @@ impl<T> core::convert::From<T> for ratatoskr_operation_contracts::OperationResul
 impl<T> core::convert::From<T> for ratatoskr_operation_contracts::OperationSnapshot
 impl<T> core::convert::From<T> for ratatoskr_operation_contracts::OperationStage
 impl<T> core::convert::From<T> for ratatoskr_operation_contracts::OperationStatus
+impl<T> core::convert::From<T> for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl<T> core::convert::From<T> for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl<T> core::convert::From<T> for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl<T> core::convert::From<T> for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl<T> core::convert::From<T> for ratatoskr_operation_contracts::ProgressPercent
@@ -644,6 +696,8 @@ impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::OperationResultRe
 impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::OperationSnapshot where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::OperationStage where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::OperationStatus where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_operation_contracts::ProgressPercent where T: core::clone::Clone
@@ -664,6 +718,8 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::Oper
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::OperationSnapshot where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::OperationStage where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::OperationStatus where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::PlatformOperationCancelRequested where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::PlatformStreamErasureRequested where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_operation_contracts::ProgressPercent where T: for<'de> serde_core::de::Deserialize<'de>
@@ -685,6 +741,8 @@ impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::Operati
 impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::OperationSnapshot
 impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::OperationStage
 impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::OperationStatus
+impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::PlatformOperationCancelRequested
+impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::PlatformStreamErasureRequested
 impl<T> typenum::type_operators::Same for ratatoskr_operation_contracts::ProgressPercent
@@ -710,6 +768,7 @@ pub const ratatoskr_operation_contracts::OperationStage::EXAMPLES: &'static [&'s
 pub const ratatoskr_operation_contracts::OperationStage::MAX_LEN: usize
 pub const ratatoskr_operation_contracts::OperationStage::PATTERN: &'static str
 pub const ratatoskr_operation_contracts::OperationStatus::ALL: [Self; 7]
+pub const ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::COMMAND_TYPE: &'static str
 pub const ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::COMMAND_TYPE: &'static str
 pub const ratatoskr_operation_contracts::PlatformStreamErasureRequested::COMMAND_TYPE: &'static str
 pub const ratatoskr_operation_contracts::ProgressPercent::MAX: u8
@@ -1066,6 +1125,45 @@ pub fn ratatoskr_operation_contracts::OperationStatus::to_string(&self) -> alloc
 pub fn ratatoskr_operation_contracts::OperationStatus::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_operation_contracts::OperationStatus::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_operation_contracts::OperationStatus::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::borrow(&self) -> &T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::clone(&self) -> Self
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::clone_into(&self, &mut T)
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::eq(&self, &Self) -> bool
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::from(T) -> T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::inline_schema() -> bool
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::into(self) -> U
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::to_owned(&self) -> T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::validate(&self) -> core::result::Result<(), ratatoskr_operation_contracts::OperationContractError>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::borrow(&self) -> &T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::clone(&self) -> Self
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::clone_into(&self, &mut T)
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::eq(&self, &Self) -> bool
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::from(T) -> T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::inline_schema() -> bool
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::into(self) -> U
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::to_owned(&self) -> T
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::borrow(&self) -> &T
 pub fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::borrow_mut(&mut self) -> &mut T
@@ -1208,6 +1306,10 @@ pub ratatoskr_operation_contracts::OperationContractError::AiArchiveSummaryTarge
 pub ratatoskr_operation_contracts::OperationContractError::AiArchiveSummaryTargetMismatch::expected: alloc::string::String
 pub ratatoskr_operation_contracts::OperationContractError::AiArchiveSummaryUnexpectedResultKind
 pub ratatoskr_operation_contracts::OperationContractError::AiArchiveSummaryUnexpectedResultKind::actual: alloc::string::String
+pub ratatoskr_operation_contracts::OperationContractError::CancelCommandType
+pub ratatoskr_operation_contracts::OperationContractError::CancelCommandType::actual: alloc::string::String
+pub ratatoskr_operation_contracts::OperationContractError::CancelCommandType::expected: &'static str
+pub ratatoskr_operation_contracts::OperationContractError::CancelIdempotencyKey
 pub ratatoskr_operation_contracts::OperationContractError::DeletionAckAppliedWithRefusal
 pub ratatoskr_operation_contracts::OperationContractError::DeletionAckRefusedWithoutRefusal
 pub ratatoskr_operation_contracts::OperationContractError::EmptyStreamSequences
@@ -1276,6 +1378,17 @@ pub ratatoskr_operation_contracts::OperationStatus::PartiallySucceeded
 pub ratatoskr_operation_contracts::OperationStatus::Queued
 pub ratatoskr_operation_contracts::OperationStatus::Running
 pub ratatoskr_operation_contracts::OperationStatus::Succeeded
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::command_id: ratatoskr_identifiers::uuid_ids::CommandId
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::command_type: ratatoskr_event_envelope::command_type::CommandType
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::correlation_id: ratatoskr_identifiers::entity::EntityRef
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::extensions: ratatoskr_identifiers::wire::Extensions
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::idempotency_key: ratatoskr_identifiers::uuid_ids::OperationId
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::operation_id: ratatoskr_identifiers::uuid_ids::OperationId
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::payload: ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::requested_at: ratatoskr_identifiers::timestamp::WireTimestamp
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequested::tenant_id: ratatoskr_identifiers::entity::TenantRef
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::extensions: ratatoskr_identifiers::wire::Extensions
+pub ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::requested_at: ratatoskr_identifiers::timestamp::WireTimestamp
 pub ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::command_type: ratatoskr_event_envelope::command_type::CommandType
 pub ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::cron_expression: ratatoskr_operation_contracts::ScheduleCronExpression
 pub ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::enabled: bool
@@ -1299,6 +1412,8 @@ pub struct ratatoskr_operation_contracts::OperationResultKind(_)
 pub struct ratatoskr_operation_contracts::OperationResultRef
 pub struct ratatoskr_operation_contracts::OperationSnapshot
 pub struct ratatoskr_operation_contracts::OperationStage(_)
+pub struct ratatoskr_operation_contracts::PlatformOperationCancelRequested
+pub struct ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload
 pub struct ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested
 pub struct ratatoskr_operation_contracts::PlatformStreamErasureRequested
 pub struct ratatoskr_operation_contracts::ProgressPercent(_)
@@ -1374,6 +1489,14 @@ pub type ratatoskr_operation_contracts::OperationStatus::Error = <U as core::con
 pub type ratatoskr_operation_contracts::OperationStatus::Error = never
 pub type ratatoskr_operation_contracts::OperationStatus::Output = T
 pub type ratatoskr_operation_contracts::OperationStatus::Owned = T
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequested::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequested::Error = never
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequested::Output = T
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequested::Owned = T
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::Error = never
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::Output = T
+pub type ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::Owned = T
 pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Error = never
 pub type ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::Output = T
@@ -1415,6 +1538,8 @@ pub unsafe fn ratatoskr_operation_contracts::OperationResultRef::clone_to_uninit
 pub unsafe fn ratatoskr_operation_contracts::OperationSnapshot::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_operation_contracts::OperationStage::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_operation_contracts::OperationStatus::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_operation_contracts::PlatformOperationCancelRequested::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_operation_contracts::PlatformOperationCancelRequestedPayload::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_operation_contracts::PlatformScheduleRegistrationRequested::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_operation_contracts::PlatformStreamErasureRequested::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_operation_contracts::ProgressPercent::clone_to_uninit(&self, *mut u8)
