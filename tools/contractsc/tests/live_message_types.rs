@@ -182,6 +182,12 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         "ratatoskr-claude",
         "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
     ),
+    (
+        "github.sync_requested",
+        Side::Consumer,
+        "ratatoskr-github",
+        "the scheduler publishes the command and the service only parses it in tests, so a scheduled sync has no effect",
+    ),
 ];
 
 /// One row of the S01 table: (message type, kind, wired producers, wired consumers).
@@ -240,6 +246,13 @@ const ROWS: &[Row] = &[
     // Published today; no service obeys a cancel yet (see `UNWIRED`).
     (
         "platform.operation.cancel_requested.v1",
+        Kind::Command,
+        &["ratatoskr-platform"],
+        &[],
+    ),
+    // The scheduler publishes it; GitHub does not read the subject yet (see `UNWIRED`).
+    (
+        "github.sync.requested.v1",
         Kind::Command,
         &["ratatoskr-platform"],
         &[],
