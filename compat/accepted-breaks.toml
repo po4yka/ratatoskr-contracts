@@ -8,3 +8,13 @@
 # schema = "schemas/json-schema/<family>/<name>.v1.schema.json"
 # sha256 = "<lowercase hex, which the failing command prints, or `removed`>"
 # reason = "<why no consumer breaks: who reads it, and in which order they adopt it>"
+
+[[accepted]]
+schema = "schemas/events/content.document.extracted.v1.schema.json"
+sha256 = "6acef2f7f2ab25b9222b09cd3133275f76e39691ef747d2daeb5fa9c21615ea9"
+reason = "ADR-0011 adds four block kinds. Knowledge refuses a document with an unknown kind, so it adopts them before the extractor emits them."
+
+[[accepted]]
+schema = "schemas/json-schema/content/document.v1.schema.json"
+sha256 = "a6d112069d2b6fd06c7470a5cfae5cc33bebc6eb777dd89aa626e6a083671a7f"
+reason = "ADR-0011 adds four block kinds. Knowledge refuses a document with an unknown kind, so it adopts them before the extractor emits them."

@@ -1,6 +1,6 @@
 # ADR-0010: Document IR block-kind extension procedure
 
-> Status: Accepted
+> Status: Superseded by [ADR-0011](0011-document-ir-block-kinds.md)
 > Last reviewed: 2026-08-26
 
 ## Context

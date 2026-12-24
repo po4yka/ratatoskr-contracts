@@ -387,6 +387,15 @@ Representative blocks:
 pub enum DocumentBlock {
     Heading { block_id: BlockId, level: u8, text: String },
     Paragraph { block_id: BlockId, text: String },
+    List { block_id: BlockId, ordered: bool, items: Vec<DocumentListItem> },
+    Code { block_id: BlockId, language: Option<String>, text: String },
+    Quote { block_id: BlockId, text: String },
+    Table { block_id: BlockId, header: Vec<String>, rows: Vec<Vec<String>> },
+}
+
+pub struct DocumentListItem {
+    pub depth: u8,
+    pub text: String,
 }
 
 pub struct DocumentProvenance {
@@ -396,11 +405,11 @@ pub struct DocumentProvenance {
 }
 ```
 
-Version one is the shared intersection used by Extractor and Knowledge. More block kinds are added only when both sides need them; ADR-0010 fixes who proposes a kind, who must accept it, what evidence the proposal carries, and the order in which the repositories adopt it. Rendered Markdown, HTML, plain text, and LLM context are derived representations. The content digest covers the canonical JSON bytes of `blocks` alone, with the block identifiers omitted, so block order, kinds and text are significant while identity and provenance are not.
+Version one is the shared intersection used by Extractor and Knowledge. More block kinds are added only when both sides need them; ADR-0011 fixes who proposes a kind, who must accept it, what evidence the proposal carries, and the order in which the repositories adopt it. Rendered Markdown, HTML, plain text, and LLM context are derived representations. The content digest covers the canonical JSON bytes of `blocks` alone, with the block identifiers omitted, so block order, kinds and text are significant while identity and provenance are not.
 
 ### 6.2. Provenance
 
-Provenance connects each normalized block index to the stored source blob and extraction strategy. More precise byte, DOM, page or provider-object spans are added only when a producer and consumer both use them, through the same procedure as block kinds (ADR-0010).
+Provenance connects each normalized block index to the stored source blob and extraction strategy. More precise byte, DOM, page or provider-object spans are added only when a producer and consumer both use them, through the same procedure as block kinds (ADR-0011).
 
 Consumers may display citations without depending on extractor-private storage.
 
@@ -608,7 +617,7 @@ Workspace pins define which contract release is compatible with each service rev
 4. Events represent facts; commands request work.
 5. Long-running work uses operation contracts.
 6. At-least-once delivery is assumed, so IDs and idempotency fields are first-class.
-7. Document IR remains structured. Its readers reject an unknown block kind (ADR-0010).
+7. Document IR remains structured. Its readers reject an unknown block kind (ADR-0011).
 8. Social contracts preserve acquisition and authority semantics.
 9. AI archive contracts model conversation graphs and unknown content parts.
 10. Breaking changes use expand, migrate, contract and a workspace changeset.

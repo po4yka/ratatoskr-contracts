@@ -168,7 +168,7 @@ Long-running work is represented by an operation contract rather than a synchron
 
 ### Document interchange
 
-The extractor publishes a typed Document IR rather than treating Markdown as the canonical format. Version one carries identity, source address, content digest, optional title and language, ordered heading and paragraph blocks, and block-addressable provenance through blob references.
+The extractor publishes a typed Document IR rather than treating Markdown as the canonical format. Version one carries identity, source address, content digest, optional title and language, ordered heading, paragraph, list, code, quote and table blocks, and block-addressable provenance through blob references.
 
 ### Social sources
 
