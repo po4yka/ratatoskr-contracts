@@ -77,10 +77,7 @@ pub const INCOMPLETE_IMPORT_WARNING_MESSAGE: &str =
 /// `service` is the Edge route name, `chatgpt` or `claude`.
 #[must_use]
 pub fn receipt_capability_document(service: &str) -> serde_json::Value {
-    serde_json::json!({
-        "service": service,
-        "capabilities": [RECEIPT_CAPABILITY],
-    })
+    capability_document(service, RECEIPT_CAPABILITY)
 }
 
 /// Whether `document` is a receiver's capability document for `service`.
@@ -90,6 +87,27 @@ pub fn receipt_capability_document(service: &str) -> serde_json::Value {
 /// tolerated.
 #[must_use]
 pub fn is_receipt_capability_document(document: &serde_json::Value, service: &str) -> bool {
+    is_capability_document(document, service, RECEIPT_CAPABILITY)
+}
+
+/// The document that advertises exactly one `capability` of `service`. The receipt of another lane
+/// has a capability of its own and the same document.
+#[must_use]
+pub fn capability_document(service: &str, capability: &str) -> serde_json::Value {
+    serde_json::json!({
+        "service": service,
+        "capabilities": [capability],
+    })
+}
+
+/// Whether `document` names `service` and lists `capability`, by the rules of
+/// [`is_receipt_capability_document`].
+#[must_use]
+pub fn is_capability_document(
+    document: &serde_json::Value,
+    service: &str,
+    capability: &str,
+) -> bool {
     document
         .get("service")
         .and_then(serde_json::Value::as_str)
@@ -100,7 +118,7 @@ pub fn is_receipt_capability_document(document: &serde_json::Value, service: &st
             .is_some_and(|capabilities| {
                 capabilities
                     .iter()
-                    .any(|capability| capability.as_str() == Some(RECEIPT_CAPABILITY))
+                    .any(|listed| listed.as_str() == Some(capability))
             })
 }
 

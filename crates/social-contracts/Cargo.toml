@@ -10,6 +10,9 @@ repository.workspace   = true
 [dependencies]
 ratatoskr-identifiers.workspace     = true
 ratatoskr-error-contracts.workspace = true
+# `data_export_receipt` shares the claim headers and the capability check of `platform_receipt`.
+# operation-contracts already brings this crate in.
+ratatoskr-ai-archive-contracts.workspace = true
 # Needed for `impl EventPayload for SocialSource{Captured,Updated}`; the orphan rule leaves
 # this crate as the only legal home for those impls.
 ratatoskr-event-envelope.workspace  = true
