@@ -43,7 +43,7 @@ comments, no markup and nothing else of the page.
 - The device of the user states it, not the provider. So it counts only for the owner of the command, and a service does
   not show it to another user who has the same post.
 - Only a capture with `browser_extension` carries it. The payload type does not check that: the social service does.
-- Platform sends it only to Instagram and Threads. The type allows it for X too, and X does not use it.
+- Platform sends it for all three providers.
 - Without a text the member is absent. It is never written as `null`, and an empty text is refused.
 - It has at most 65,536 bytes of UTF-8 and no control character except tab, line feed and carriage return. A text that
   breaks this makes the whole command unreadable, so Platform checks it before it accepts the capture.

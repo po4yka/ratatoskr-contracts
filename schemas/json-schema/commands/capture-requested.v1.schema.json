@@ -34,7 +34,7 @@
       "$ref": "#/$defs/SavedAuthority"
     },
     "text": {
-      "description": "Plain text of the captured post, as the browser of the user showed it at `captured_at`.\nOmitted when there is none.\n\nThe device of the user states it, not the provider. It holds no comments, no markup and\nnothing else of the page. Only a `browser_extension` capture carries it. The type does not\ncheck that; the owner does. Platform sends it only to Instagram and Threads.",
+      "description": "Plain text of the captured post, as the browser of the user showed it at `captured_at`.\nOmitted when there is none.\n\nThe device of the user states it, not the provider. It holds no comments, no markup and\nnothing else of the page. Only a `browser_extension` capture carries it. The type does not\ncheck that; the owner does. Platform sends it for every provider.",
       "anyOf": [
         {
           "$ref": "#/$defs/PostText"
@@ -63,7 +63,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:d020ee2c9c3e80b4fdc81140a822485b3dc0c595133d768e66130749a49a893d",
+    "source_digest": "sha256:3aa776d4a5b2d6d4a6832fdc090141e0232d5de47ab7efaaf6dbee60b26c0995",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",

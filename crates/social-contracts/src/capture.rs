@@ -66,7 +66,7 @@ pub struct SocialCaptureRequested {
     ///
     /// The device of the user states it, not the provider. It holds no comments, no markup and
     /// nothing else of the page. Only a `browser_extension` capture carries it. The type does not
-    /// check that; the owner does. Platform sends it only to Instagram and Threads.
+    /// check that; the owner does. Platform sends it for every provider.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<PostText>,
     /// Unknown-but-preserved additive payload members.

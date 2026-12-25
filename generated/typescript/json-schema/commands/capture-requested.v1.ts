@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:d5e3c399b7237eaa2b156625c3c782a8ac0b07aefdd915b6156a809039a4f425
+ * source_digest: sha256:5ca2763d6610219c3f25b31d2e70a816fee823584df45d5c471cc54eb20e3f4a
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -50,7 +50,7 @@ export interface SocialCaptureRequested {
   *
   * The device of the user states it, not the provider. It holds no comments, no markup and
   * nothing else of the page. Only a `browser_extension` capture carries it. The type does not
-  * check that; the owner does. Platform sends it only to Instagram and Threads.
+  * check that; the owner does. Platform sends it for every provider.
   */
  text?: PostText | null;
  [key: string]: unknown;
