@@ -26,6 +26,8 @@ Edge sends `POST /v1/data-exports` to the loopback listener of the service.
   pending work. The import runs after the answer.
 - The same archive under another operation is `202` too. That operation gets a terminal report of its own.
 - A `4xx` ends the operation, except `401`, `407`, `408` and `429`.
+- Every refusal is `application/json` with an `ErrorEnvelope` that has a non-empty code. Edge replaces anything else with
+  `502` `edge.upstream_invalid_response`, so a `4xx` in another form does not end the operation.
 
 ## Operation
 
