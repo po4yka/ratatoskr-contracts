@@ -8,8 +8,10 @@
 )]
 
 use ratatoskr_event_envelope::{CommandEnvelope, CommandPayload};
+use ratatoskr_identifiers::{ContentDigest, Extensions, OperationId, WireTimestamp};
 use ratatoskr_social_contracts::{
-    AcquisitionMethod, SavedAuthority, SocialCaptureProvider, SocialCaptureRequested,
+    AcquisitionMethod, PostPermalink, PostText, SavedAuthority, SocialCaptureProvider,
+    SocialCaptureRequested,
 };
 
 const COMMAND: &str = r#"{
@@ -124,4 +126,86 @@ fn a_sent_link_is_an_acquisition_of_its_own() {
     .expect("the fixture decodes");
     assert_eq!(capture.acquisition, AcquisitionMethod::SentLink);
     assert_eq!(capture.saved_authority, SavedAuthority::ExplicitUserCapture);
+}
+
+const WITH_TEXT: &str = include_str!(
+    "../../../fixtures/commands/social.capture.requested.v1/valid/instagram-browser-capture-with-text.json"
+);
+const WITHOUT_TEXT: &str = include_str!(
+    "../../../fixtures/commands/social.capture.requested.v1/valid/x-browser-capture.json"
+);
+
+fn json(fixture: &str) -> serde_json::Value {
+    serde_json::from_str(fixture).expect("the fixture is JSON")
+}
+
+/// A text that `PostText` refuses makes the whole command unreadable.
+#[test]
+fn refuses_a_text_that_is_no_post_text() {
+    let decode = |text: &str| {
+        let mut wire = json(WITH_TEXT);
+        wire.as_object_mut()
+            .expect("an object")
+            .insert("text".to_owned(), text.into());
+        serde_json::from_value::<SocialCaptureRequested>(wire)
+    };
+    // The limit counts UTF-8 bytes, not characters.
+    for refused in [
+        "",
+        "escape\u{1b}[2J",
+        "nul\0",
+        &"a".repeat(65_537),
+        &"\u{43f}".repeat(32_769),
+    ] {
+        assert!(decode(refused).is_err(), "{} bytes", refused.len());
+    }
+    assert!(decode(&"\u{43f}".repeat(32_768)).is_ok());
+    // The type does not look for visible characters. Platform leaves such a text out.
+    assert!(decode(" \n\t").is_ok());
+}
+
+/// A service that has the type from before the member keeps the text and does not fail.
+#[test]
+fn a_reader_of_the_old_type_keeps_the_text_in_extensions() {
+    #[derive(serde::Serialize, serde::Deserialize)]
+    struct OldCapture {
+        operation_id: OperationId,
+        idempotency_key: ContentDigest,
+        original_permalink: PostPermalink,
+        captured_at: WireTimestamp,
+        provider: SocialCaptureProvider,
+        acquisition: AcquisitionMethod,
+        saved_authority: SavedAuthority,
+        #[serde(flatten)]
+        extensions: Extensions,
+    }
+    let old: OldCapture = serde_json::from_str(WITH_TEXT).expect("the old type decodes");
+    let written = serde_json::to_value(&old).expect("serializes");
+    assert_eq!(written, json(WITH_TEXT), "nothing is lost");
+    assert_eq!(
+        serde_json::to_value(&old.extensions).expect("serializes"),
+        serde_json::json!({ "text": json(WITH_TEXT).get("text") })
+    );
+}
+
+/// The text survives, and a capture without one has no member instead of a `null`.
+#[test]
+fn a_browser_capture_carries_the_text_of_the_post() {
+    let capture: SocialCaptureRequested = serde_json::from_str(WITH_TEXT).expect("decodes");
+    assert_eq!(
+        capture.text.as_ref().map(PostText::as_str),
+        Some("A synthetic caption.\n\nIts second paragraph.")
+    );
+    assert!(capture.extensions.is_empty());
+    assert_eq!(
+        serde_json::to_value(&capture).expect("serializes"),
+        json(WITH_TEXT)
+    );
+
+    let old: SocialCaptureRequested = serde_json::from_str(WITHOUT_TEXT).expect("decodes");
+    assert_eq!(old.text, None);
+    assert_eq!(
+        serde_json::to_value(&old).expect("serializes"),
+        json(WITHOUT_TEXT)
+    );
 }
