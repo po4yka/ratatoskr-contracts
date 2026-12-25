@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:c7ac663a496f733f68473df29ba377f44071f87ff40dde907203d17420a87d6e
+ * source_digest: sha256:0d325c1d18c3a6001ec1edcc540650c62690e2e3ef2763d035a4a0f5eb03d0aa
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -50,9 +50,14 @@ export interface ChannelDigestSubscriptionView {
   */
  enabled: boolean;
  /**
-  * How the last read of the channel ended.
+  * What the last read of the channel found.
   */
- last_read: ChannelLastRead;
+ read_state: ChannelReadState;
+ /**
+  * Instant of that read, by the clock of the digest service. Absent exactly for
+  * `not_read_yet`; decoding refuses any other combination.
+  */
+ read_state_at?: WireTimestamp | null;
  /**
   * Identity of the subscription.
   */
@@ -61,13 +66,13 @@ export interface ChannelDigestSubscriptionView {
 }
 
 /**
- * How the last read of a channel at Telegram ended.
+ * What the last read of a subscribed channel found at Telegram.
  *
- * A read belongs to the channel and not to the subscription: a run of any subscriber counts.
- * A read that Telegram delays leaves the value before it. Closed on purpose: a client branches on
- * it to tell the user whether the username has to be corrected.
+ * It is a state of the subscription of this owner and not of the channel, so a read for another
+ * owner does not show. Closed on purpose: a client branches on it to tell the user whether the
+ * username has to be corrected.
  */
-export type ChannelLastRead = { state: "not_read_yet"; } | { /** * Instant at which the read ended, by the clock of the digest service. */ last_read_at: WireTimestamp; state: "available"; } | { /** * Instant at which the read ended, by the clock of the digest service. */ last_read_at: WireTimestamp; state: "not_found"; } | { /** * Instant at which the read ended, by the clock of the digest service. */ last_read_at: WireTimestamp; state: "unavailable"; };
+export type ChannelReadState = "not_read_yet" | "available" | "not_found" | "unavailable";
 
 /**
  * Canonical lowercase public Telegram channel username.

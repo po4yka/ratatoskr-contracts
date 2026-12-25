@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:f8a3aa80292fe6ee43027b38d7b9dcf2150e557f2a2284bf4677cc04325346d9
+ * source_digest: sha256:34dcb5f0b313435b477ecf729f6a0b873dabb0460daba05aa74c722c8aca08a0
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -15,20 +15,29 @@
  *
  * A completed or partial result carries the local linkage and the Knowledge-owned recap, which
  * the digest service returns only after the analysis identity and digest match the stored
- * completion fact. A failed result is local and minimized to `result_id`, `run_id`, `outcome`
- * and `safe_failure_class`. Absent optionals are not serialized.
+ * completion fact. A failed result is local and has none of it: only the members of a
+ * summary, with `safe_failure_class`. Absent optionals are not serialized.
  */
 export interface ChannelDigestResultView {
  /**
-  * Number of citations the recap carries. Absent for a failed result.
+  * Number of sources that went into the context of the recap, the same as
+  * `coverage.included_count`. It is not the number of citations. Absent for a failed result.
   *
   * Format: uint16.
   */
  citation_count?: number | null;
  /**
+  * Instant the digest service recorded the result, on its own clock.
+  */
+ created_at: WireTimestamp;
+ /**
   * How the result ended.
   */
  outcome: ChannelDigestOutcome;
+ /**
+  * Language that the run asked for, also when the result failed.
+  */
+ output_language: OutputLanguage;
  /**
   * The recap itself, written by Knowledge. Absent for a failed result.
   */
@@ -57,10 +66,19 @@ export interface ChannelDigestResultView {
   */
  safe_failure_class?: ChannelDigestFailureClass | null;
  /**
-  * One entry for each revision that the recap cites, however often it cites it, and none for
-  * another revision. The order has no meaning. Absent for a failed result.
+  * The origin of the cited revisions, each once, in the order of their first citation: topics,
+  * then notable items. A revision that the digest service does not have any more has no entry,
+  * so a reader must accept a citation without a source. Absent for a failed result.
   */
  sources?: ChannelDigestCitedSource[];
+ /**
+  * What started the run.
+  */
+ trigger: ChannelDigestRunTriggerKind;
+ /**
+  * Closed-open publication window that the run covered.
+  */
+ window: DigestWindow;
  [key: string]: unknown;
 }
 
@@ -240,6 +258,12 @@ export type ChannelDigestResultId = string;
 export type ChannelDigestRunId = string;
 
 /**
+ * What started a digest run. The words are the `kind` of
+ * [`ChannelDigestRunTrigger`](crate::ChannelDigestRunTrigger).
+ */
+export type ChannelDigestRunTriggerKind = "on_demand" | "scheduled";
+
+/**
  * Public address of one post, `https://t.me/<username>/<message_id>`, without a query or a
  * fragment. The post can be gone from Telegram.
  */
@@ -283,6 +307,20 @@ export type DigestHex = string;
  * Positive bounded channel-digest count.
  */
 export type DigestSourceCount = number;
+
+/**
+ * Closed-open UTC source window for one digest run.
+ */
+export interface DigestWindow {
+ /**
+  * Exclusive upper bound.
+  */
+ end_at: WireTimestamp;
+ /**
+  * Inclusive lower bound.
+  */
+ start_at: WireTimestamp;
+}
 
 /**
  * Language of the requested first-version recap projection.

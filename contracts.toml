@@ -103,7 +103,7 @@ required_numeric_suffixes = ["_bytes", "_seconds", "_ms", "_count", "_percent", 
 # AGENTS.md principle 5: "Document whether a timestamp is provider-authored,
 # observed, received, or processed." Every `format: date-time` property must be
 # in this vocabulary.
-timestamp_property_names = ["occurred_at", "accepted_at", "status_changed_at", "terminated_at", "published_at", "captured_at", "issued_at", "imported_at", "observed_at", "produced_at", "completed_at", "failed_at", "provider_created_at", "provider_updated_at", "removed_at", "expires_at", "generated_at", "next_due_at", "previous_due_at", "start_at", "end_at", "due_at", "created_at", "acknowledged_at"]
+timestamp_property_names = ["occurred_at", "accepted_at", "status_changed_at", "terminated_at", "published_at", "captured_at", "issued_at", "imported_at", "observed_at", "produced_at", "completed_at", "failed_at", "provider_created_at", "provider_updated_at", "removed_at", "expires_at", "generated_at", "next_due_at", "previous_due_at", "start_at", "end_at", "due_at", "created_at", "acknowledged_at", "read_state_at"]
 min_waiver_justification_chars = 40
 
 # ---------------------------------------------------------------------------
@@ -1819,6 +1819,13 @@ schema_id      = "urn:ratatoskr:contracts:channel_digest:v1:ChannelDigestSubscri
 unknown_policy = "preserve"
 privacy        = "user_content"
 
+[[contract.field]]
+pointer     = "ChannelDigestSubscriptionView#/properties/read_state_at"
+authority   = "producer_asserted"
+nullability = "omitted_when_absent"
+unit        = "instant_rfc3339_utc_canonical"
+note        = "Instant of the last read of the channel for this subscription, by the digest service clock. Absent exactly when read_state is not_read_yet."
+
 # ---------------------------------------------------------------------------
 [[contract]]
 id             = "channel_digest.result_view"
@@ -1840,6 +1847,13 @@ output         = "schemas/json-schema/channel_digest/result-view.v1.schema.json"
 schema_id      = "urn:ratatoskr:contracts:channel_digest:v1:ChannelDigestResultView"
 unknown_policy = "preserve"
 privacy        = "user_content"
+
+[[contract.field]]
+pointer     = "ChannelDigestResultView#/properties/created_at"
+authority   = "producer_asserted"
+nullability = "required"
+unit        = "instant_rfc3339_utc_canonical"
+note        = "Instant the digest service recorded the result, according to the digest service clock."
 
 [[contract.field]]
 pointer     = "ChannelDigestCitedSource#/properties/published_at"

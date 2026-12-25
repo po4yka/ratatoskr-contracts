@@ -45,5 +45,5 @@ pub use crate::views::{
     ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestPageCursor,
     ChannelDigestResultPage, ChannelDigestResultSummary, ChannelDigestResultView,
     ChannelDigestRunTriggerKind, ChannelDigestSubscriptionPage, ChannelDigestSubscriptionView,
-    ChannelLastRead,
+    ChannelReadState,
 };

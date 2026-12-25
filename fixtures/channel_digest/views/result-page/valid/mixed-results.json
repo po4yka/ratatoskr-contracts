@@ -9,7 +9,7 @@
         "end_at": "2026-08-27T06:00:00Z"
       },
       "output_language": "ru",
-      "trigger_kind": "scheduled",
+      "trigger": "scheduled",
       "created_at": "2026-08-27T06:00:00Z"
     },
     {
@@ -22,7 +22,7 @@
         "end_at": "2026-08-26T06:00:00Z"
       },
       "output_language": "en",
-      "trigger_kind": "on_demand",
+      "trigger": "on_demand",
       "created_at": "2026-08-26T06:00:00Z"
     }
   ],

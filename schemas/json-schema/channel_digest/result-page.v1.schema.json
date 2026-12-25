@@ -36,7 +36,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:1918f945f36a9f25c0ae51f138bb0bd9e45ec4c2dbfbc109ca57e6913ce5d288",
+    "source_digest": "sha256:2d95c0f711ae974eb60ba67469b7a0a99c5a5052a355bf5d16f06e7f94ca1d5b",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -124,7 +124,7 @@
             }
           ]
         },
-        "trigger_kind": {
+        "trigger": {
           "description": "What started the run.",
           "$ref": "#/$defs/ChannelDigestRunTriggerKind"
         },
@@ -140,7 +140,7 @@
         "output_language",
         "result_id",
         "run_id",
-        "trigger_kind",
+        "trigger",
         "window"
       ],
       "x-ratatoskr-unknown-policy": "preserve"

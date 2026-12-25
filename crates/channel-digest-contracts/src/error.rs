@@ -52,7 +52,10 @@ pub enum ChannelDigestContractError {
     /// A text or a list of a recap document is outside its documented bounds.
     #[error("the digest recap has a text or a list outside its bounds")]
     RecapBounds,
-    /// The sources of a result view are not exactly the revisions that its recap cites.
-    #[error("the digest result sources differ from the cited revisions")]
+    /// A source of a result view is repeated, not cited or out of order.
+    #[error("the digest result sources do not follow the cited revisions")]
     SourcesMismatch,
+    /// A subscription has a read instant without a read, or a read without its instant.
+    #[error("the digest subscription read state contradicts its instant")]
+    ReadStateMismatch,
 }

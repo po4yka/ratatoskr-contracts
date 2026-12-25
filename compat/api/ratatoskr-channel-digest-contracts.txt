@@ -34,8 +34,8 @@ impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelDigestSub
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::clone::Clone for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -81,8 +81,8 @@ impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelDigestSubscrip
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::cmp::Eq for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -109,6 +109,7 @@ impl core::cmp::Ord for ratatoskr_channel_digest_contracts::ChannelDigestRunId
 impl core::cmp::Ord for ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
 impl core::cmp::Ord for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
 impl core::cmp::Ord for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::cmp::Ord for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::cmp::Ord for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::cmp::Ord for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::cmp::Ord for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -148,8 +149,8 @@ impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelDigestS
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::cmp::PartialEq for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -176,6 +177,7 @@ impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::ChannelDigest
 impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
 impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
 impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::cmp::PartialOrd for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -242,8 +244,8 @@ impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelDigestSubsc
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::fmt::Debug for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -286,6 +288,7 @@ impl core::hash::Hash for ratatoskr_channel_digest_contracts::ChannelDigestRunId
 impl core::hash::Hash for ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
 impl core::hash::Hash for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
 impl core::hash::Hash for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::hash::Hash for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::hash::Hash for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::hash::Hash for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::hash::Hash for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -303,7 +306,7 @@ impl core::marker::Copy for ratatoskr_channel_digest_contracts::ChannelDigestRes
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::ChannelDigestRunId
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
-impl core::marker::Copy for ratatoskr_channel_digest_contracts::ChannelLastRead
+impl core::marker::Copy for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::DigestSourceCount
 impl core::marker::Copy for ratatoskr_channel_digest_contracts::DigestWindow
@@ -342,8 +345,8 @@ impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestS
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Forget for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -389,8 +392,8 @@ impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestS
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Freeze for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -436,8 +439,8 @@ impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSub
 impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Move for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Move for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -483,8 +486,8 @@ impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestSub
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Send for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::Send for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Send for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -530,8 +533,8 @@ impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::C
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::StructuralPartialEq for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -577,8 +580,8 @@ impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelDigestSub
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Sync for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -624,8 +627,8 @@ impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelDigestSu
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::Unpin for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -671,8 +674,8 @@ impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelDi
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::marker::UnsafeUnpin for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -718,8 +721,8 @@ impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contra
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -765,8 +768,8 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelReadState
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::ChannelUsername
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -811,6 +814,7 @@ impl ratatoskr_channel_digest_contracts::ChannelDigestRunRequested
 impl ratatoskr_channel_digest_contracts::ChannelDigestScheduleOccurrenceRequested
 impl ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
 impl ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
+impl ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
 impl ratatoskr_channel_digest_contracts::ChannelPostLink
 impl ratatoskr_channel_digest_contracts::ChannelUsername
 impl ratatoskr_channel_digest_contracts::DigestChannelCount
@@ -860,8 +864,8 @@ impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelDigestS
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelReadState
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::ChannelUsername
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl schemars::JsonSchema for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -906,8 +910,8 @@ impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelD
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelReadState
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::ChannelUsername
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl serde_core::ser::Serialize for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -952,8 +956,8 @@ impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contract
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelReadState
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::ChannelUsername
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -999,8 +1003,8 @@ impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::Channe
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where U: core::convert::From<T>
-impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelLastRead where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelPostLink where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelReadState where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::ChannelUsername where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::DigestChannelCount where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where U: core::convert::From<T>
@@ -1046,8 +1050,8 @@ impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::Cha
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where U: core::convert::Into<T>
-impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelLastRead where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelPostLink where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelReadState where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::ChannelUsername where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::DigestChannelCount where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where U: core::convert::Into<T>
@@ -1093,8 +1097,8 @@ impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::Cha
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where U: core::convert::TryFrom<T>
-impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelLastRead where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelPostLink where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelReadState where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::ChannelUsername where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::DigestChannelCount where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where U: core::convert::TryFrom<T>
@@ -1140,8 +1144,8 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelDi
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: core::clone::Clone
-impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelLastRead where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelPostLink where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelReadState where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::ChannelUsername where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::DigestChannelCount where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: core::clone::Clone
@@ -1203,8 +1207,8 @@ impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelDigestSubs
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: 'static + ?core::marker::Sized
-impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelLastRead where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelPostLink where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelReadState where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::ChannelUsername where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::DigestChannelCount where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: 'static + ?core::marker::Sized
@@ -1250,8 +1254,8 @@ impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelD
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: ?core::marker::Sized
-impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelLastRead where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelPostLink where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelReadState where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::ChannelUsername where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::DigestChannelCount where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: ?core::marker::Sized
@@ -1297,8 +1301,8 @@ impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::Chann
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: ?core::marker::Sized
-impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelLastRead where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelPostLink where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelReadState where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::ChannelUsername where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::DigestChannelCount where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: ?core::marker::Sized
@@ -1344,8 +1348,8 @@ impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::Chann
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: core::clone::Clone
-impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelLastRead where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelPostLink where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelReadState where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::ChannelUsername where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::DigestChannelCount where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: core::clone::Clone
@@ -1391,8 +1395,8 @@ impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelDi
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelReadState
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::ChannelUsername
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl<T> core::convert::From<T> for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -1438,8 +1442,8 @@ impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelDiges
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: core::clone::Clone
-impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelLastRead where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelPostLink where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelReadState where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::ChannelUsername where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::DigestChannelCount where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: core::clone::Clone
@@ -1484,8 +1488,8 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts:
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView where T: for<'de> serde_core::de::Deserialize<'de>
-impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelLastRead where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelPostLink where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelReadState where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::ChannelUsername where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::DigestChannelCount where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_channel_digest_contracts::DigestOccurrenceRef where T: for<'de> serde_core::de::Deserialize<'de>
@@ -1531,8 +1535,8 @@ impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::Ch
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView
-impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelLastRead
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelPostLink
+impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelReadState
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::ChannelUsername
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::DigestChannelCount
 impl<T> typenum::type_operators::Same for ratatoskr_channel_digest_contracts::DigestOccurrenceRef
@@ -1609,7 +1613,7 @@ pub enum ratatoskr_channel_digest_contracts::ChannelDigestManifestSchema
 pub enum ratatoskr_channel_digest_contracts::ChannelDigestRecapFailureCode
 pub enum ratatoskr_channel_digest_contracts::ChannelDigestRunTrigger
 pub enum ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
-pub enum ratatoskr_channel_digest_contracts::ChannelLastRead
+pub enum ratatoskr_channel_digest_contracts::ChannelReadState
 pub enum ratatoskr_channel_digest_contracts::OutputLanguage
 pub enum ratatoskr_channel_digest_contracts::SubscriptionDesiredState
 pub fn alloc::string::String::from(ratatoskr_channel_digest_contracts::ChannelDigestCitation) -> Self
@@ -2312,7 +2316,7 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::borrow
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::borrow_mut(&mut self) -> &mut T
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::clone(&self) -> Self
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::deserialize<D>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error> where D: serde_core::de::Deserializer<'de>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::eq(&self, &Self) -> bool
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::from(T) -> T
@@ -2326,25 +2330,7 @@ pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::to_own
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::type_id(&self) -> core::any::TypeId
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::borrow(&self) -> &T
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::borrow_mut(&mut self) -> &mut T
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::clone(&self) -> Self
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::clone_into(&self, &mut T)
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::eq(&self, &Self) -> bool
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::from(T) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::inline_schema() -> bool
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::into(self) -> U
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::schema_id() -> alloc::borrow::Cow<'static, str>
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::schema_name() -> alloc::borrow::Cow<'static, str>
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::to_owned(&self) -> T
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::try_from(U) -> core::result::Result<T, never>
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
-pub fn ratatoskr_channel_digest_contracts::ChannelLastRead::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::validate(&self) -> core::result::Result<(), ratatoskr_channel_digest_contracts::ChannelDigestContractError>
 pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::borrow(&self) -> &T
@@ -2371,6 +2357,28 @@ pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::try_from(U) -> core:
 pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_channel_digest_contracts::ChannelPostLink::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::borrow(&self) -> &T
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::clone(&self) -> Self
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::clone_into(&self, &mut T)
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::cmp(&self, &Self) -> core::cmp::Ordering
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::eq(&self, &Self) -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::from(T) -> T
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::inline_schema() -> bool
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::into(self) -> U
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::to_owned(&self) -> T
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_channel_digest_contracts::ChannelReadState::type_id(&self) -> core::any::TypeId
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::as_str(&self) -> &str
 pub fn ratatoskr_channel_digest_contracts::ChannelUsername::borrow(&self) -> &T
@@ -2661,6 +2669,7 @@ pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::ManifestEnco
 pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::ManifestIntegrity
 pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::ManifestInvalid
 pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::ProducerExtensionsNotEmpty
+pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::ReadStateMismatch
 pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::RecapBounds
 pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::ResultReferenceMismatch
 pub ratatoskr_channel_digest_contracts::ChannelDigestContractError::SourcesMismatch
@@ -2725,11 +2734,13 @@ pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::output_langu
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::result_id: ratatoskr_channel_digest_contracts::ChannelDigestResultId
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::run_id: ratatoskr_channel_digest_contracts::ChannelDigestRunId
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::safe_failure_class: core::option::Option<ratatoskr_channel_digest_contracts::ChannelDigestFailureClass>
-pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::trigger_kind: ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
+pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::trigger: ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultSummary::window: ratatoskr_channel_digest_contracts::DigestWindow
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::citation_count: core::option::Option<u16>
+pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::created_at: ratatoskr_identifiers::timestamp::WireTimestamp
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::extensions: ratatoskr_identifiers::wire::Extensions
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::outcome: ratatoskr_channel_digest_contracts::ChannelDigestOutcome
+pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::output_language: ratatoskr_channel_digest_contracts::OutputLanguage
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::recap: core::option::Option<ratatoskr_channel_digest_contracts::ChannelDigestRecapDocument>
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::recap_id: core::option::Option<uuid::Uuid>
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::result_digest: core::option::Option<ratatoskr_identifiers::blob::ContentDigest>
@@ -2737,6 +2748,8 @@ pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::result_id: rata
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::run_id: ratatoskr_channel_digest_contracts::ChannelDigestRunId
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::safe_failure_class: core::option::Option<ratatoskr_channel_digest_contracts::ChannelDigestFailureClass>
 pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::sources: alloc::vec::Vec<ratatoskr_channel_digest_contracts::ChannelDigestCitedSource>
+pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::trigger: ratatoskr_channel_digest_contracts::ChannelDigestRunTriggerKind
+pub ratatoskr_channel_digest_contracts::ChannelDigestResultView::window: ratatoskr_channel_digest_contracts::DigestWindow
 pub ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::digest_run_id: ratatoskr_channel_digest_contracts::ChannelDigestRunId
 pub ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::extensions: ratatoskr_identifiers::wire::Extensions
 pub ratatoskr_channel_digest_contracts::ChannelDigestRunRequested::idempotency_key: ratatoskr_channel_digest_contracts::ChannelDigestIdempotencyKey
@@ -2770,15 +2783,13 @@ pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::o
 pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::channel_username: ratatoskr_channel_digest_contracts::ChannelUsername
 pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::enabled: bool
 pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::extensions: ratatoskr_identifiers::wire::Extensions
-pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::last_read: ratatoskr_channel_digest_contracts::ChannelLastRead
+pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::read_state: ratatoskr_channel_digest_contracts::ChannelReadState
+pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::read_state_at: core::option::Option<ratatoskr_identifiers::timestamp::WireTimestamp>
 pub ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::subscription_id: ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::Available
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::Available::last_read_at: ratatoskr_identifiers::timestamp::WireTimestamp
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::NotFound
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::NotFound::last_read_at: ratatoskr_identifiers::timestamp::WireTimestamp
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::NotReadYet
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::Unavailable
-pub ratatoskr_channel_digest_contracts::ChannelLastRead::Unavailable::last_read_at: ratatoskr_identifiers::timestamp::WireTimestamp
+pub ratatoskr_channel_digest_contracts::ChannelReadState::Available
+pub ratatoskr_channel_digest_contracts::ChannelReadState::NotFound
+pub ratatoskr_channel_digest_contracts::ChannelReadState::NotReadYet
+pub ratatoskr_channel_digest_contracts::ChannelReadState::Unavailable
 pub ratatoskr_channel_digest_contracts::DigestWindow::end_at: ratatoskr_identifiers::timestamp::WireTimestamp
 pub ratatoskr_channel_digest_contracts::DigestWindow::start_at: ratatoskr_identifiers::timestamp::WireTimestamp
 pub ratatoskr_channel_digest_contracts::KnowledgeChannelDigestRecapCompleted::analysis_ref: ratatoskr_channel_digest_contracts::KnowledgeAnalysisRef
@@ -3000,16 +3011,16 @@ pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Erro
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::Owned = T
-pub type ratatoskr_channel_digest_contracts::ChannelLastRead::Error = <U as core::convert::TryFrom<T>>::Error
-pub type ratatoskr_channel_digest_contracts::ChannelLastRead::Error = never
-pub type ratatoskr_channel_digest_contracts::ChannelLastRead::Output = T
-pub type ratatoskr_channel_digest_contracts::ChannelLastRead::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelPostLink::Err = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelPostLink::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_channel_digest_contracts::ChannelPostLink::Error = never
 pub type ratatoskr_channel_digest_contracts::ChannelPostLink::Error = ratatoskr_identifiers::error::IdentifierError
 pub type ratatoskr_channel_digest_contracts::ChannelPostLink::Output = T
 pub type ratatoskr_channel_digest_contracts::ChannelPostLink::Owned = T
+pub type ratatoskr_channel_digest_contracts::ChannelReadState::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_channel_digest_contracts::ChannelReadState::Error = never
+pub type ratatoskr_channel_digest_contracts::ChannelReadState::Output = T
+pub type ratatoskr_channel_digest_contracts::ChannelReadState::Owned = T
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Err = ratatoskr_channel_digest_contracts::ChannelDigestContractError
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_channel_digest_contracts::ChannelUsername::Error = never
@@ -3100,8 +3111,8 @@ pub unsafe fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionId::c
 pub unsafe fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionPage::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionSetRequested::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_channel_digest_contracts::ChannelDigestSubscriptionView::clone_to_uninit(&self, *mut u8)
-pub unsafe fn ratatoskr_channel_digest_contracts::ChannelLastRead::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_channel_digest_contracts::ChannelPostLink::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_channel_digest_contracts::ChannelReadState::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_channel_digest_contracts::ChannelUsername::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_channel_digest_contracts::DigestChannelCount::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_channel_digest_contracts::DigestOccurrenceRef::clone_to_uninit(&self, *mut u8)

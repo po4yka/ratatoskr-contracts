@@ -36,7 +36,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:856176b5d160e388607295a68aa12c5b2ffadae68be677580842193552ef5299",
+    "source_digest": "sha256:341d7232bfa1f95dbe5163bd5ec9550226d7592b93fb88a965d80bd1ea96221d",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -70,9 +70,20 @@
           "description": "Whether the subscription currently feeds digest runs.",
           "type": "boolean"
         },
-        "last_read": {
-          "description": "How the last read of the channel ended.",
-          "$ref": "#/$defs/ChannelLastRead"
+        "read_state": {
+          "description": "What the last read of the channel found.",
+          "$ref": "#/$defs/ChannelReadState"
+        },
+        "read_state_at": {
+          "description": "Instant of that read, by the clock of the digest service. Absent exactly for\n`not_read_yet`; decoding refuses any other combination.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WireTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "subscription_id": {
           "description": "Identity of the subscription.",
@@ -83,84 +94,33 @@
       "required": [
         "channel_username",
         "enabled",
-        "last_read",
+        "read_state",
         "subscription_id"
       ],
       "x-ratatoskr-unknown-policy": "preserve"
     },
-    "ChannelLastRead": {
-      "description": "How the last read of a channel at Telegram ended.\n\nA read belongs to the channel and not to the subscription: a run of any subscriber counts.\nA read that Telegram delays leaves the value before it. Closed on purpose: a client branches on\nit to tell the user whether the username has to be corrected.",
+    "ChannelReadState": {
+      "description": "What the last read of a subscribed channel found at Telegram.\n\nIt is a state of the subscription of this owner and not of the channel, so a read for another\nowner does not show. Closed on purpose: a client branches on it to tell the user whether the\nusername has to be corrected.",
       "oneOf": [
         {
-          "description": "No run has read the channel yet.",
-          "type": "object",
-          "properties": {
-            "state": {
-              "type": "string",
-              "const": "not_read_yet"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "state"
-          ]
+          "description": "The channel was not read for this subscription yet.",
+          "type": "string",
+          "const": "not_read_yet"
         },
         {
           "description": "The channel was found and read, completely or in part.",
-          "type": "object",
-          "properties": {
-            "last_read_at": {
-              "description": "Instant at which the read ended, by the clock of the digest service.",
-              "$ref": "#/$defs/WireTimestamp"
-            },
-            "state": {
-              "type": "string",
-              "const": "available"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "last_read_at",
-            "state"
-          ]
+          "type": "string",
+          "const": "available"
         },
         {
           "description": "Telegram knows no public channel with this username.",
-          "type": "object",
-          "properties": {
-            "last_read_at": {
-              "description": "Instant at which the read ended, by the clock of the digest service.",
-              "$ref": "#/$defs/WireTimestamp"
-            },
-            "state": {
-              "type": "string",
-              "const": "not_found"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "last_read_at",
-            "state"
-          ]
+          "type": "string",
+          "const": "not_found"
         },
         {
           "description": "The channel could not be read for another reason, such as an outage or a private channel.",
-          "type": "object",
-          "properties": {
-            "last_read_at": {
-              "description": "Instant at which the read ended, by the clock of the digest service.",
-              "$ref": "#/$defs/WireTimestamp"
-            },
-            "state": {
-              "type": "string",
-              "const": "unavailable"
-            }
-          },
-          "additionalProperties": false,
-          "required": [
-            "last_read_at",
-            "state"
-          ]
+          "type": "string",
+          "const": "unavailable"
         }
       ]
     },

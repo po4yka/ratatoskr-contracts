@@ -9,7 +9,7 @@
         "end_at": "2026-08-27T06:00:00Z"
       },
       "output_language": "ru",
-      "trigger_kind": "scheduled"
+      "trigger": "scheduled"
     }
   ]
 }

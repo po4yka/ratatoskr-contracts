@@ -2,11 +2,11 @@
   "$id": "urn:ratatoskr:contracts:channel_digest:v1:ChannelDigestResultView",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "ChannelDigestResultView",
-  "description": "Response of `GET /v1/results/{result_id}`.\n\nA completed or partial result carries the local linkage and the Knowledge-owned recap, which\nthe digest service returns only after the analysis identity and digest match the stored\ncompletion fact. A failed result is local and minimized to `result_id`, `run_id`, `outcome`\nand `safe_failure_class`. Absent optionals are not serialized.",
+  "description": "Response of `GET /v1/results/{result_id}`.\n\nA completed or partial result carries the local linkage and the Knowledge-owned recap, which\nthe digest service returns only after the analysis identity and digest match the stored\ncompletion fact. A failed result is local and has none of it: only the members of a\nsummary, with `safe_failure_class`. Absent optionals are not serialized.",
   "type": "object",
   "properties": {
     "citation_count": {
-      "description": "Number of citations the recap carries. Absent for a failed result.",
+      "description": "Number of sources that went into the context of the recap, the same as\n`coverage.included_count`. It is not the number of citations. Absent for a failed result.",
       "type": [
         "integer",
         "null"
@@ -15,9 +15,17 @@
       "maximum": 65535,
       "minimum": 0
     },
+    "created_at": {
+      "description": "Instant the digest service recorded the result, on its own clock.",
+      "$ref": "#/$defs/WireTimestamp"
+    },
     "outcome": {
       "description": "How the result ended.",
       "$ref": "#/$defs/ChannelDigestOutcome"
+    },
+    "output_language": {
+      "description": "Language that the run asked for, also when the result failed.",
+      "$ref": "#/$defs/OutputLanguage"
     },
     "recap": {
       "description": "The recap itself, written by Knowledge. Absent for a failed result.",
@@ -69,19 +77,31 @@
       ]
     },
     "sources": {
-      "description": "One entry for each revision that the recap cites, however often it cites it, and none for\nanother revision. The order has no meaning. Absent for a failed result.",
+      "description": "The origin of the cited revisions, each once, in the order of their first citation: topics,\nthen notable items. A revision that the digest service does not have any more has no entry,\nso a reader must accept a citation without a source. Absent for a failed result.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/ChannelDigestCitedSource"
       },
       "maxItems": 100
+    },
+    "trigger": {
+      "description": "What started the run.",
+      "$ref": "#/$defs/ChannelDigestRunTriggerKind"
+    },
+    "window": {
+      "description": "Closed-open publication window that the run covered.",
+      "$ref": "#/$defs/DigestWindow"
     }
   },
   "additionalProperties": true,
   "required": [
+    "created_at",
     "outcome",
+    "output_language",
     "result_id",
-    "run_id"
+    "run_id",
+    "trigger",
+    "window"
   ],
   "x-ratatoskr-provenance": {
     "canonical_source": "ratatoskr_channel_digest_contracts::ChannelDigestResultView",
@@ -91,7 +111,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:7be72208ed5aa406f9ddc24f8b4c6305124f781040e8ddf9e96e5f7f7941369f",
+    "source_digest": "sha256:4de7ae1a16f0d583fad1d7f60609047e69b3e2417e8918afd2e774e92beb6d35",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -356,6 +376,21 @@
       "format": "uuid",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
+    "ChannelDigestRunTriggerKind": {
+      "description": "What started a digest run. The words are the `kind` of\n[`ChannelDigestRunTrigger`](crate::ChannelDigestRunTrigger).",
+      "oneOf": [
+        {
+          "description": "The user asked for the digest.",
+          "type": "string",
+          "const": "on_demand"
+        },
+        {
+          "description": "The schedule of the digests was due.",
+          "type": "string",
+          "const": "scheduled"
+        }
+      ]
+    },
     "ChannelPostLink": {
       "title": "ChannelPostLink",
       "description": "Public address of one post, `https://t.me/<username>/<message_id>`, without a query or a\nfragment. The post can be gone from Telegram.",
@@ -429,6 +464,25 @@
       "type": "integer",
       "maximum": 100,
       "minimum": 1
+    },
+    "DigestWindow": {
+      "description": "Closed-open UTC source window for one digest run.",
+      "type": "object",
+      "properties": {
+        "end_at": {
+          "description": "Exclusive upper bound.",
+          "$ref": "#/$defs/WireTimestamp"
+        },
+        "start_at": {
+          "description": "Inclusive lower bound.",
+          "$ref": "#/$defs/WireTimestamp"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "end_at",
+        "start_at"
+      ]
     },
     "OutputLanguage": {
       "description": "Language of the requested first-version recap projection.",

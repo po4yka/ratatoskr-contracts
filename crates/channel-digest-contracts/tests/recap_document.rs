@@ -59,6 +59,10 @@ fn view(sources: &[Value]) -> Value {
         "result_id": "018f0000-0000-7000-8000-000000000d01",
         "run_id": "018f0000-0000-7000-8000-000000000a02",
         "outcome": "partial",
+        "window": { "start_at": "2026-08-26T06:00:00Z", "end_at": "2026-08-27T06:00:00Z" },
+        "output_language": "en",
+        "trigger": "scheduled",
+        "created_at": "2026-08-27T06:00:00Z",
         "recap_id": "018f0000-0000-7000-8000-000000000e01",
         "citation_count": 2,
         "result_digest": { "algorithm": "sha256", "hex": DIGEST },
@@ -162,7 +166,7 @@ fn a_recap_outside_the_bounds_is_refused() {
 }
 
 #[test]
-fn a_view_has_one_source_for_each_cited_revision() {
+fn a_view_explains_cited_revisions_once_and_in_their_order() {
     let decode = |sources: &[Value]| {
         serde_json::from_value::<ChannelDigestResultView>(view(sources)).expect("decodes")
     };
@@ -174,9 +178,18 @@ fn a_view_has_one_source_for_each_cited_revision() {
         view(&complete)
     );
 
+    // A revision that the service no longer has leaves a citation without a source.
+    for gap in [
+        vec![source(FIRST, 11)],
+        vec![source(SECOND, 12)],
+        Vec::new(),
+    ] {
+        decode(&gap).validate().expect("a gap is allowed");
+    }
+
     let uncited = "channel-post-revision:018f0000-0000-7000-8000-000000000b03";
     for wrong in [
-        vec![source(FIRST, 11)],
+        vec![source(SECOND, 12), source(FIRST, 11)],
         vec![source(FIRST, 11), source(SECOND, 12), source(uncited, 13)],
         vec![source(FIRST, 11), source(SECOND, 12), source(SECOND, 12)],
     ] {
@@ -192,15 +205,16 @@ fn a_view_has_one_source_for_each_cited_revision() {
         .expect("an object")
         .remove("sources");
     let without: ChannelDigestResultView = serde_json::from_value(without).expect("decodes");
-    assert_eq!(
-        without.validate(),
-        Err(ChannelDigestContractError::SourcesMismatch)
-    );
+    without.validate().expect("no source at all is a gap too");
 
     let failed: ChannelDigestResultView = serde_json::from_value(json!({
         "result_id": "018f0000-0000-7000-8000-000000000d02",
         "run_id": "018f0000-0000-7000-8000-000000000a03",
         "outcome": "failed",
+        "window": { "start_at": "2026-08-26T06:00:00Z", "end_at": "2026-08-27T06:00:00Z" },
+        "output_language": "en",
+        "trigger": "scheduled",
+        "created_at": "2026-08-27T06:00:00Z",
         "safe_failure_class": "provider_unavailable"
     }))
     .expect("decodes");

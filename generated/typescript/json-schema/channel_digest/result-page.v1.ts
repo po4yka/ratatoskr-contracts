@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:31c7026708a49c123ac438256436ca1a2c370f43943a90461f2366848e665959
+ * source_digest: sha256:29cd5c9d19841eb7fd9c3565e499478d41d3498cdd84935b8b00ab3eac0e6e8e
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -85,7 +85,7 @@ export interface ChannelDigestResultSummary {
  /**
   * What started the run.
   */
- trigger_kind: ChannelDigestRunTriggerKind;
+ trigger: ChannelDigestRunTriggerKind;
  /**
   * Closed-open publication window that the run covered.
   */

@@ -12,9 +12,9 @@ use std::collections::BTreeSet;
 use ratatoskr_identifiers::{ContentDigest, Extensions, WireTimestamp, wire_string_newtype};
 
 use crate::{
-    ChannelDigestCitation, ChannelDigestCitedSource, ChannelDigestContractError,
-    ChannelDigestRecapDocument, ChannelDigestResultId, ChannelDigestRunId,
-    ChannelDigestSubscriptionId, ChannelUsername, DigestWindow, OutputLanguage,
+    ChannelDigestCitedSource, ChannelDigestContractError, ChannelDigestRecapDocument,
+    ChannelDigestResultId, ChannelDigestRunId, ChannelDigestSubscriptionId, ChannelUsername,
+    DigestWindow, OutputLanguage,
 };
 
 wire_string_newtype! {
@@ -62,33 +62,34 @@ pub enum ChannelDigestRunTriggerKind {
     Scheduled,
 }
 
-/// How the last read of a channel at Telegram ended.
+/// What the last read of a subscribed channel found at Telegram.
 ///
-/// A read belongs to the channel and not to the subscription: a run of any subscriber counts.
-/// A read that Telegram delays leaves the value before it. Closed on purpose: a client branches on
-/// it to tell the user whether the username has to be corrected.
+/// It is a state of the subscription of this owner and not of the channel, so a read for another
+/// owner does not show. Closed on purpose: a client branches on it to tell the user whether the
+/// username has to be corrected.
 #[derive(
-    Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    serde::Serialize,
+    serde::Deserialize,
+    schemars::JsonSchema,
 )]
-#[serde(tag = "state", rename_all = "snake_case", deny_unknown_fields)]
-pub enum ChannelLastRead {
-    /// No run has read the channel yet.
-    NotReadYet {},
+#[serde(rename_all = "snake_case")]
+pub enum ChannelReadState {
+    /// The channel was not read for this subscription yet.
+    NotReadYet,
     /// The channel was found and read, completely or in part.
-    Available {
-        /// Instant at which the read ended, by the clock of the digest service.
-        last_read_at: WireTimestamp,
-    },
+    Available,
     /// Telegram knows no public channel with this username.
-    NotFound {
-        /// Instant at which the read ended, by the clock of the digest service.
-        last_read_at: WireTimestamp,
-    },
+    NotFound,
     /// The channel could not be read for another reason, such as an outage or a private channel.
-    Unavailable {
-        /// Instant at which the read ended, by the clock of the digest service.
-        last_read_at: WireTimestamp,
-    },
+    Unavailable,
 }
 
 /// How a digest result ended.
@@ -120,9 +121,7 @@ pub enum ChannelDigestOutcome {
 }
 
 /// One owner subscription to a public channel.
-#[derive(
-    Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
-)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, schemars::JsonSchema)]
 pub struct ChannelDigestSubscriptionView {
     /// Identity of the subscription.
     pub subscription_id: ChannelDigestSubscriptionId,
@@ -133,12 +132,63 @@ pub struct ChannelDigestSubscriptionView {
     /// Whether the subscription currently feeds digest runs.
     pub enabled: bool,
 
-    /// How the last read of the channel ended.
-    pub last_read: ChannelLastRead,
+    /// What the last read of the channel found.
+    pub read_state: ChannelReadState,
+
+    /// Instant of that read, by the clock of the digest service. Absent exactly for
+    /// `not_read_yet`; decoding refuses any other combination.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub read_state_at: Option<WireTimestamp>,
 
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]
     pub extensions: Extensions,
+}
+
+impl ChannelDigestSubscriptionView {
+    /// Checks that `read_state_at` is absent exactly for `not_read_yet`. Decoding runs it.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ChannelDigestContractError::ReadStateMismatch`] for any other combination.
+    pub fn validate(&self) -> Result<(), ChannelDigestContractError> {
+        if (self.read_state == ChannelReadState::NotReadYet) == self.read_state_at.is_none() {
+            Ok(())
+        } else {
+            Err(ChannelDigestContractError::ReadStateMismatch)
+        }
+    }
+}
+
+#[derive(serde::Deserialize)]
+struct ChannelDigestSubscriptionViewWire {
+    subscription_id: ChannelDigestSubscriptionId,
+    channel_username: ChannelUsername,
+    enabled: bool,
+    read_state: ChannelReadState,
+    #[serde(default)]
+    read_state_at: Option<WireTimestamp>,
+    #[serde(flatten)]
+    extensions: Extensions,
+}
+
+impl<'de> serde::Deserialize<'de> for ChannelDigestSubscriptionView {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let wire = ChannelDigestSubscriptionViewWire::deserialize(deserializer)?;
+        let view = Self {
+            subscription_id: wire.subscription_id,
+            channel_username: wire.channel_username,
+            enabled: wire.enabled,
+            read_state: wire.read_state,
+            read_state_at: wire.read_state_at,
+            extensions: wire.extensions,
+        };
+        view.validate().map_err(serde::de::Error::custom)?;
+        Ok(view)
+    }
 }
 
 /// Response of `GET /v1/subscriptions`: the owner's subscriptions, newest first.
@@ -183,7 +233,7 @@ pub struct ChannelDigestResultSummary {
     pub output_language: OutputLanguage,
 
     /// What started the run.
-    pub trigger_kind: ChannelDigestRunTriggerKind,
+    pub trigger: ChannelDigestRunTriggerKind,
 
     /// Instant the digest service recorded the result, on its own clock.
     pub created_at: WireTimestamp,
@@ -214,8 +264,8 @@ pub struct ChannelDigestResultPage {
 ///
 /// A completed or partial result carries the local linkage and the Knowledge-owned recap, which
 /// the digest service returns only after the analysis identity and digest match the stored
-/// completion fact. A failed result is local and minimized to `result_id`, `run_id`, `outcome`
-/// and `safe_failure_class`. Absent optionals are not serialized.
+/// completion fact. A failed result is local and has none of it: only the members of a
+/// summary, with `safe_failure_class`. Absent optionals are not serialized.
 #[derive(
     Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
 )]
@@ -229,12 +279,25 @@ pub struct ChannelDigestResultView {
     /// How the result ended.
     pub outcome: ChannelDigestOutcome,
 
+    /// Closed-open publication window that the run covered.
+    pub window: DigestWindow,
+
+    /// Language that the run asked for, also when the result failed.
+    pub output_language: OutputLanguage,
+
+    /// What started the run.
+    pub trigger: ChannelDigestRunTriggerKind,
+
+    /// Instant the digest service recorded the result, on its own clock.
+    pub created_at: WireTimestamp,
+
     /// Knowledge's analysis identity of the recap, a bare canonical UUID. Absent for a failed
     /// result.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub recap_id: Option<uuid::Uuid>,
 
-    /// Number of citations the recap carries. Absent for a failed result.
+    /// Number of sources that went into the context of the recap, the same as
+    /// `coverage.included_count`. It is not the number of citations. Absent for a failed result.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub citation_count: Option<u16>,
 
@@ -246,8 +309,9 @@ pub struct ChannelDigestResultView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub recap: Option<ChannelDigestRecapDocument>,
 
-    /// One entry for each revision that the recap cites, however often it cites it, and none for
-    /// another revision. The order has no meaning. Absent for a failed result.
+    /// The origin of the cited revisions, each once, in the order of their first citation: topics,
+    /// then notable items. A revision that the digest service does not have any more has no entry,
+    /// so a reader must accept a citation without a source. Absent for a failed result.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[schemars(length(max = 100))]
     pub sources: Vec<ChannelDigestCitedSource>,
@@ -262,22 +326,27 @@ pub struct ChannelDigestResultView {
 }
 
 impl ChannelDigestResultView {
-    /// Checks that `sources` explains exactly the cited revisions. The digest service runs it
-    /// before it answers; decoding does not, so a reader still gets a view with a gap.
+    /// Checks that each entry of `sources` explains a cited revision, once and in the order of the
+    /// first citation. The digest service runs it before it answers; decoding does not. A cited
+    /// revision without a source is no error.
     ///
     /// # Errors
     ///
-    /// Returns [`ChannelDigestContractError::SourcesMismatch`] when a cited revision has no
-    /// source, or when a source is repeated or not cited.
+    /// Returns [`ChannelDigestContractError::SourcesMismatch`] when a source is repeated, not
+    /// cited or out of order.
     pub fn validate(&self) -> Result<(), ChannelDigestContractError> {
         let citations = self
             .recap
             .iter()
             .flat_map(ChannelDigestRecapDocument::citations);
-        let cited: BTreeSet<&str> = citations.map(ChannelDigestCitation::as_str).collect();
-        let sources = self.sources.iter().map(|source| source.citation.as_str());
-        let explained: BTreeSet<&str> = sources.collect();
-        if explained.len() == self.sources.len() && explained == cited {
+        let mut seen = BTreeSet::new();
+        let mut cited = citations.filter(|citation| seen.insert(citation.as_str()));
+        // `any` moves on in `cited`, so each source has to come after the one before it.
+        let in_order = self
+            .sources
+            .iter()
+            .all(|source| cited.any(|citation| *citation == source.citation));
+        if in_order {
             Ok(())
         } else {
             Err(ChannelDigestContractError::SourcesMismatch)
