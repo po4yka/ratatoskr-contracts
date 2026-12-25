@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:07971646d3c06b01249b95071dab5c9f0560cdeda18293f01b3d1aa4ab03ecc3
+ * source_digest: sha256:14833bc5e4179c9da400015554f346a42ceea59a18aa36184b3cd1fb4154ebb6
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -19,7 +19,8 @@ export interface RepositoryPreviewResponse {
   */
  account_ref?: GitHubAccountRef | null;
  /**
-  * Actions available to the authenticated caller.
+  * Actions available to the authenticated caller. Never `untrack` or `unstar`; see
+  * [`RepositoryActionCapability`].
   */
  available_actions: RepositoryActionCapability[];
  /**
@@ -58,9 +59,13 @@ export type GitHubRepositoryNumericId = number;
 export type GitHubRepositoryUrl = string;
 
 /**
- * Repository actions currently available to the authenticated caller.
+ * What a caller can ask for a repository.
+ *
+ * The preview and the capability document announce only `metadata`, `track` and `star`, because the
+ * released clients read both as closed lists. A client offers `untrack` and `unstar` from the
+ * `tracked` and `starred` of the read routes of `ratatoskr-github`.
  */
-export type RepositoryActionCapability = "metadata" | "track" | "star";
+export type RepositoryActionCapability = "metadata" | "track" | "star" | "untrack" | "unstar";
 
 /**
  * Bounded repository description supplied as analysis input.

@@ -143,6 +143,18 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
     (
         "platform.notification_raised",
         Side::Producer,
+        "ratatoskr-instagram",
+        "the service does not publish evt.platform.notification.raised.v1 yet",
+    ),
+    (
+        "platform.notification_raised",
+        Side::Producer,
+        "ratatoskr-threads",
+        "the service does not publish evt.platform.notification.raised.v1 yet",
+    ),
+    (
+        "platform.notification_raised",
+        Side::Producer,
         "ratatoskr-channel-digests",
         "the service does not publish evt.platform.notification.raised.v1 yet",
     ),

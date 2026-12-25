@@ -1,0 +1,10 @@
+{
+  "mode": "untrack",
+  "target": {
+    "github_repository_numeric_id": 42,
+    "repository_full_name": "owner/repository",
+    "canonical_url": "https://github.com/owner/repository"
+  },
+  "confirmation_evidence_ref": "telegram-confirmation:018f0000-0000-7000-8000-000000000605",
+  "idempotency_key": "telegram-github-action.018f0000-0000-7000-8000-000000000608"
+}

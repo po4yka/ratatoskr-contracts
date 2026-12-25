@@ -107,10 +107,14 @@ impl schemars::JsonSchema for GitHubRepositoryNumericId {
 pub enum RepositoryInteractionContractError {
     /// GitHub repository numeric identities are positive.
     ZeroRepositoryNumericId,
-    /// A provider-star action did not name the acting connected account.
+    /// A `star` or `unstar` action did not name the acting connected account.
     MissingStarAccount,
-    /// A non-star action attempted to attach an acting provider account.
+    /// An action that changes nothing at GitHub named an acting provider account.
     UnexpectedAccount,
+    /// An action other than `untrack` did not name the confirmation of the user.
+    MissingConfirmationEvidence,
+    /// `untrack` named a confirmation, which it does not need.
+    UnexpectedConfirmationEvidence,
     /// A wire aggregate contradicted the component outcomes beside it.
     InconsistentAggregate,
 }
@@ -121,11 +125,15 @@ impl core::fmt::Display for RepositoryInteractionContractError {
             Self::ZeroRepositoryNumericId => {
                 formatter.write_str("GitHub repository numeric identity must be positive")
             }
-            Self::MissingStarAccount => {
-                formatter.write_str("star mode requires a connected GitHub account reference")
-            }
-            Self::UnexpectedAccount => {
-                formatter.write_str("only star mode accepts a connected GitHub account reference")
+            Self::MissingStarAccount => formatter
+                .write_str("star and unstar modes require a connected GitHub account reference"),
+            Self::UnexpectedAccount => formatter.write_str(
+                "only star and unstar modes accept a connected GitHub account reference",
+            ),
+            Self::MissingConfirmationEvidence => formatter
+                .write_str("every mode but untrack needs a confirmation evidence reference"),
+            Self::UnexpectedConfirmationEvidence => {
+                formatter.write_str("untrack mode refuses a confirmation evidence reference")
             }
             Self::InconsistentAggregate => {
                 formatter.write_str("repository action aggregate contradicts component outcomes")
@@ -160,7 +168,11 @@ pub struct RepositoryPreviewTarget {
     pub canonical_url: GitHubRepositoryUrl,
 }
 
-/// Repository actions currently available to the authenticated caller.
+/// What a caller can ask for a repository.
+///
+/// The preview and the capability document announce only `metadata`, `track` and `star`, because the
+/// released clients read both as closed lists. A client offers `untrack` and `unstar` from the
+/// `tracked` and `starred` of the read routes of `ratatoskr-github`.
 #[derive(
     Debug,
     Clone,
@@ -183,6 +195,10 @@ pub enum RepositoryActionCapability {
     Track,
     /// Provider star plus the catalog and desired backup steps.
     Star,
+    /// Undoes `track`: removes the watch of the user. The star at GitHub stays.
+    Untrack,
+    /// Undoes `star`: removes the star at GitHub.
+    Unstar,
 }
 
 /// A bounded repository preview returned by GitHub Catalog.
@@ -204,11 +220,14 @@ pub struct RepositoryPreviewResponse {
     /// Acting connected-account reference when available.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_ref: Option<GitHubAccountRef>,
-    /// Actions available to the authenticated caller.
+    /// Actions available to the authenticated caller. Never `untrack` or `unstar`; see
+    /// [`RepositoryActionCapability`].
     pub available_actions: Vec<RepositoryActionCapability>,
 }
 
-/// A confirmed request to apply one repository mode.
+/// A request to apply one repository mode.
+///
+/// The user confirmed every mode but `untrack`, which changes nothing outside Ratatoskr.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(try_from = "RepositoryActionRequestWire")]
 pub struct RepositoryActionRequest {
@@ -216,44 +235,60 @@ pub struct RepositoryActionRequest {
     pub mode: RepositoryActionCapability,
     /// Exact stable target returned by preview.
     pub target: RepositoryPreviewTarget,
-    /// Acting connected account when required by the mode.
+    /// Acting connected account. `star` and `unstar` need it, and every other mode refuses it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub account_ref: Option<GitHubAccountRef>,
-    /// Opaque reference proving the caller completed its confirmation flow.
-    pub confirmation_evidence_ref: ConfirmationEvidenceRef,
+    /// Opaque reference proving the caller completed its confirmation flow. Every mode needs it but
+    /// `untrack`, which refuses it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confirmation_evidence_ref: Option<ConfirmationEvidenceRef>,
     /// Opaque key that gives one logical action a stable request identity.
     pub idempotency_key: RepositoryActionIdempotencyKey,
 }
 
 impl RepositoryActionRequest {
-    /// Validates and constructs one confirmed repository action.
+    /// Validates and constructs one repository action.
     ///
     /// # Errors
     ///
-    /// [`RepositoryInteractionContractError::MissingStarAccount`] when `star` has no account;
-    /// [`RepositoryInteractionContractError::UnexpectedAccount`] when another mode has one.
+    /// [`RepositoryInteractionContractError::MissingStarAccount`] when `star` or `unstar` has no
+    /// account; [`RepositoryInteractionContractError::UnexpectedAccount`] when another mode has one;
+    /// [`RepositoryInteractionContractError::MissingConfirmationEvidence`] when a mode other than
+    /// `untrack` has no confirmation;
+    /// [`RepositoryInteractionContractError::UnexpectedConfirmationEvidence`] when `untrack` has one.
     pub fn new(
         mode: RepositoryActionCapability,
         target: RepositoryPreviewTarget,
         account_ref: Option<GitHubAccountRef>,
-        confirmation_evidence_ref: ConfirmationEvidenceRef,
+        confirmation_evidence_ref: Option<ConfirmationEvidenceRef>,
         idempotency_key: RepositoryActionIdempotencyKey,
     ) -> Result<Self, RepositoryInteractionContractError> {
-        match (mode, account_ref.as_ref()) {
-            (RepositoryActionCapability::Star, None) => {
-                Err(RepositoryInteractionContractError::MissingStarAccount)
-            }
-            (RepositoryActionCapability::Metadata | RepositoryActionCapability::Track, Some(_)) => {
-                Err(RepositoryInteractionContractError::UnexpectedAccount)
-            }
-            _ => Ok(Self {
-                mode,
-                target,
-                account_ref,
-                confirmation_evidence_ref,
-                idempotency_key,
-            }),
+        let changes_star = matches!(
+            mode,
+            RepositoryActionCapability::Star | RepositoryActionCapability::Unstar
+        );
+        match (changes_star, account_ref.is_some()) {
+            (true, false) => return Err(RepositoryInteractionContractError::MissingStarAccount),
+            (false, true) => return Err(RepositoryInteractionContractError::UnexpectedAccount),
+            _ => {}
         }
+        let confirmed = !matches!(mode, RepositoryActionCapability::Untrack);
+        match (confirmed, confirmation_evidence_ref.is_some()) {
+            (true, false) => {
+                return Err(RepositoryInteractionContractError::MissingConfirmationEvidence);
+            }
+            (false, true) => {
+                return Err(RepositoryInteractionContractError::UnexpectedConfirmationEvidence);
+            }
+            _ => {}
+        }
+        Ok(Self {
+            mode,
+            target,
+            account_ref,
+            confirmation_evidence_ref,
+            idempotency_key,
+        })
     }
 }
 
@@ -266,10 +301,12 @@ struct RepositoryActionRequestWire {
     /// Exact stable target returned by preview.
     target: RepositoryPreviewTarget,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    /// Acting connected account when required by the mode.
+    /// Acting connected account. `star` and `unstar` need it, and every other mode refuses it.
     account_ref: Option<GitHubAccountRef>,
-    /// Opaque reference proving the caller completed its confirmation flow.
-    confirmation_evidence_ref: ConfirmationEvidenceRef,
+    /// Opaque reference proving the caller completed its confirmation flow. Every mode needs it but
+    /// `untrack`, which refuses it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    confirmation_evidence_ref: Option<ConfirmationEvidenceRef>,
     /// Opaque key that gives one logical action a stable request identity.
     idempotency_key: RepositoryActionIdempotencyKey,
 }
@@ -381,6 +418,9 @@ pub enum RepositoryActionSkipReason {
     NotApplicable,
     /// A prerequisite component did not establish the state required to continue.
     PrerequisiteFailed,
+    /// Only for the desired backup after `untrack` or `unstar`: the user keeps the repository in
+    /// another way, for example with a star, so the policy stays as it is.
+    StillHeld,
 }
 
 /// Truthful outcome of the metadata component.
@@ -411,6 +451,34 @@ pub enum RepositoryMetadataOutcome {
     },
 }
 
+/// Truthful outcome of the watch component, which only `untrack` has.
+#[derive(
+    Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
+)]
+#[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
+#[non_exhaustive]
+pub enum RepositoryWatchOutcome {
+    /// The watch of the user was removed.
+    Succeeded,
+    /// The user had no watch on the repository.
+    AlreadyApplied,
+    /// Policy refused the component before it was attempted.
+    Refused {
+        /// Safe refusal class.
+        reason: RepositoryActionRefusalReason,
+    },
+    /// The attempted component failed.
+    Failed {
+        /// Safe failure class.
+        reason: RepositoryActionFailureReason,
+    },
+    /// The component was not attempted.
+    Skipped {
+        /// Safe skip class.
+        reason: RepositoryActionSkipReason,
+    },
+}
+
 /// Truthful outcome of the provider-star component.
 #[derive(
     Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
@@ -418,9 +486,10 @@ pub enum RepositoryMetadataOutcome {
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 #[non_exhaustive]
 pub enum RepositoryProviderStarOutcome {
-    /// GitHub acknowledged the provider star mutation.
+    /// GitHub acknowledged the change: the star is there after `star` and gone after `unstar`.
     Succeeded,
-    /// GitHub already had the repository starred by the acting account.
+    /// GitHub already had the wanted state for the acting account: a star for `star`, none for
+    /// `unstar`.
     AlreadyApplied,
     /// Policy refused the component before a provider mutation was attempted.
     Refused {
@@ -446,7 +515,8 @@ pub enum RepositoryProviderStarOutcome {
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 #[non_exhaustive]
 pub enum RepositoryDesiredBackupOutcome {
-    /// The desired policy was accepted for publication; backup completion is not implied.
+    /// The change of the desired policy was accepted for publication. It never means that a backup
+    /// was made, or that a backup or a mirror ended.
     Accepted,
     /// The same desired policy had already been accepted.
     AlreadyApplied,
@@ -467,7 +537,7 @@ pub enum RepositoryDesiredBackupOutcome {
     },
 }
 
-/// Aggregate truth derived from the three repository-action components.
+/// Aggregate truth derived from the repository-action components that are there.
 #[derive(
     Debug,
     Clone,
@@ -496,7 +566,7 @@ pub enum RepositoryActionAggregate {
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(try_from = "RepositoryActionResultWire")]
 pub struct RepositoryActionResult {
-    /// Aggregate outcome derived from the three component facts.
+    /// Aggregate outcome derived from the component facts that are there.
     pub aggregate: RepositoryActionAggregate,
     /// Metadata component fact.
     pub metadata: RepositoryMetadataOutcome,
@@ -504,22 +574,48 @@ pub struct RepositoryActionResult {
     pub provider_star: RepositoryProviderStarOutcome,
     /// Desired-backup component fact.
     pub desired_backup: RepositoryDesiredBackupOutcome,
+    /// Watch component fact. Only the answer to `untrack` has it. In every other answer it is
+    /// absent, because the released clients refuse an unknown member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub watch: Option<RepositoryWatchOutcome>,
 }
 
 impl RepositoryActionResult {
-    /// Constructs a result and derives its aggregate from the supplied component facts.
+    /// Constructs a result without a watch and derives its aggregate from the component facts.
     #[must_use]
     pub fn new(
         metadata: RepositoryMetadataOutcome,
         provider_star: RepositoryProviderStarOutcome,
         desired_backup: RepositoryDesiredBackupOutcome,
     ) -> Self {
-        let aggregate = derive_aggregate(&metadata, &provider_star, &desired_backup);
+        Self::derive(metadata, provider_star, desired_backup, None)
+    }
+
+    /// Adds the watch component of an `untrack` and derives the aggregate again.
+    #[must_use]
+    pub fn with_watch(self, watch: RepositoryWatchOutcome) -> Self {
+        Self::derive(
+            self.metadata,
+            self.provider_star,
+            self.desired_backup,
+            Some(watch),
+        )
+    }
+
+    fn derive(
+        metadata: RepositoryMetadataOutcome,
+        provider_star: RepositoryProviderStarOutcome,
+        desired_backup: RepositoryDesiredBackupOutcome,
+        watch: Option<RepositoryWatchOutcome>,
+    ) -> Self {
+        let aggregate =
+            derive_aggregate(&metadata, &provider_star, &desired_backup, watch.as_ref());
         Self {
             aggregate,
             metadata,
             provider_star,
             desired_backup,
+            watch,
         }
     }
 }
@@ -528,7 +624,7 @@ impl RepositoryActionResult {
 #[serde(deny_unknown_fields)]
 #[schemars(rename = "RepositoryActionResult")]
 struct RepositoryActionResultWire {
-    /// Aggregate outcome derived from the three component facts.
+    /// Aggregate outcome derived from the component facts that are there.
     aggregate: RepositoryActionAggregate,
     /// Metadata component fact.
     metadata: RepositoryMetadataOutcome,
@@ -536,6 +632,10 @@ struct RepositoryActionResultWire {
     provider_star: RepositoryProviderStarOutcome,
     /// Desired-backup component fact.
     desired_backup: RepositoryDesiredBackupOutcome,
+    /// Watch component fact. Only the answer to `untrack` has it. In every other answer it is
+    /// absent, because the released clients refuse an unknown member.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    watch: Option<RepositoryWatchOutcome>,
 }
 
 impl schemars::JsonSchema for RepositoryActionResult {
@@ -556,7 +656,12 @@ impl TryFrom<RepositoryActionResultWire> for RepositoryActionResult {
     type Error = RepositoryInteractionContractError;
 
     fn try_from(wire: RepositoryActionResultWire) -> Result<Self, Self::Error> {
-        let result = Self::new(wire.metadata, wire.provider_star, wire.desired_backup);
+        let result = Self::derive(
+            wire.metadata,
+            wire.provider_star,
+            wire.desired_backup,
+            wire.watch,
+        );
         if result.aggregate == wire.aggregate {
             Ok(result)
         } else {
@@ -576,11 +681,13 @@ fn derive_aggregate(
     metadata: &RepositoryMetadataOutcome,
     provider_star: &RepositoryProviderStarOutcome,
     desired_backup: &RepositoryDesiredBackupOutcome,
+    watch: Option<&RepositoryWatchOutcome>,
 ) -> RepositoryActionAggregate {
     let classes = [
         metadata_class(metadata),
         provider_star_class(provider_star),
         desired_backup_class(desired_backup),
+        watch.map_or(ComponentClass::Skipped, watch_class),
     ];
     let positive = classes
         .iter()
@@ -625,5 +732,17 @@ fn desired_backup_class(outcome: &RepositoryDesiredBackupOutcome) -> ComponentCl
         RepositoryDesiredBackupOutcome::Refused { .. }
         | RepositoryDesiredBackupOutcome::Failed { .. } => ComponentClass::Negative,
         RepositoryDesiredBackupOutcome::Skipped { .. } => ComponentClass::Skipped,
+    }
+}
+
+fn watch_class(outcome: &RepositoryWatchOutcome) -> ComponentClass {
+    match outcome {
+        RepositoryWatchOutcome::Succeeded | RepositoryWatchOutcome::AlreadyApplied => {
+            ComponentClass::Positive
+        }
+        RepositoryWatchOutcome::Refused { .. } | RepositoryWatchOutcome::Failed { .. } => {
+            ComponentClass::Negative
+        }
+        RepositoryWatchOutcome::Skipped { .. } => ComponentClass::Skipped,
     }
 }

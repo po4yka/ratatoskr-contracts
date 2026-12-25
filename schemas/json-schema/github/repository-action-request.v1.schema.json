@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "account_ref": {
-      "description": "Acting connected account when required by the mode.",
+      "description": "Acting connected account. `star` and `unstar` need it, and every other mode refuses it.",
       "anyOf": [
         {
           "$ref": "#/$defs/GitHubAccountRef"
@@ -16,8 +16,15 @@
       ]
     },
     "confirmation_evidence_ref": {
-      "description": "Opaque reference proving the caller completed its confirmation flow.",
-      "$ref": "#/$defs/ConfirmationEvidenceRef"
+      "description": "Opaque reference proving the caller completed its confirmation flow. Every mode needs it but\n`untrack`, which refuses it.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfirmationEvidenceRef"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "idempotency_key": {
       "description": "Opaque key that gives one logical action a stable request identity.",
@@ -34,7 +41,6 @@
   },
   "additionalProperties": false,
   "required": [
-    "confirmation_evidence_ref",
     "idempotency_key",
     "mode",
     "target"
@@ -47,7 +53,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:67b1d27763ac31f68073b723af28a805f13bcb202ba50c9310b8eb2a27c855e4",
+    "source_digest": "sha256:4f10e89248916ee37e5299f3051483c84f36a42358024f8e56056ee374b52158",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "$defs": {
@@ -91,7 +97,7 @@
       "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
     },
     "RepositoryActionCapability": {
-      "description": "Repository actions currently available to the authenticated caller.",
+      "description": "What a caller can ask for a repository.\n\nThe preview and the capability document announce only `metadata`, `track` and `star`, because the\nreleased clients read both as closed lists. A client offers `untrack` and `unstar` from the\n`tracked` and `starred` of the read routes of `ratatoskr-github`.",
       "oneOf": [
         {
           "description": "Catalog metadata only.",
@@ -107,6 +113,16 @@
           "description": "Provider star plus the catalog and desired backup steps.",
           "type": "string",
           "const": "star"
+        },
+        {
+          "description": "Undoes `track`: removes the watch of the user. The star at GitHub stays.",
+          "type": "string",
+          "const": "untrack"
+        },
+        {
+          "description": "Undoes `star`: removes the star at GitHub.",
+          "type": "string",
+          "const": "unstar"
         }
       ]
     },

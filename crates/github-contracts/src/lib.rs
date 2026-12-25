@@ -18,6 +18,7 @@ pub use crate::interactions::{
     RepositoryActionResult, RepositoryActionSkipReason, RepositoryDesiredBackupOutcome,
     RepositoryInteractionContractError, RepositoryMetadataOutcome, RepositoryPreviewRequest,
     RepositoryPreviewResponse, RepositoryPreviewTarget, RepositoryProviderStarOutcome,
+    RepositoryWatchOutcome,
 };
 pub use crate::sync::{GitHubSyncMode, GitHubSyncRequested};
 pub use crate::values::{

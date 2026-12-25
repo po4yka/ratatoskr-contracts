@@ -7,12 +7,12 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:59b76c28569f53fce8e0da599054dc78976ee0831df190e6e43d500f4d07618f
+ * source_digest: sha256:839a8ef8fa93a883715779f1b4ec74f0ad7bf2f84ac7dd1eb96357a3d389ea3e
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 export interface RepositoryActionResult {
  /**
-  * Aggregate outcome derived from the three component facts.
+  * Aggregate outcome derived from the component facts that are there.
   */
  aggregate: RepositoryActionAggregate;
  /**
@@ -27,10 +27,15 @@ export interface RepositoryActionResult {
   * Provider-star component fact.
   */
  provider_star: RepositoryProviderStarOutcome;
+ /**
+  * Watch component fact. Only the answer to `untrack` has it. In every other answer it is
+  * absent, because the released clients refuse an unknown member.
+  */
+ watch?: RepositoryWatchOutcome | null;
 }
 
 /**
- * Aggregate truth derived from the three repository-action components.
+ * Aggregate truth derived from the repository-action components that are there.
  */
 export type RepositoryActionAggregate = "succeeded" | "partial" | "failed";
 
@@ -47,7 +52,7 @@ export type RepositoryActionRefusalReason = "not_authorized" | "account_required
 /**
  * Safe reasons why a repository-action component was not attempted.
  */
-export type RepositoryActionSkipReason = "not_applicable" | "prerequisite_failed";
+export type RepositoryActionSkipReason = "not_applicable" | "prerequisite_failed" | "still_held";
 
 /**
  * Truthful outcome of desired-backup-policy handling.
@@ -63,3 +68,8 @@ export type RepositoryMetadataOutcome = { status: "succeeded"; } | { status: "al
  * Truthful outcome of the provider-star component.
  */
 export type RepositoryProviderStarOutcome = { status: "succeeded"; } | { status: "already_applied"; } | { /** * Safe refusal class. */ reason: RepositoryActionRefusalReason; status: "refused"; } | { /** * Safe failure class. */ reason: RepositoryActionFailureReason; status: "failed"; } | { /** * Safe skip class. */ reason: RepositoryActionSkipReason; status: "skipped"; };
+
+/**
+ * Truthful outcome of the watch component, which only `untrack` has.
+ */
+export type RepositoryWatchOutcome = { status: "succeeded"; } | { status: "already_applied"; } | { /** * Safe refusal class. */ reason: RepositoryActionRefusalReason; status: "refused"; } | { /** * Safe failure class. */ reason: RepositoryActionFailureReason; status: "failed"; } | { /** * Safe skip class. */ reason: RepositoryActionSkipReason; status: "skipped"; };

@@ -72,6 +72,21 @@ rejected_by    = ["json_schema", "serde"]
 error_contains = 'provider_access'
 reason         = "The action carrier contains only stable references; provider access material must stay inside GitHub Catalog."
 
+["github/repository-action-request/invalid/unstar-without-confirmation.json"]
+rejected_by    = ["serde"]
+error_contains = 'needs a confirmation evidence reference'
+reason         = "Removing a star changes GitHub, so the user confirms it. The schema cannot tie a member to the mode."
+
+["github/repository-action-request/invalid/untrack-with-confirmation.json"]
+rejected_by    = ["serde"]
+error_contains = 'untrack mode refuses a confirmation evidence reference'
+reason         = "Untracking changes nothing outside Ratatoskr, so there is no confirmation to refer to. The schema cannot tie a member to the mode."
+
+["github/repository-action-result/invalid/watch-left-out-of-aggregate.json"]
+rejected_by    = ["serde"]
+error_contains = 'aggregate contradicts component outcomes'
+reason         = "A watch that is there counts in the aggregate, so its failure beside a success is partial."
+
 ["github/repository-action-result/invalid/inconsistent-aggregate.json"]
 rejected_by    = ["serde"]
 error_contains = 'aggregate contradicts component outcomes'
