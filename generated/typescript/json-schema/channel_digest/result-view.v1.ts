@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:34dcb5f0b313435b477ecf729f6a0b873dabb0460daba05aa74c722c8aca08a0
+ * source_digest: sha256:871c3a4ec5ef680573779d0144768fa639075d3625574fe513aa5efe245b1592
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -66,9 +66,9 @@ export interface ChannelDigestResultView {
   */
  safe_failure_class?: ChannelDigestFailureClass | null;
  /**
-  * The origin of the cited revisions, each once, in the order of their first citation: topics,
-  * then notable items. A revision that the digest service does not have any more has no entry,
-  * so a reader must accept a citation without a source. Absent for a failed result.
+  * One entry for each cited revision that the digest service still knows, however often the recap
+  * cites it. A reader must accept a citation without an entry. The order has no meaning. Absent
+  * for a failed result.
   */
  sources?: ChannelDigestCitedSource[];
  /**

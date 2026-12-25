@@ -793,7 +793,7 @@ reason         = "Channel usernames are signed and hashed in their canonical low
 ["channel_digest/views/subscription-page/invalid/read-without-instant.json"]
 rejected_by    = ["serde"]
 error_contains = "the digest subscription read state contradicts its instant"
-reason         = "A read has an instant. Only a channel that was never read has none."
+reason         = "Every read state has an instant, except not_read_yet."
 
 ["channel_digest/views/result-view/invalid/unknown-outcome.json"]
 rejected_by    = ["json_schema", "serde"]

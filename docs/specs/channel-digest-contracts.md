@@ -85,17 +85,19 @@ excerpt, a stack trace, a URL, a credential or a result reference.
 
 - Both pages may have `next_cursor`, an opaque token of 1 to 512 characters from `A-Z a-z 0-9 _ -`. The reader sends it
   back as `cursor`. The last page has none.
-- A subscription has `read_state`, what the last read of its channel found:
+- A subscription has `read_state`, what Telegram last answered about its channel:
 
 | `read_state` | Meaning |
 |---|---|
-| `not_read_yet` | The channel was not read for this subscription yet |
-| `available` | The channel was found and read, completely or in part |
+| `not_read_yet` | No run of the owner has asked Telegram yet |
+| `available` | Telegram resolved the name to a public channel. Its posts can still have failed to load |
 | `not_found` | Telegram knows no public channel with this username |
-| `unavailable` | It could not be read for another reason, such as an outage or a private channel |
+| `unavailable` | Every request failed or was delayed, and Telegram has never answered for this subscription |
 
-- `read_state_at` is the instant of that read. It is absent exactly for `not_read_yet`; anything else fails to decode.
-- The state belongs to the subscription of this owner. A read for another owner of the same channel does not show.
+- A failure or a delay of Telegram keeps an earlier answer. Without a Telegram session the state stays `not_read_yet`.
+- `read_state_at` is the instant of the stored state. A later failure does not move the instant of an answer. It is
+  absent exactly for `not_read_yet`; anything else fails to decode. The JSON Schema cannot say this rule.
+- The state belongs to the subscription. Only the runs of its owner count.
 - A result summary has the `window`, the `output_language` and the `trigger` of its run, `on_demand` or `scheduled`, and
   `created_at`, also when the result failed. It has no recap text.
 - The page of subscriptions says nothing about the schedule. Platform answers that from its own schedules.
@@ -124,9 +126,9 @@ excerpt, a stack trace, a URL, a credential or a result reference.
 - A citation is `channel-post-revision:<uuid>`.
 - `sources` has the origin of the cited revisions: `citation`, `channel_username`, `published_at` and `public_link`,
   which is `https://t.me/<username>/<message_id>`. It never has the text of a post.
-- Each cited revision is there at most once, in the order of its first citation: topics, then notable items. A revision
-  that the digest service does not have any more has no entry, so a reader must accept a citation without a source. The
-  digest service checks the entries with `validate` before it answers; decoding does not.
+- Each cited revision that the digest service still knows has one entry. A reader must accept a citation without an
+  entry. The order has no meaning. The digest service refuses a repeated or uncited source with `validate` before it
+  answers; decoding does not.
 - A failed result has neither `recap` nor `sources`.
 
 The manifest itself is described in [`../CHANNEL_DIGEST_MANIFEST.md`](../CHANNEL_DIGEST_MANIFEST.md).

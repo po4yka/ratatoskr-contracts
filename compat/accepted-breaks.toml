@@ -46,7 +46,7 @@ reason = "The preview shares the enum with the request but never announces untra
 
 [[accepted]]
 schema = "schemas/json-schema/channel_digest/result-view.v1.schema.json"
-sha256 = "0b16241b174830d36f585844cb0c01dfdc98e75bb291abfdb4e8123fd40b5188"
+sha256 = "422bc75e6f37579686d051ec6f024a901dc2790ec838a756e8577d336bd66dac"
 reason = "The recap is typed with the members that Knowledge already stores, so its bytes do not change, and the digest service always knows the members of the run. Platform, the one consumer, keeps unknown members, so the digest service sends them first and Platform adopts the revision after it."
 
 [[accepted]]
@@ -56,7 +56,7 @@ reason = "The digest service always knows the three new members of a summary. Pl
 
 [[accepted]]
 schema = "schemas/json-schema/channel_digest/subscription-view.v1.schema.json"
-sha256 = "65cdafec02a526cb96e962f2a1714302d9e99dbeacc74c448a2237689e2933ff"
+sha256 = "dbec23bf2fc0a3182289f2eb77462becdc088411de5293dccc1cb8e20a6b1563"
 reason = "The digest service always knows read_state. Platform, the one consumer, keeps unknown members, so the digest service sends it first and Platform adopts the revision after it."
 
 [[accepted]]

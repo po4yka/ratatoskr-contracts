@@ -166,7 +166,7 @@ fn a_recap_outside_the_bounds_is_refused() {
 }
 
 #[test]
-fn a_view_explains_cited_revisions_once_and_in_their_order() {
+fn a_view_explains_a_cited_revision_at_most_once() {
     let decode = |sources: &[Value]| {
         serde_json::from_value::<ChannelDigestResultView>(view(sources)).expect("decodes")
     };
@@ -178,6 +178,9 @@ fn a_view_explains_cited_revisions_once_and_in_their_order() {
         view(&complete)
     );
 
+    decode(&[source(SECOND, 12), source(FIRST, 11)])
+        .validate()
+        .expect("the order has no meaning");
     // A revision that the service no longer has leaves a citation without a source.
     for gap in [
         vec![source(FIRST, 11)],
@@ -189,7 +192,6 @@ fn a_view_explains_cited_revisions_once_and_in_their_order() {
 
     let uncited = "channel-post-revision:018f0000-0000-7000-8000-000000000b03";
     for wrong in [
-        vec![source(SECOND, 12), source(FIRST, 11)],
         vec![source(FIRST, 11), source(SECOND, 12), source(uncited, 13)],
         vec![source(FIRST, 11), source(SECOND, 12), source(SECOND, 12)],
     ] {

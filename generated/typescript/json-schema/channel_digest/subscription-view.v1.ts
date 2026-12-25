@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:0d325c1d18c3a6001ec1edcc540650c62690e2e3ef2763d035a4a0f5eb03d0aa
+ * source_digest: sha256:ef9358a27e24baf43cd2ba2887fca6e680a576ea7a11e527bd773b2d3c3f5c5e
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -50,12 +50,13 @@ export interface ChannelDigestSubscriptionView {
   */
  enabled: boolean;
  /**
-  * What the last read of the channel found.
+  * What Telegram last answered about the channel.
   */
  read_state: ChannelReadState;
  /**
-  * Instant of that read, by the clock of the digest service. Absent exactly for
-  * `not_read_yet`; decoding refuses any other combination.
+  * Instant of the stored state, by the clock of the digest service. A later failure does not
+  * move the instant of an answer. Absent exactly for `not_read_yet`; decoding refuses any other
+  * combination.
   */
  read_state_at?: WireTimestamp | null;
  /**
@@ -66,11 +67,11 @@ export interface ChannelDigestSubscriptionView {
 }
 
 /**
- * What the last read of a subscribed channel found at Telegram.
+ * What Telegram last answered about the channel of a subscription.
  *
- * It is a state of the subscription of this owner and not of the channel, so a read for another
- * owner does not show. Closed on purpose: a client branches on it to tell the user whether the
- * username has to be corrected.
+ * It is a state of the subscription and not of the channel: only the runs of its owner count. A
+ * failure or a delay of Telegram keeps an earlier answer. Closed on purpose: a client branches on
+ * it to tell the user whether the username has to be corrected.
  */
 export type ChannelReadState = "not_read_yet" | "available" | "not_found" | "unavailable";
 

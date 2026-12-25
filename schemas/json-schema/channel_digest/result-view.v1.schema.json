@@ -77,7 +77,7 @@
       ]
     },
     "sources": {
-      "description": "The origin of the cited revisions, each once, in the order of their first citation: topics,\nthen notable items. A revision that the digest service does not have any more has no entry,\nso a reader must accept a citation without a source. Absent for a failed result.",
+      "description": "One entry for each cited revision that the digest service still knows, however often the recap\ncites it. A reader must accept a citation without an entry. The order has no meaning. Absent\nfor a failed result.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/ChannelDigestCitedSource"
@@ -111,7 +111,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:4de7ae1a16f0d583fad1d7f60609047e69b3e2417e8918afd2e774e92beb6d35",
+    "source_digest": "sha256:49e924cbb2fee5cfce7c8e8a3e2823b7615bc9d3336b2d39ce35f2686f6cb4d2",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",

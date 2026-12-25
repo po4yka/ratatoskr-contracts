@@ -1824,7 +1824,7 @@ pointer     = "ChannelDigestSubscriptionView#/properties/read_state_at"
 authority   = "producer_asserted"
 nullability = "omitted_when_absent"
 unit        = "instant_rfc3339_utc_canonical"
-note        = "Instant of the last read of the channel for this subscription, by the digest service clock. Absent exactly when read_state is not_read_yet."
+note        = "Instant of the stored read state of this subscription, by the digest service clock. A later failure does not move the instant of an answer. Absent exactly when read_state is not_read_yet."
 
 # ---------------------------------------------------------------------------
 [[contract]]

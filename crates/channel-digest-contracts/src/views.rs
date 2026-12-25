@@ -12,9 +12,9 @@ use std::collections::BTreeSet;
 use ratatoskr_identifiers::{ContentDigest, Extensions, WireTimestamp, wire_string_newtype};
 
 use crate::{
-    ChannelDigestCitedSource, ChannelDigestContractError, ChannelDigestRecapDocument,
-    ChannelDigestResultId, ChannelDigestRunId, ChannelDigestSubscriptionId, ChannelUsername,
-    DigestWindow, OutputLanguage,
+    ChannelDigestCitation, ChannelDigestCitedSource, ChannelDigestContractError,
+    ChannelDigestRecapDocument, ChannelDigestResultId, ChannelDigestRunId,
+    ChannelDigestSubscriptionId, ChannelUsername, DigestWindow, OutputLanguage,
 };
 
 wire_string_newtype! {
@@ -62,11 +62,11 @@ pub enum ChannelDigestRunTriggerKind {
     Scheduled,
 }
 
-/// What the last read of a subscribed channel found at Telegram.
+/// What Telegram last answered about the channel of a subscription.
 ///
-/// It is a state of the subscription of this owner and not of the channel, so a read for another
-/// owner does not show. Closed on purpose: a client branches on it to tell the user whether the
-/// username has to be corrected.
+/// It is a state of the subscription and not of the channel: only the runs of its owner count. A
+/// failure or a delay of Telegram keeps an earlier answer. Closed on purpose: a client branches on
+/// it to tell the user whether the username has to be corrected.
 #[derive(
     Debug,
     Clone,
@@ -82,13 +82,13 @@ pub enum ChannelDigestRunTriggerKind {
 )]
 #[serde(rename_all = "snake_case")]
 pub enum ChannelReadState {
-    /// The channel was not read for this subscription yet.
+    /// No run of the owner has asked Telegram yet.
     NotReadYet,
-    /// The channel was found and read, completely or in part.
+    /// Telegram resolved the name to a public channel. Its posts can still have failed to load.
     Available,
     /// Telegram knows no public channel with this username.
     NotFound,
-    /// The channel could not be read for another reason, such as an outage or a private channel.
+    /// Every request failed or was delayed, and Telegram has never answered for this subscription.
     Unavailable,
 }
 
@@ -132,11 +132,12 @@ pub struct ChannelDigestSubscriptionView {
     /// Whether the subscription currently feeds digest runs.
     pub enabled: bool,
 
-    /// What the last read of the channel found.
+    /// What Telegram last answered about the channel.
     pub read_state: ChannelReadState,
 
-    /// Instant of that read, by the clock of the digest service. Absent exactly for
-    /// `not_read_yet`; decoding refuses any other combination.
+    /// Instant of the stored state, by the clock of the digest service. A later failure does not
+    /// move the instant of an answer. Absent exactly for `not_read_yet`; decoding refuses any other
+    /// combination.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub read_state_at: Option<WireTimestamp>,
 
@@ -309,9 +310,9 @@ pub struct ChannelDigestResultView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub recap: Option<ChannelDigestRecapDocument>,
 
-    /// The origin of the cited revisions, each once, in the order of their first citation: topics,
-    /// then notable items. A revision that the digest service does not have any more has no entry,
-    /// so a reader must accept a citation without a source. Absent for a failed result.
+    /// One entry for each cited revision that the digest service still knows, however often the recap
+    /// cites it. A reader must accept a citation without an entry. The order has no meaning. Absent
+    /// for a failed result.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[schemars(length(max = 100))]
     pub sources: Vec<ChannelDigestCitedSource>,
@@ -326,27 +327,27 @@ pub struct ChannelDigestResultView {
 }
 
 impl ChannelDigestResultView {
-    /// Checks that each entry of `sources` explains a cited revision, once and in the order of the
-    /// first citation. The digest service runs it before it answers; decoding does not. A cited
-    /// revision without a source is no error.
+    /// Checks that each entry of `sources` explains a cited revision, and that none is repeated. The
+    /// digest service runs it before it answers; decoding does not. A cited revision without a
+    /// source is no error.
     ///
     /// # Errors
     ///
-    /// Returns [`ChannelDigestContractError::SourcesMismatch`] when a source is repeated, not
-    /// cited or out of order.
+    /// Returns [`ChannelDigestContractError::SourcesMismatch`] when a source is repeated or not
+    /// cited.
     pub fn validate(&self) -> Result<(), ChannelDigestContractError> {
         let citations = self
             .recap
             .iter()
             .flat_map(ChannelDigestRecapDocument::citations);
-        let mut seen = BTreeSet::new();
-        let mut cited = citations.filter(|citation| seen.insert(citation.as_str()));
-        // `any` moves on in `cited`, so each source has to come after the one before it.
-        let in_order = self
+        let mut unexplained: BTreeSet<&str> =
+            citations.map(ChannelDigestCitation::as_str).collect();
+        // Each source takes its citation out, so a second one for the same revision finds none.
+        if self
             .sources
             .iter()
-            .all(|source| cited.any(|citation| *citation == source.citation));
-        if in_order {
+            .all(|source| unexplained.remove(source.citation.as_str()))
+        {
             Ok(())
         } else {
             Err(ChannelDigestContractError::SourcesMismatch)
