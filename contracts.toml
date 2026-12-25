@@ -561,7 +561,7 @@ consumers      = ["ratatoskr-github"]
 crate_name     = "ratatoskr-github-contracts"
 canonical_path = "crates/github-contracts/src/interactions.rs"
 fixtures_dir   = "fixtures/github/repository-action-request"
-summary        = "Confirmed idempotent request for metadata, tracking, or provider-star behavior."
+summary        = "Idempotent request to add, track or star a repository, or to undo a track or a star."
 
 [[contract.root_type]]
 rust_path      = "ratatoskr_github_contracts::RepositoryActionRequest"
@@ -583,7 +583,7 @@ consumers      = ["ratatoskr-telegram"]
 crate_name     = "ratatoskr-github-contracts"
 canonical_path = "crates/github-contracts/src/interactions.rs"
 fixtures_dir   = "fixtures/github/repository-action-result"
-summary        = "Truthful aggregate plus metadata, provider-star, and desired-backup component outcomes."
+summary        = "Truthful aggregate plus metadata, provider-star, desired-backup and, for untrack, watch component outcomes."
 
 [[contract.root_type]]
 rust_path      = "ratatoskr_github_contracts::RepositoryActionResult"

@@ -7,18 +7,19 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:acf7a4422047040a8e8aeca093519d635b8ab89f2f227e3bab025c200f4de1e9
+ * source_digest: sha256:4071c47de5c9626fcffa35219bf7ab69536196e67117c4ff6e5a68c9d2d52e92
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 export interface RepositoryActionRequest {
  /**
-  * Acting connected account when required by the mode.
+  * Acting connected account. `star` and `unstar` need it, and every other mode refuses it.
   */
  account_ref?: GitHubAccountRef | null;
  /**
-  * Opaque reference proving the caller completed its confirmation flow.
+  * Opaque reference proving the caller completed its confirmation flow. Every mode needs it but
+  * `untrack`, which refuses it.
   */
- confirmation_evidence_ref: ConfirmationEvidenceRef;
+ confirmation_evidence_ref?: ConfirmationEvidenceRef | null;
  /**
   * Opaque key that gives one logical action a stable request identity.
   */
@@ -54,9 +55,13 @@ export type GitHubRepositoryNumericId = number;
 export type GitHubRepositoryUrl = string;
 
 /**
- * Repository actions currently available to the authenticated caller.
+ * What a caller can ask for a repository.
+ *
+ * The preview and the capability document announce only `metadata`, `track` and `star`, because the
+ * released clients read both as closed lists. A client offers `untrack` and `unstar` from the
+ * `tracked` and `starred` of the read routes of `ratatoskr-github`.
  */
-export type RepositoryActionCapability = "metadata" | "track" | "star";
+export type RepositoryActionCapability = "metadata" | "track" | "star" | "untrack" | "unstar";
 
 /**
  * Bounded opaque identity of one logical repository action.

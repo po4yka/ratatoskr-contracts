@@ -34,6 +34,7 @@ impl core::clone::Clone for ratatoskr_github_contracts::RepositoryPreviewRequest
 impl core::clone::Clone for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::clone::Clone for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::clone::Clone for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::clone::Clone for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::cmp::Eq for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::cmp::Eq for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::cmp::Eq for ratatoskr_github_contracts::GitHubAccountRef
@@ -61,6 +62,7 @@ impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryPreviewRequest
 impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::cmp::Eq for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::cmp::Ord for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::cmp::Ord for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::cmp::Ord for ratatoskr_github_contracts::GitHubAccountRef
@@ -110,6 +112,7 @@ impl core::cmp::PartialEq for ratatoskr_github_contracts::RepositoryPreviewReque
 impl core::cmp::PartialEq for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::cmp::PartialEq for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::cmp::PartialEq for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::cmp::PartialEq for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::cmp::PartialOrd for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::cmp::PartialOrd for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::cmp::PartialOrd for ratatoskr_github_contracts::GitHubAccountRef
@@ -176,6 +179,7 @@ impl core::fmt::Debug for ratatoskr_github_contracts::RepositoryPreviewRequest
 impl core::fmt::Debug for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::fmt::Debug for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::fmt::Debug for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::fmt::Debug for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::fmt::Display for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::fmt::Display for ratatoskr_github_contracts::GitHubAccountRef
 impl core::fmt::Display for ratatoskr_github_contracts::GitHubRepositoryUrl
@@ -245,6 +249,7 @@ impl core::marker::Forget for ratatoskr_github_contracts::RepositoryPreviewReque
 impl core::marker::Forget for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Forget for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Forget for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Forget for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::Freeze for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Freeze for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Freeze for ratatoskr_github_contracts::GitHubAccountRef
@@ -278,6 +283,7 @@ impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryPreviewReque
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Freeze for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::Move for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Move for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Move for ratatoskr_github_contracts::GitHubAccountRef
@@ -311,6 +317,7 @@ impl core::marker::Move for ratatoskr_github_contracts::RepositoryPreviewRequest
 impl core::marker::Move for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Move for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Move for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Move for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::Send for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Send for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Send for ratatoskr_github_contracts::GitHubAccountRef
@@ -344,6 +351,7 @@ impl core::marker::Send for ratatoskr_github_contracts::RepositoryPreviewRequest
 impl core::marker::Send for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Send for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Send for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Send for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::GitHubAccountRef
@@ -377,6 +385,7 @@ impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::Repositor
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::StructuralPartialEq for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::Sync for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Sync for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Sync for ratatoskr_github_contracts::GitHubAccountRef
@@ -410,6 +419,7 @@ impl core::marker::Sync for ratatoskr_github_contracts::RepositoryPreviewRequest
 impl core::marker::Sync for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Sync for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Sync for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Sync for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::Unpin for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::Unpin for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::Unpin for ratatoskr_github_contracts::GitHubAccountRef
@@ -443,6 +453,7 @@ impl core::marker::Unpin for ratatoskr_github_contracts::RepositoryPreviewReques
 impl core::marker::Unpin for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::Unpin for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::Unpin for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::Unpin for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::GitHubAccountRef
@@ -476,6 +487,7 @@ impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::RepositoryPreview
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::marker::UnsafeUnpin for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::GitHubAccountRef
@@ -509,6 +521,7 @@ impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::Rep
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::AnalysisFailureCode
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::GitHubAccountRef
@@ -542,6 +555,7 @@ impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::Reposi
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl core::panic::unwind_safe::UnwindSafe for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl core::str::traits::FromStr for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl core::str::traits::FromStr for ratatoskr_github_contracts::GitHubAccountRef
 impl core::str::traits::FromStr for ratatoskr_github_contracts::GitHubRepositoryUrl
@@ -595,6 +609,7 @@ impl schemars::JsonSchema for ratatoskr_github_contracts::RepositoryPreviewReque
 impl schemars::JsonSchema for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl schemars::JsonSchema for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl schemars::JsonSchema for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl schemars::JsonSchema for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::AnalysisFailureCode
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::GitHubAccountRef
@@ -627,6 +642,7 @@ impl serde_core::ser::Serialize for ratatoskr_github_contracts::RepositoryPrevie
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl serde_core::ser::Serialize for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl serde_core::ser::Serialize for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::AnalysisFailureCode
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::GitHubAccountRef
@@ -659,6 +675,7 @@ impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::Repos
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl<'de> serde_core::de::Deserialize<'de> for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::AnalysisFailureCode where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::ConfirmationEvidenceRef where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::GitHubAccountRef where U: core::convert::From<T>
@@ -692,6 +709,7 @@ impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::RepositoryPrev
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::RepositoryPreviewResponse where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::RepositoryPreviewTarget where U: core::convert::From<T>
 impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::RepositoryProviderStarOutcome where U: core::convert::From<T>
+impl<T, U> core::convert::Into<U> for ratatoskr_github_contracts::RepositoryWatchOutcome where U: core::convert::From<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::AnalysisFailureCode where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::ConfirmationEvidenceRef where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::GitHubAccountRef where U: core::convert::Into<T>
@@ -725,6 +743,7 @@ impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::RepositoryP
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::RepositoryPreviewResponse where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::RepositoryPreviewTarget where U: core::convert::Into<T>
 impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::RepositoryProviderStarOutcome where U: core::convert::Into<T>
+impl<T, U> core::convert::TryFrom<U> for ratatoskr_github_contracts::RepositoryWatchOutcome where U: core::convert::Into<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::AnalysisFailureCode where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::ConfirmationEvidenceRef where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::GitHubAccountRef where U: core::convert::TryFrom<T>
@@ -758,6 +777,7 @@ impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::RepositoryP
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::RepositoryPreviewResponse where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::RepositoryPreviewTarget where U: core::convert::TryFrom<T>
 impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::RepositoryProviderStarOutcome where U: core::convert::TryFrom<T>
+impl<T, U> core::convert::TryInto<U> for ratatoskr_github_contracts::RepositoryWatchOutcome where U: core::convert::TryFrom<T>
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::AnalysisFailureCode where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::GitHubAccountRef where T: core::clone::Clone
@@ -791,6 +811,7 @@ impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::RepositoryPreview
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::RepositoryPreviewResponse where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::RepositoryPreviewTarget where T: core::clone::Clone
 impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for ratatoskr_github_contracts::RepositoryWatchOutcome where T: core::clone::Clone
 impl<T> alloc::string::ToString for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: core::fmt::Display + ?core::marker::Sized
 impl<T> alloc::string::ToString for ratatoskr_github_contracts::GitHubAccountRef where T: core::fmt::Display + ?core::marker::Sized
 impl<T> alloc::string::ToString for ratatoskr_github_contracts::GitHubRepositoryUrl where T: core::fmt::Display + ?core::marker::Sized
@@ -832,6 +853,7 @@ impl<T> core::any::Any for ratatoskr_github_contracts::RepositoryPreviewRequest 
 impl<T> core::any::Any for ratatoskr_github_contracts::RepositoryPreviewResponse where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::RepositoryPreviewTarget where T: 'static + ?core::marker::Sized
 impl<T> core::any::Any for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for ratatoskr_github_contracts::RepositoryWatchOutcome where T: 'static + ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::AnalysisFailureCode where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::GitHubAccountRef where T: ?core::marker::Sized
@@ -865,6 +887,7 @@ impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::RepositoryPrevie
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::RepositoryPreviewResponse where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::RepositoryPreviewTarget where T: ?core::marker::Sized
 impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for ratatoskr_github_contracts::RepositoryWatchOutcome where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::AnalysisFailureCode where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::GitHubAccountRef where T: ?core::marker::Sized
@@ -898,6 +921,7 @@ impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::RepositoryPre
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::RepositoryPreviewResponse where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::RepositoryPreviewTarget where T: ?core::marker::Sized
 impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for ratatoskr_github_contracts::RepositoryWatchOutcome where T: ?core::marker::Sized
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::AnalysisFailureCode where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::GitHubAccountRef where T: core::clone::Clone
@@ -931,6 +955,7 @@ impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::RepositoryPre
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::RepositoryPreviewResponse where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::RepositoryPreviewTarget where T: core::clone::Clone
 impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for ratatoskr_github_contracts::RepositoryWatchOutcome where T: core::clone::Clone
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::AnalysisFailureCode
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::ConfirmationEvidenceRef
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::GitHubAccountRef
@@ -964,6 +989,7 @@ impl<T> core::convert::From<T> for ratatoskr_github_contracts::RepositoryPreview
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::RepositoryPreviewResponse
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::RepositoryPreviewTarget
 impl<T> core::convert::From<T> for ratatoskr_github_contracts::RepositoryProviderStarOutcome
+impl<T> core::convert::From<T> for ratatoskr_github_contracts::RepositoryWatchOutcome
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::AnalysisFailureCode where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::GitHubAccountRef where T: core::clone::Clone
@@ -997,6 +1023,7 @@ impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::RepositoryPreviewReq
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::RepositoryPreviewResponse where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::RepositoryPreviewTarget where T: core::clone::Clone
 impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: core::clone::Clone
+impl<T> dyn_clone::DynClone for ratatoskr_github_contracts::RepositoryWatchOutcome where T: core::clone::Clone
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::AnalysisFailureCode where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::ConfirmationEvidenceRef where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::GitHubAccountRef where T: for<'de> serde_core::de::Deserialize<'de>
@@ -1029,6 +1056,7 @@ impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::Reposit
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::RepositoryPreviewResponse where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::RepositoryPreviewTarget where T: for<'de> serde_core::de::Deserialize<'de>
 impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::RepositoryProviderStarOutcome where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for ratatoskr_github_contracts::RepositoryWatchOutcome where T: for<'de> serde_core::de::Deserialize<'de>
 pub const fn ratatoskr_github_contracts::GitHubRepositoryNumericId::get(self) -> u64
 pub const ratatoskr_github_contracts::ConfirmationEvidenceRef::EXAMPLES: &'static [&'static str]
 pub const ratatoskr_github_contracts::ConfirmationEvidenceRef::MAX_LEN: usize
@@ -1391,7 +1419,7 @@ pub fn ratatoskr_github_contracts::RepositoryActionRequest::fmt(&self, &mut core
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::from(T) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::into(self) -> U
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
-pub fn ratatoskr_github_contracts::RepositoryActionRequest::new(ratatoskr_github_contracts::RepositoryActionCapability, ratatoskr_github_contracts::RepositoryPreviewTarget, core::option::Option<ratatoskr_github_contracts::GitHubAccountRef>, ratatoskr_github_contracts::ConfirmationEvidenceRef, ratatoskr_github_contracts::RepositoryActionIdempotencyKey) -> core::result::Result<Self, ratatoskr_github_contracts::RepositoryInteractionContractError>
+pub fn ratatoskr_github_contracts::RepositoryActionRequest::new(ratatoskr_github_contracts::RepositoryActionCapability, ratatoskr_github_contracts::RepositoryPreviewTarget, core::option::Option<ratatoskr_github_contracts::GitHubAccountRef>, core::option::Option<ratatoskr_github_contracts::ConfirmationEvidenceRef>, ratatoskr_github_contracts::RepositoryActionIdempotencyKey) -> core::result::Result<Self, ratatoskr_github_contracts::RepositoryInteractionContractError>
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::schema_id() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::schema_name() -> alloc::borrow::Cow<'static, str>
 pub fn ratatoskr_github_contracts::RepositoryActionRequest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
@@ -1418,6 +1446,7 @@ pub fn ratatoskr_github_contracts::RepositoryActionResult::to_owned(&self) -> T
 pub fn ratatoskr_github_contracts::RepositoryActionResult::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryActionResult::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryActionResult::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_github_contracts::RepositoryActionResult::with_watch(self, ratatoskr_github_contracts::RepositoryWatchOutcome) -> Self
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::borrow(&self) -> &T
 pub fn ratatoskr_github_contracts::RepositoryActionSkipReason::borrow_mut(&mut self) -> &mut T
@@ -1763,6 +1792,25 @@ pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::to_owned(&self
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::__clone_box(&self, dyn_clone::sealed::Private) -> *mut ()
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::borrow(&self) -> &T
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::borrow_mut(&mut self) -> &mut T
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::clone(&self) -> Self
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::clone_into(&self, &mut T)
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::eq(&self, &Self) -> bool
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::from(T) -> T
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::inline_schema() -> bool
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::into(self) -> U
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::schema_name() -> alloc::borrow::Cow<'static, str>
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::to_owned(&self) -> T
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::try_from(U) -> core::result::Result<T, never>
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn ratatoskr_github_contracts::RepositoryWatchOutcome::type_id(&self) -> core::any::TypeId
 pub fn u64::from(ratatoskr_github_contracts::GitHubRepositoryNumericId) -> Self
 pub mod ratatoskr_github_contracts
 pub ratatoskr_github_contracts::AnalysisFailureCode::ContractInvalid
@@ -1785,6 +1833,8 @@ pub ratatoskr_github_contracts::RepositoryActionAggregate::Succeeded
 pub ratatoskr_github_contracts::RepositoryActionCapability::Metadata
 pub ratatoskr_github_contracts::RepositoryActionCapability::Star
 pub ratatoskr_github_contracts::RepositoryActionCapability::Track
+pub ratatoskr_github_contracts::RepositoryActionCapability::Unstar
+pub ratatoskr_github_contracts::RepositoryActionCapability::Untrack
 pub ratatoskr_github_contracts::RepositoryActionFailureReason::CatalogPersistenceFailed
 pub ratatoskr_github_contracts::RepositoryActionFailureReason::DependencyUnavailable
 pub ratatoskr_github_contracts::RepositoryActionFailureReason::OutcomeUnknown
@@ -1796,7 +1846,7 @@ pub ratatoskr_github_contracts::RepositoryActionRefusalReason::NotAuthorized
 pub ratatoskr_github_contracts::RepositoryActionRefusalReason::ScopeMissing
 pub ratatoskr_github_contracts::RepositoryActionRefusalReason::TargetChanged
 pub ratatoskr_github_contracts::RepositoryActionRequest::account_ref: core::option::Option<ratatoskr_github_contracts::GitHubAccountRef>
-pub ratatoskr_github_contracts::RepositoryActionRequest::confirmation_evidence_ref: ratatoskr_github_contracts::ConfirmationEvidenceRef
+pub ratatoskr_github_contracts::RepositoryActionRequest::confirmation_evidence_ref: core::option::Option<ratatoskr_github_contracts::ConfirmationEvidenceRef>
 pub ratatoskr_github_contracts::RepositoryActionRequest::idempotency_key: ratatoskr_github_contracts::RepositoryActionIdempotencyKey
 pub ratatoskr_github_contracts::RepositoryActionRequest::mode: ratatoskr_github_contracts::RepositoryActionCapability
 pub ratatoskr_github_contracts::RepositoryActionRequest::target: ratatoskr_github_contracts::RepositoryPreviewTarget
@@ -1804,8 +1854,10 @@ pub ratatoskr_github_contracts::RepositoryActionResult::aggregate: ratatoskr_git
 pub ratatoskr_github_contracts::RepositoryActionResult::desired_backup: ratatoskr_github_contracts::RepositoryDesiredBackupOutcome
 pub ratatoskr_github_contracts::RepositoryActionResult::metadata: ratatoskr_github_contracts::RepositoryMetadataOutcome
 pub ratatoskr_github_contracts::RepositoryActionResult::provider_star: ratatoskr_github_contracts::RepositoryProviderStarOutcome
+pub ratatoskr_github_contracts::RepositoryActionResult::watch: core::option::Option<ratatoskr_github_contracts::RepositoryWatchOutcome>
 pub ratatoskr_github_contracts::RepositoryActionSkipReason::NotApplicable
 pub ratatoskr_github_contracts::RepositoryActionSkipReason::PrerequisiteFailed
+pub ratatoskr_github_contracts::RepositoryActionSkipReason::StillHeld
 pub ratatoskr_github_contracts::RepositoryAnalysisAttributes::description: core::option::Option<ratatoskr_github_contracts::RepositoryDescription>
 pub ratatoskr_github_contracts::RepositoryAnalysisAttributes::primary_language: core::option::Option<ratatoskr_github_contracts::RepositoryLanguage>
 pub ratatoskr_github_contracts::RepositoryAnalysisAttributes::repository_full_name: ratatoskr_github_contracts::RepositoryFullName
@@ -1847,8 +1899,10 @@ pub ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Refused::reason:
 pub ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Skipped
 pub ratatoskr_github_contracts::RepositoryDesiredBackupOutcome::Skipped::reason: ratatoskr_github_contracts::RepositoryActionSkipReason
 pub ratatoskr_github_contracts::RepositoryInteractionContractError::InconsistentAggregate
+pub ratatoskr_github_contracts::RepositoryInteractionContractError::MissingConfirmationEvidence
 pub ratatoskr_github_contracts::RepositoryInteractionContractError::MissingStarAccount
 pub ratatoskr_github_contracts::RepositoryInteractionContractError::UnexpectedAccount
+pub ratatoskr_github_contracts::RepositoryInteractionContractError::UnexpectedConfirmationEvidence
 pub ratatoskr_github_contracts::RepositoryInteractionContractError::ZeroRepositoryNumericId
 pub ratatoskr_github_contracts::RepositoryMetadataOutcome::AlreadyApplied
 pub ratatoskr_github_contracts::RepositoryMetadataOutcome::Failed
@@ -1876,6 +1930,14 @@ pub ratatoskr_github_contracts::RepositoryProviderStarOutcome::Refused::reason: 
 pub ratatoskr_github_contracts::RepositoryProviderStarOutcome::Skipped
 pub ratatoskr_github_contracts::RepositoryProviderStarOutcome::Skipped::reason: ratatoskr_github_contracts::RepositoryActionSkipReason
 pub ratatoskr_github_contracts::RepositoryProviderStarOutcome::Succeeded
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::AlreadyApplied
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Failed
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Failed::reason: ratatoskr_github_contracts::RepositoryActionFailureReason
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Refused
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Refused::reason: ratatoskr_github_contracts::RepositoryActionRefusalReason
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Skipped
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Skipped::reason: ratatoskr_github_contracts::RepositoryActionSkipReason
+pub ratatoskr_github_contracts::RepositoryWatchOutcome::Succeeded
 pub struct ratatoskr_github_contracts::ConfirmationEvidenceRef(_)
 pub struct ratatoskr_github_contracts::GitHubAccountRef(_)
 pub struct ratatoskr_github_contracts::GitHubRepositoryNumericId(_)
@@ -2009,6 +2071,9 @@ pub type ratatoskr_github_contracts::RepositoryPreviewTarget::Owned = T
 pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Error = <U as core::convert::TryFrom<T>>::Error
 pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Error = never
 pub type ratatoskr_github_contracts::RepositoryProviderStarOutcome::Owned = T
+pub type ratatoskr_github_contracts::RepositoryWatchOutcome::Error = <U as core::convert::TryFrom<T>>::Error
+pub type ratatoskr_github_contracts::RepositoryWatchOutcome::Error = never
+pub type ratatoskr_github_contracts::RepositoryWatchOutcome::Owned = T
 pub unsafe fn ratatoskr_github_contracts::AnalysisFailureCode::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::ConfirmationEvidenceRef::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::GitHubAccountRef::clone_to_uninit(&self, *mut u8)
@@ -2042,3 +2107,4 @@ pub unsafe fn ratatoskr_github_contracts::RepositoryPreviewRequest::clone_to_uni
 pub unsafe fn ratatoskr_github_contracts::RepositoryPreviewResponse::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::RepositoryPreviewTarget::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_github_contracts::RepositoryProviderStarOutcome::clone_to_uninit(&self, *mut u8)
+pub unsafe fn ratatoskr_github_contracts::RepositoryWatchOutcome::clone_to_uninit(&self, *mut u8)

@@ -17,7 +17,7 @@
       ]
     },
     "available_actions": {
-      "description": "Actions available to the authenticated caller.",
+      "description": "Actions available to the authenticated caller. Never `untrack` or `unstar`; see\n[`RepositoryActionCapability`].",
       "type": "array",
       "items": {
         "$ref": "#/$defs/RepositoryActionCapability"
@@ -70,7 +70,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:b193acdb16576c633c53960c75956f9f4e6de62ed3fbc6ac532045ae4a779fec",
+    "source_digest": "sha256:157feb658490501f3dc70e118da7b1d8399fbb315d6462a4816d2df351bf384c",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "$defs": {
@@ -104,7 +104,7 @@
       "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"
     },
     "RepositoryActionCapability": {
-      "description": "Repository actions currently available to the authenticated caller.",
+      "description": "What a caller can ask for a repository.\n\nThe preview and the capability document announce only `metadata`, `track` and `star`, because the\nreleased clients read both as closed lists. A client offers `untrack` and `unstar` from the\n`tracked` and `starred` of the read routes of `ratatoskr-github`.",
       "oneOf": [
         {
           "description": "Catalog metadata only.",
@@ -120,6 +120,16 @@
           "description": "Provider star plus the catalog and desired backup steps.",
           "type": "string",
           "const": "star"
+        },
+        {
+          "description": "Undoes `track`: removes the watch of the user. The star at GitHub stays.",
+          "type": "string",
+          "const": "untrack"
+        },
+        {
+          "description": "Undoes `star`: removes the star at GitHub.",
+          "type": "string",
+          "const": "unstar"
         }
       ]
     },

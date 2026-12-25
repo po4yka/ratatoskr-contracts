@@ -1,0 +1,18 @@
+{
+  "aggregate": "succeeded",
+  "metadata": {
+    "status": "skipped",
+    "reason": "not_applicable"
+  },
+  "provider_star": {
+    "status": "skipped",
+    "reason": "not_applicable"
+  },
+  "desired_backup": {
+    "status": "skipped",
+    "reason": "still_held"
+  },
+  "watch": {
+    "status": "succeeded"
+  }
+}

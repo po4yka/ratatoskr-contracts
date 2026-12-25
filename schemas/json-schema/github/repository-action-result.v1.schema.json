@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "aggregate": {
-      "description": "Aggregate outcome derived from the three component facts.",
+      "description": "Aggregate outcome derived from the component facts that are there.",
       "$ref": "#/$defs/RepositoryActionAggregate"
     },
     "desired_backup": {
@@ -19,6 +19,17 @@
     "provider_star": {
       "description": "Provider-star component fact.",
       "$ref": "#/$defs/RepositoryProviderStarOutcome"
+    },
+    "watch": {
+      "description": "Watch component fact. Only the answer to `untrack` has it. In every other answer it is\nabsent, because the released clients refuse an unknown member.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RepositoryWatchOutcome"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "additionalProperties": false,
@@ -36,12 +47,12 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:3212b557163bda5b7abdedb3fdd66b3292bfbabf6d0bca70a64e1af8630338a7",
+    "source_digest": "sha256:6d35ca4fe0143757a795033ede356aaba62f5979a93a6ba572f0757df8be9027",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "$defs": {
     "RepositoryActionAggregate": {
-      "description": "Aggregate truth derived from the three repository-action components.",
+      "description": "Aggregate truth derived from the repository-action components that are there.",
       "oneOf": [
         {
           "description": "Every applicable attempted component reached a positive state.",
@@ -132,6 +143,11 @@
           "description": "A prerequisite component did not establish the state required to continue.",
           "type": "string",
           "const": "prerequisite_failed"
+        },
+        {
+          "description": "Only for the desired backup after `untrack` or `unstar`: the user keeps the repository in\nanother way, for example with a star, so the policy stays as it is.",
+          "type": "string",
+          "const": "still_held"
         }
       ]
     },
@@ -139,7 +155,7 @@
       "description": "Truthful outcome of desired-backup-policy handling.",
       "oneOf": [
         {
-          "description": "The desired policy was accepted for publication; backup completion is not implied.",
+          "description": "The change of the desired policy was accepted for publication. It never means that a backup\nwas made, or that a backup or a mirror ended.",
           "type": "object",
           "properties": {
             "status": {
@@ -319,7 +335,7 @@
       "description": "Truthful outcome of the provider-star component.",
       "oneOf": [
         {
-          "description": "GitHub acknowledged the provider star mutation.",
+          "description": "GitHub acknowledged the change: the star is there after `star` and gone after `unstar`.",
           "type": "object",
           "properties": {
             "status": {
@@ -333,7 +349,7 @@
           ]
         },
         {
-          "description": "GitHub already had the repository starred by the acting account.",
+          "description": "GitHub already had the wanted state for the acting account: a star for `star`, none for\n`unstar`.",
           "type": "object",
           "properties": {
             "status": {
@@ -367,6 +383,96 @@
         },
         {
           "description": "The attempted provider component failed.",
+          "type": "object",
+          "properties": {
+            "reason": {
+              "description": "Safe failure class.",
+              "$ref": "#/$defs/RepositoryActionFailureReason"
+            },
+            "status": {
+              "type": "string",
+              "const": "failed"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "reason",
+            "status"
+          ]
+        },
+        {
+          "description": "The component was not attempted.",
+          "type": "object",
+          "properties": {
+            "reason": {
+              "description": "Safe skip class.",
+              "$ref": "#/$defs/RepositoryActionSkipReason"
+            },
+            "status": {
+              "type": "string",
+              "const": "skipped"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "reason",
+            "status"
+          ]
+        }
+      ]
+    },
+    "RepositoryWatchOutcome": {
+      "description": "Truthful outcome of the watch component, which only `untrack` has.",
+      "oneOf": [
+        {
+          "description": "The watch of the user was removed.",
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "succeeded"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "description": "The user had no watch on the repository.",
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "const": "already_applied"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ]
+        },
+        {
+          "description": "Policy refused the component before it was attempted.",
+          "type": "object",
+          "properties": {
+            "reason": {
+              "description": "Safe refusal class.",
+              "$ref": "#/$defs/RepositoryActionRefusalReason"
+            },
+            "status": {
+              "type": "string",
+              "const": "refused"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "reason",
+            "status"
+          ]
+        },
+        {
+          "description": "The attempted component failed.",
           "type": "object",
           "properties": {
             "reason": {

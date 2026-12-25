@@ -33,3 +33,18 @@ reason = "The four new definitions are used only by the new optional members sou
 schema = "schemas/json-schema/commands/vault-backup-policy-apply-requested.v1.schema.json"
 sha256 = "156bd0cc6576dc0e5f1b287d5b93e42a80388e4811dfc1b027fe8e2049f9c822"
 reason = "The four new definitions are used only by the new optional members source and user_ids. Vault, the one consumer, drops an unknown member of an entry, so it reads both before GitHub sends them."
+
+[[accepted]]
+schema = "schemas/json-schema/github/repository-action-request.v1.schema.json"
+sha256 = "48de95090fb6879cd50ee993a642066e5e08ee3af58f006bc2939ab387d7802f"
+reason = "The old modes keep their bytes. ratatoskr-github, the one reader, refuses untrack and unstar until it adopts them, so it adopts them before a client sends one."
+
+[[accepted]]
+schema = "schemas/json-schema/github/repository-action-result.v1.schema.json"
+sha256 = "9956162567ec9e1101931d53d1bfdb0bb7b983307c32c79890e6cbfa7e6a31bc"
+reason = "still_held appears only in the answers to untrack and unstar, and watch only in the answer to untrack. A client that sends one of the two reads both."
+
+[[accepted]]
+schema = "schemas/json-schema/github/repository-preview-response.v1.schema.json"
+sha256 = "d4ba133badd11cf395c0a550416df5ce1e427ad2444d9ac8ebf07d45f8833431"
+reason = "The preview shares the enum with the request but never announces untrack or unstar, so its bytes do not change."
