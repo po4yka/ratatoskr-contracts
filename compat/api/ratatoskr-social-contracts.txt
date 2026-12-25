@@ -1590,7 +1590,6 @@ pub mod ratatoskr_social_contracts
 pub mod ratatoskr_social_contracts::data_export_receipt
 pub ratatoskr_social_contracts::AcquisitionMethod::BrowserExtension
 pub ratatoskr_social_contracts::AcquisitionMethod::DataExport
-pub ratatoskr_social_contracts::AcquisitionMethod::LegacyImport
 pub ratatoskr_social_contracts::AcquisitionMethod::OfficialApi
 pub ratatoskr_social_contracts::AcquisitionMethod::PublicResolution
 pub ratatoskr_social_contracts::AcquisitionMethod::SentLink
@@ -1602,7 +1601,6 @@ pub ratatoskr_social_contracts::RemovalReason::UserRequested
 pub ratatoskr_social_contracts::SavedAuthority::AuthoritativePlatformState
 pub ratatoskr_social_contracts::SavedAuthority::ExplicitUserCapture
 pub ratatoskr_social_contracts::SavedAuthority::ExportObservation
-pub ratatoskr_social_contracts::SavedAuthority::LegacyObservation
 pub ratatoskr_social_contracts::SocialAuthor::display_name: core::option::Option<ratatoskr_social_contracts::DisplayName>
 pub ratatoskr_social_contracts::SocialAuthor::external_author_id: ratatoskr_identifiers::entity::EntityLocalId
 pub ratatoskr_social_contracts::SocialAuthor::handle: core::option::Option<ratatoskr_social_contracts::AuthorHandle>
