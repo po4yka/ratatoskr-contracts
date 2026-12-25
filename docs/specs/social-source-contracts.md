@@ -15,8 +15,8 @@ The wire shapes of a saved social post. `ratatoskr-x`, `ratatoskr-instagram` and
 ## How it was saved
 
 - `acquisition` and `saved_authority` are closed. An unknown value is refused by both layers.
-- `acquisition` is `official_api`, `share_extension`, `browser_extension`, `sent_link`, `public_resolution`,
-  `data_export` or `legacy_import`. `sent_link` means that the user sent the link itself and Platform routed it by its
+- `acquisition` is `official_api`, `share_extension`, `browser_extension`, `sent_link`, `public_resolution` or
+  `data_export`. `sent_link` means that the user sent the link itself and Platform routed it by its
   address. `share_extension` means a share target that hands the post to the social service itself.
 - An explicit capture from Instagram or Threads is only ever `explicit_user_capture`, and nothing in the payload claims
   membership in a saved list of the provider. `authoritative_platform_state` is only for a platform that exposes its

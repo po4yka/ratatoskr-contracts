@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:fcb91e65da560cc9faa6a6c3201f826845a2e44a2e9aac68f2f4a00e099af43c
+ * source_digest: sha256:937c6d9ce7a4509915a7951af3fd4f3682cddd531aff91cffaf84e071f0c40fb
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -163,7 +163,7 @@ export interface SocialSourceSnapshot {
  * unrecognized method under a default is how provenance rots. Adding a variant is an additive
  * wire change that consumers adopt by upgrading.
  */
-export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "sent_link" | "public_resolution" | "data_export" | "legacy_import";
+export type AcquisitionMethod = "official_api" | "share_extension" | "browser_extension" | "sent_link" | "public_resolution" | "data_export";
 
 /**
  * A provider handle (screen name) in its bare form, without the `@` presentation prefix.
@@ -334,7 +334,7 @@ export type SafeMessage = string;
  * authoritative membership in the provider's native Saved list. An unknown authority must stop
  * processing — a consumer that guesses treats a maybe-saved source as saved.
  */
-export type SavedAuthority = "authoritative_platform_state" | "explicit_user_capture" | "export_observation" | "legacy_observation";
+export type SavedAuthority = "authoritative_platform_state" | "explicit_user_capture" | "export_observation";
 
 /**
  * The author of a social source, denormalized into the record.

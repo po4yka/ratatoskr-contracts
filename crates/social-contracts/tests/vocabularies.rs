@@ -20,7 +20,6 @@ fn every_spelled_variant_parses_and_round_trips() {
         "sent_link",
         "public_resolution",
         "data_export",
-        "legacy_import",
     ] {
         let wire = format!("\"{method}\"");
         let parsed: AcquisitionMethod = serde_json::from_str(&wire).expect(method);
@@ -31,7 +30,6 @@ fn every_spelled_variant_parses_and_round_trips() {
         "authoritative_platform_state",
         "explicit_user_capture",
         "export_observation",
-        "legacy_observation",
     ] {
         let wire = format!("\"{authority}\"");
         let parsed: SavedAuthority = serde_json::from_str(&wire).expect(authority);
@@ -64,6 +62,9 @@ fn unknown_values_are_rejected_not_guessed() {
     for rejected in [
         ("carrier_pigeon", "AcquisitionMethod"),
         ("platform_says_so", "SavedAuthority"),
+        // No service imports from the old monolith.
+        ("legacy_import", "AcquisitionMethod"),
+        ("legacy_observation", "SavedAuthority"),
         ("half", "CaptureCompleteness"),
         ("shadowbanned", "UpstreamAvailability"),
         ("cache_eviction", "RemovalReason"),
