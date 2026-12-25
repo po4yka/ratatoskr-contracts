@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:03eaad6043bdd5e8fb5ad37197702fae9f9e981da34d75b6ff4eb2a22db3a010
+ * source_digest: sha256:d5e3c399b7237eaa2b156625c3c782a8ac0b07aefdd915b6156a809039a4f425
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -44,6 +44,15 @@ export interface SocialCaptureRequested {
   * This lane never claims native provider Saved/bookmark authority.
   */
  saved_authority: SavedAuthority;
+ /**
+  * Plain text of the captured post, as the browser of the user showed it at `captured_at`.
+  * Omitted when there is none.
+  *
+  * The device of the user states it, not the provider. It holds no comments, no markup and
+  * nothing else of the page. Only a `browser_extension` capture carries it. The type does not
+  * check that; the owner does. Platform sends it only to Instagram and Threads.
+  */
+ text?: PostText | null;
  [key: string]: unknown;
 }
 
@@ -97,6 +106,17 @@ export type OperationId = string;
  * every supported platform serves permalinks over TLS.
  */
 export type PostPermalink = string;
+
+/**
+ * Normalized user-authored text: a post body, a caption, media alt text.
+ *
+ * Line breaks are content and survive verbatim (`\n`, `\r\n`, `\t`); every other C0
+ * control and DEL is banned so a post cannot smuggle terminal escapes into a renderer.
+ * The upper bound lives in `MAX_LEN` rather than the pattern: a bounded repetition that
+ * large does not compile, and the newtype already rejects over-long input before the
+ * pattern runs.
+ */
+export type PostText = string;
 
 /**
  * What the saved-state claim in this snapshot is worth.

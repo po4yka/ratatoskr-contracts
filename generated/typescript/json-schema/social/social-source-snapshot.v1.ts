@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:1c07d16712e5ac4e6521d0d619c662140c0bd28f89bbfe3eb62683c1c59614c3
+ * source_digest: sha256:fcb91e65da560cc9faa6a6c3201f826845a2e44a2e9aac68f2f4a00e099af43c
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -137,6 +137,9 @@ export interface SocialSourceSnapshot {
  /**
   * Normalized text of the post, with line breaks preserved. Absent for media-only posts
   * and for sources whose text was not obtainable.
+  *
+  * For `browser_extension` it can be the text that the browser of the user showed, which the
+  * provider did not confirm.
   */
  text?: PostText | null;
  /**

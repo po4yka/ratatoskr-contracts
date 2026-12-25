@@ -385,6 +385,16 @@ rejected_by = ["json_schema", "serde"]
 error_contains = "unsupported envelope schema_version 2"
 reason = "Command envelopes reject future schema versions rather than guessing their meaning."
 
+["commands/social.capture.requested.v1/invalid/empty-text.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'PostText'
+reason         = "A capture without a text leaves the member out. An empty text would be a second spelling of the same."
+
+["commands/social.capture.requested.v1/invalid/text-control-character.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'PostText'
+reason         = "The text comes from a page and is shown to the user later, so it must not carry a terminal escape."
+
 ["commands/social.capture.requested.v1/invalid/unknown-provider.json"]
 rejected_by = ["json_schema", "serde"]
 error_contains = "unknown variant `mastodon`"

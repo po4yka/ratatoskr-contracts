@@ -106,6 +106,9 @@ pub struct SocialSourceSnapshot {
 
     /// Normalized text of the post, with line breaks preserved. Absent for media-only posts
     /// and for sources whose text was not obtainable.
+    ///
+    /// For `browser_extension` it can be the text that the browser of the user showed, which the
+    /// provider did not confirm.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<PostText>,
 

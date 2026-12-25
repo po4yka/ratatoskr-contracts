@@ -1613,6 +1613,7 @@ pub ratatoskr_social_contracts::SocialCaptureRequested::operation_id: ratatoskr_
 pub ratatoskr_social_contracts::SocialCaptureRequested::original_permalink: ratatoskr_social_contracts::PostPermalink
 pub ratatoskr_social_contracts::SocialCaptureRequested::provider: ratatoskr_social_contracts::SocialCaptureProvider
 pub ratatoskr_social_contracts::SocialCaptureRequested::saved_authority: ratatoskr_social_contracts::SavedAuthority
+pub ratatoskr_social_contracts::SocialCaptureRequested::text: core::option::Option<ratatoskr_social_contracts::PostText>
 pub ratatoskr_social_contracts::SocialContractError::PartialWithoutWarning
 pub ratatoskr_social_contracts::SocialContractError::ReportConstruction(alloc::string::String)
 pub ratatoskr_social_contracts::SocialFolderMembership::folder_id: ratatoskr_identifiers::entity::EntityLocalId

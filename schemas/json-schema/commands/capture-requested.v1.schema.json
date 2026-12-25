@@ -32,6 +32,17 @@
     "saved_authority": {
       "description": "This lane never claims native provider Saved/bookmark authority.",
       "$ref": "#/$defs/SavedAuthority"
+    },
+    "text": {
+      "description": "Plain text of the captured post, as the browser of the user showed it at `captured_at`.\nOmitted when there is none.\n\nThe device of the user states it, not the provider. It holds no comments, no markup and\nnothing else of the page. Only a `browser_extension` capture carries it. The type does not\ncheck that; the owner does. Platform sends it only to Instagram and Threads.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PostText"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "additionalProperties": true,
@@ -52,7 +63,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:0cf0893712ce8016b978c516b204e71dec645f2530bbe64d92a2a52f5f86c512",
+    "source_digest": "sha256:d020ee2c9c3e80b4fdc81140a822485b3dc0c595133d768e66130749a49a893d",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -155,6 +166,16 @@
       ],
       "maxLength": 2048,
       "pattern": "^https://[!-~]{1,2000}$"
+    },
+    "PostText": {
+      "title": "PostText",
+      "description": "Normalized user-authored text: a post body, a caption, media alt text.\n\nLine breaks are content and survive verbatim (`\\n`, `\\r\\n`, `\\t`); every other C0\ncontrol and DEL is banned so a post cannot smuggle terminal escapes into a renderer.\nThe upper bound lives in `MAX_LEN` rather than the pattern: a bounded repetition that\nlarge does not compile, and the newtype already rejects over-long input before the\npattern runs.",
+      "type": "string",
+      "examples": [
+        "first line\nsecond line"
+      ],
+      "maxLength": 65536,
+      "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]+$"
     },
     "SavedAuthority": {
       "description": "What the saved-state claim in this snapshot is worth.\n\n**Closed on purpose.** `AGENTS.md`: never model Instagram or Threads explicit capture as\nauthoritative membership in the provider's native Saved list. An unknown authority must stop\nprocessing — a consumer that guesses treats a maybe-saved source as saved.",

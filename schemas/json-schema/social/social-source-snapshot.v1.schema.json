@@ -118,7 +118,7 @@
       "$ref": "#/$defs/SocialSourceId"
     },
     "text": {
-      "description": "Normalized text of the post, with line breaks preserved. Absent for media-only posts\nand for sources whose text was not obtainable.",
+      "description": "Normalized text of the post, with line breaks preserved. Absent for media-only posts\nand for sources whose text was not obtainable.\n\nFor `browser_extension` it can be the text that the browser of the user showed, which the\nprovider did not confirm.",
       "anyOf": [
         {
           "$ref": "#/$defs/PostText"
@@ -161,7 +161,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:b80a7b23b9721a72007780be2ec409d0cdff3313f25e0b89db7ae7c7de30b388",
+    "source_digest": "sha256:01b6bcbe39cc96f7120b58e2a04a2469779b76c56d2a34d4d746f76f30b029a3",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",

@@ -25,6 +25,8 @@ The wire shapes of a saved social post. `ratatoskr-x`, `ratatoskr-instagram` and
 
 ## Content
 
+- `text` is the text of the post, when one was obtained. With `browser_extension` it can be the text that the browser of
+  the user showed, or one that the service read from the provider. The snapshot does not say which of the two.
 - A media item has a kind token, a `BlobRef` and optional alt text. No payload carries media bytes. An unknown kind is
   kept.
 - A relation names its kind (quote, reply or repost) and the provider id of the target post on the same platform. A

@@ -32,8 +32,22 @@ post, and the outcome codes. The user chose the post in the browser extension or
 | `sent_link` | Sent the link itself through the bot, the web client or the share menu of a phone, and Platform routed it by its address | When Platform accepted it, by its clock |
 
 - The command does not say through which channel a sent link came.
-- It never carries provider credentials, cookies, a browser session, page content, or saved or bookmark state of the
-  provider.
+- It never carries provider credentials, cookies, a browser session, or saved or bookmark state of the provider.
+- The text of the one captured post is the only content of the page that it may carry.
+
+### The text of the post
+
+The optional `text` is the plain text of the captured post as the browser of the user showed it at `captured_at`: no
+comments, no markup and nothing else of the page.
+
+- The device of the user states it, not the provider. So it counts only for the owner of the command, and a service does
+  not show it to another user who has the same post.
+- Only a capture with `browser_extension` carries it. The payload type does not check that: the social service does.
+- Platform sends it only to Instagram and Threads. The type allows it for X too, and X does not use it.
+- Without a text the member is absent. It is never written as `null`, and an empty text is refused.
+- It has at most 65,536 bytes of UTF-8 and no control character except tab, line feed and carriage return. A text that
+  breaks this makes the whole command unreadable, so Platform checks it before it accepts the capture.
+- A text of white space only is valid for the type. Platform leaves it out.
 
 ## Outcome codes
 
