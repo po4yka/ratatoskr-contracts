@@ -3,12 +3,16 @@
     {
       "subscription_id": "018f0000-0000-7000-8000-000000000f01",
       "channel_username": "rust_weekly",
-      "enabled": true
+      "enabled": true,
+      "read_state": "available",
+      "read_state_at": "2026-08-27T06:00:00Z"
     },
     {
       "subscription_id": "018f0000-0000-7000-8000-000000000f02",
       "channel_username": "daily_news_ru",
-      "enabled": false
+      "enabled": false,
+      "read_state": "not_read_yet"
     }
-  ]
+  ],
+  "next_cursor": "MjAyNi0wOC0yNlQwNjowMDowMFo"
 }

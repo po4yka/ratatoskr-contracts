@@ -428,14 +428,12 @@ pub enum AcquisitionMethod {
     BrowserExtension,
     PublicResolution,
     DataExport,
-    LegacyImport,
 }
 
 pub enum SavedAuthority {
     AuthoritativePlatformState,
     ExplicitUserCapture,
     ExportObservation,
-    LegacyObservation,
 }
 ```
 

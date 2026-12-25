@@ -37,8 +37,6 @@ pub enum AcquisitionMethod {
     PublicResolution,
     /// Parsed out of a provider data export the user supplied.
     DataExport,
-    /// Carried over from the retired monolith's stored state.
-    LegacyImport,
 }
 
 /// What the saved-state claim in this snapshot is worth.
@@ -69,8 +67,6 @@ pub enum SavedAuthority {
     ExplicitUserCapture,
     /// A provider data export shows the item was saved at some point, without live authority.
     ExportObservation,
-    /// Migrated from the retired monolith; authority is as good as that record was.
-    LegacyObservation,
 }
 
 /// Whether this capture obtained everything the producer knows how to capture.

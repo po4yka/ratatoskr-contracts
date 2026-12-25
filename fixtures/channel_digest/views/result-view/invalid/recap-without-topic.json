@@ -1,0 +1,63 @@
+{
+  "result_id": "018f0000-0000-7000-8000-000000000d01",
+  "run_id": "018f0000-0000-7000-8000-000000000a02",
+  "outcome": "completed",
+  "window": {
+    "start_at": "2026-08-26T06:00:00Z",
+    "end_at": "2026-08-27T06:00:00Z"
+  },
+  "output_language": "en",
+  "trigger": "scheduled",
+  "created_at": "2026-08-27T06:00:00Z",
+  "recap_id": "018f0000-0000-7000-8000-000000000e01",
+  "citation_count": 2,
+  "result_digest": {
+    "algorithm": "sha256",
+    "hex": "4c8b8766da59c453385cb50e5677bde62fcc7994f89418e79bb6d153e5438089"
+  },
+  "recap": {
+    "output_language": "en",
+    "headline": "A quiet morning",
+    "overview": "The channel announced a release and corrected its date.",
+    "topics": [],
+    "notable_items": [
+      {
+        "title": "A corrected date",
+        "summary": "The channel corrected the date.",
+        "citations": [
+          "channel-post-revision:018f0000-0000-7000-8000-000000000b02"
+        ]
+      }
+    ],
+    "coverage": {
+      "selected_count": 2,
+      "included_count": 2,
+      "omitted_count": 0,
+      "channel_count": 1
+    },
+    "warnings": [
+      "limited_evidence"
+    ],
+    "context_version": "channel_digest_recap_context.v1",
+    "contract_version": "channel_digest_recap.v1",
+    "manifest_digest": {
+      "algorithm": "sha256",
+      "hex": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    "prompt_version": "channel_digest_recap_prompt.v1"
+  },
+  "sources": [
+    {
+      "citation": "channel-post-revision:018f0000-0000-7000-8000-000000000b01",
+      "channel_username": "example_channel",
+      "published_at": "2026-08-27T05:00:00Z",
+      "public_link": "https://t.me/example_channel/11"
+    },
+    {
+      "citation": "channel-post-revision:018f0000-0000-7000-8000-000000000b02",
+      "channel_username": "example_channel",
+      "published_at": "2026-08-27T05:30:00Z",
+      "public_link": "https://t.me/example_channel/42"
+    }
+  ]
+}

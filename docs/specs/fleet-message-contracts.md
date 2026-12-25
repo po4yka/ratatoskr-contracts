@@ -36,6 +36,13 @@ header names, the capability path and name, and the incomplete-import warning. I
 for the named service, and only when it lists the receipt capability. A document of `claude` is not one of
 `chatgpt`.
 
+- Edge sends five claims on every request: the user, the correlation ID, the operation, and the SHA-256 and the size of
+  the archive.
+- The device claim is optional. Edge sends it when a paired device uploaded the archive, and leaves it out when the user
+  did so in a browser session.
+- A receiver accepts a request without the device claim and refuses a present value that is not a UUID. The owner of the
+  archive is the user claim, never the device.
+
 ## Conversation digest
 
 `AiConversation::verify_content_digest` fails with `ContentDigestMismatch` when the messages changed after the digest

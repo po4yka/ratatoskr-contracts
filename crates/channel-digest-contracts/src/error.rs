@@ -49,4 +49,13 @@ pub enum ChannelDigestContractError {
     /// A manifest breaks one of its cross-field rules.
     #[error("the digest manifest breaks a cross-field rule")]
     ManifestInvalid,
+    /// A text or a list of a recap document is outside its documented bounds.
+    #[error("the digest recap has a text or a list outside its bounds")]
+    RecapBounds,
+    /// A source of a result view is repeated or not cited.
+    #[error("a digest result source is repeated or not cited")]
+    SourcesMismatch,
+    /// A subscription has an instant for `not_read_yet`, or another read state without one.
+    #[error("the digest subscription read state contradicts its instant")]
+    ReadStateMismatch,
 }

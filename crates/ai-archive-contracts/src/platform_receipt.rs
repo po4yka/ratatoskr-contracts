@@ -9,7 +9,7 @@
 //!
 //! Edge sends `POST` [`RECEIPT_PATH`] to the receiver's loopback listener. `Content-Type` is
 //! exactly [`ARCHIVE_MEDIA_TYPE`] with no parameters and `Content-Length` equals the declared byte
-//! size. Edge mints six claims: [`HEADER_USER_ID`] and [`HEADER_DEVICE_ID`] (UUIDs),
+//! size. Edge mints five claims on every request: [`HEADER_USER_ID`] (UUID),
 //! [`HEADER_CORRELATION_ID`] (1 to 200 characters), [`HEADER_OPERATION_ID`] (UUID),
 //! [`HEADER_ARCHIVE_SHA256`] (64 lowercase hexadecimal characters) and
 //! [`HEADER_ARCHIVE_BYTE_SIZE`] (decimal `u64`, greater than zero). There is no `Authorization`
@@ -17,6 +17,11 @@
 //! whole. Any 2xx answer is success; both receivers answer `202 Accepted` with an empty body.
 //! Every non-2xx answer is `application/json` carrying an `ErrorEnvelope` with a non-empty code,
 //! because Edge replaces anything else with `edge.upstream_invalid_response`.
+//!
+//! [`HEADER_DEVICE_ID`] (UUID) is the sixth claim, and it is optional. Edge sends it when a paired
+//! device uploaded the archive, and leaves it out when the user did so in a browser session. A
+//! receiver accepts a request without it and refuses a present value that is not a UUID. It never
+//! decides ownership: the owner of the archive is the user claim.
 //!
 //! # Capability probe
 //!
@@ -43,7 +48,8 @@ pub const ARCHIVE_MEDIA_TYPE: &str = "application/zip";
 /// Edge-minted claim: the Platform user (UUID).
 pub const HEADER_USER_ID: &str = "x-ratatoskr-user-id";
 
-/// Edge-minted claim: the device that uploaded the archive (UUID).
+/// Edge-minted claim: the paired device that uploaded the archive (UUID). Absent when the user
+/// uploaded it in a browser session.
 pub const HEADER_DEVICE_ID: &str = "x-ratatoskr-device-id";
 
 /// Edge-minted claim: the request correlation id (1 to 200 characters).

@@ -43,3 +43,38 @@ reason = "still_held appears only in the answers to untrack and unstar, and watc
 schema = "schemas/json-schema/github/repository-preview-response.v1.schema.json"
 sha256 = "d4ba133badd11cf395c0a550416df5ce1e427ad2444d9ac8ebf07d45f8833431"
 reason = "The preview shares the enum with the request but never announces untrack or unstar, so its bytes do not change."
+
+[[accepted]]
+schema = "schemas/json-schema/channel_digest/result-view.v1.schema.json"
+sha256 = "422bc75e6f37579686d051ec6f024a901dc2790ec838a756e8577d336bd66dac"
+reason = "The recap is typed with the members that Knowledge already stores, so its bytes do not change, and the digest service always knows the members of the run. Platform, the one consumer, keeps unknown members, so the digest service sends them first and Platform adopts the revision after it."
+
+[[accepted]]
+schema = "schemas/json-schema/channel_digest/result-page.v1.schema.json"
+sha256 = "8fbace96f9b62e559e3c7968e17bc9da6c425f0882431caeb57422670eba8e59"
+reason = "The digest service always knows the three new members of a summary. Platform, the one consumer, keeps unknown members, so the digest service sends them first and Platform adopts the revision after it."
+
+[[accepted]]
+schema = "schemas/json-schema/channel_digest/subscription-view.v1.schema.json"
+sha256 = "dbec23bf2fc0a3182289f2eb77462becdc088411de5293dccc1cb8e20a6b1563"
+reason = "The digest service always knows read_state. Platform, the one consumer, keeps unknown members, so the digest service sends it first and Platform adopts the revision after it."
+
+[[accepted]]
+schema = "schemas/events/social.source.captured.v1.schema.json"
+sha256 = "86946690f801fb7454c728fc50689358302350d0bd95fb0398571f3ba3a882d5"
+reason = "No service imports from the old monolith, and no database holds data that has to survive, so no message has the two values. A consumer that still knows them reads every message as before."
+
+[[accepted]]
+schema = "schemas/events/social.source.updated.v1.schema.json"
+sha256 = "099ae5a96306fc59437113632bdb54ee00358af5aeb64f30ccc2460fd6c63867"
+reason = "No service imports from the old monolith, and no database holds data that has to survive, so no message has the two values. A consumer that still knows them reads every message as before."
+
+[[accepted]]
+schema = "schemas/json-schema/commands/capture-requested.v1.schema.json"
+sha256 = "e7e584588da705958350b9b3b0d03a8ab4e7c83e8cd0fa8702556c463b36a266"
+reason = "No service imports from the old monolith, and no database holds data that has to survive, so no message has the two values. A consumer that still knows them reads every message as before."
+
+[[accepted]]
+schema = "schemas/json-schema/social/social-source-snapshot.v1.schema.json"
+sha256 = "79f8abca3c0c9203400ae66225177281e9e0b8e95922e049bc9dbe99bfa468c9"
+reason = "No service imports from the old monolith, and no database holds data that has to survive, so no message has the two values. A consumer that still knows them reads every message as before."

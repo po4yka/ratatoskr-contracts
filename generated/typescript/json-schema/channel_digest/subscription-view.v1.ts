@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:4f9a58a8358e1c40b8aed530db95cddb86c9516f6d95666a58252f01b9ae1068
+ * source_digest: sha256:ef9358a27e24baf43cd2ba2887fca6e680a576ea7a11e527bd773b2d3c3f5c5e
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -15,11 +15,20 @@
  */
 export interface ChannelDigestSubscriptionPage {
  /**
+  * Cursor of the next page, sent back as `cursor`. Absent on the last page.
+  */
+ next_cursor?: ChannelDigestPageCursor | null;
+ /**
   * The subscriptions in this page.
   */
  subscriptions: ChannelDigestSubscriptionView[];
  [key: string]: unknown;
 }
+
+/**
+ * Opaque continuation of a listing. Only the digest service reads what is inside.
+ */
+export type ChannelDigestPageCursor = string;
 
 /**
  * Canonical channel-digest UUID identity.
@@ -41,6 +50,16 @@ export interface ChannelDigestSubscriptionView {
   */
  enabled: boolean;
  /**
+  * What Telegram last answered about the channel.
+  */
+ read_state: ChannelReadState;
+ /**
+  * Instant of the stored state, by the clock of the digest service. A later failure does not
+  * move the instant of an answer. Absent exactly for `not_read_yet`; decoding refuses any other
+  * combination.
+  */
+ read_state_at?: WireTimestamp | null;
+ /**
   * Identity of the subscription.
   */
  subscription_id: ChannelDigestSubscriptionId;
@@ -48,6 +67,22 @@ export interface ChannelDigestSubscriptionView {
 }
 
 /**
+ * What Telegram last answered about the channel of a subscription.
+ *
+ * It is a state of the subscription and not of the channel: only the runs of its owner count. A
+ * failure or a delay of Telegram keeps an earlier answer. Closed on purpose: a client branches on
+ * it to tell the user whether the username has to be corrected.
+ */
+export type ChannelReadState = "not_read_yet" | "available" | "not_found" | "unavailable";
+
+/**
  * Canonical lowercase public Telegram channel username.
  */
 export type ChannelUsername = string;
+
+/**
+ * An instant on the wire: RFC 3339 in UTC with the literal `Z` designator. Exactly one spelling is accepted per instant — an input that does not re-render to itself is rejected. The field holding it declares the clock authority.
+ *
+ * Format: date-time.
+ */
+export type WireTimestamp = string;

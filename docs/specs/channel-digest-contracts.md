@@ -79,7 +79,60 @@ Carries the same owner, operation, run and manifest digest, `failed_at` and one 
 `invalid_output`, `cost_budget` or `cancelled`. It never carries provider response text, a prompt or source
 excerpt, a stack trace, a URL, a credential or a result reference.
 
+## Reading the lists
+
+`GET /v1/subscriptions` and `GET /v1/results` of the digest service list the newest first.
+
+- Both pages may have `next_cursor`, an opaque token of 1 to 512 characters from `A-Z a-z 0-9 _ -`. The reader sends it
+  back as `cursor`. The last page has none.
+- A subscription has `read_state`, what Telegram last answered about its channel:
+
+| `read_state` | Meaning |
+|---|---|
+| `not_read_yet` | No run of the owner has asked Telegram yet |
+| `available` | Telegram resolved the name to a public channel. Its posts can still have failed to load |
+| `not_found` | Telegram knows no public channel with this username |
+| `unavailable` | Every request failed or was delayed, and Telegram has never answered for this subscription |
+
+- A failure or a delay of Telegram keeps an earlier answer. Without a Telegram session the state stays `not_read_yet`.
+- `read_state_at` is the instant of the stored state. A later failure does not move the instant of an answer. It is
+  absent exactly for `not_read_yet`; anything else fails to decode. The JSON Schema cannot say this rule.
+- The state belongs to the subscription. Only the runs of its owner count.
+- A result summary has the `window`, the `output_language` and the `trigger` of its run, `on_demand` or `scheduled`, and
+  `created_at`, also when the result failed. It has no recap text.
+- The page of subscriptions says nothing about the schedule. Platform answers that from its own schedules.
+
+## Reading a result
+
+`GET /v1/results/{result_id}` of the digest service answers a `ChannelDigestResultView`.
+
+- It has the `window`, `output_language`, `trigger` and `created_at` of a summary, also when the result failed.
+- `citation_count` is the number of sources that went into the context of the recap, the same as
+  `coverage.included_count`. It is not the number of citations.
+- `recap` is the recap that Knowledge stored: `output_language`, `headline`, `overview`, `topics`, `notable_items`,
+  `coverage` and `warnings`. Further members, such as the versions and the manifest digest, are kept.
+- Decoding refuses a recap outside these bounds. A length counts characters.
+
+| Member | Bound |
+|---|---|
+| `headline` | 1 to 160 |
+| `overview` | 1 to 1600 |
+| `topics` | 1 to 5, each with a `label` of 1 to 80, a `summary` of 1 to 400 and 1 to 10 citations |
+| `notable_items` | 0 to 5, each with a `title` of 1 to 160, a `summary` of 1 to 320 and 1 to 10 citations |
+| `warnings` | 0 to 10 |
+
+- A warning is `partial_acquisition`, `context_omitted_sources`, `conflicting_sources`, `edited_sources` or
+  `limited_evidence`. The list can grow: a reader keeps an unknown warning and shows it in a generic way.
+- A citation is `channel-post-revision:<uuid>`.
+- `sources` has the origin of the cited revisions: `citation`, `channel_username`, `published_at` and `public_link`,
+  which is `https://t.me/<username>/<message_id>`. It never has the text of a post.
+- Each cited revision that the digest service still knows has one entry. A reader must accept a citation without an
+  entry. The order has no meaning. The digest service refuses a repeated or uncited source with `validate` before it
+  answers; decoding does not.
+- A failed result has neither `recap` nor `sources`.
+
 The manifest itself is described in [`../CHANNEL_DIGEST_MANIFEST.md`](../CHANNEL_DIGEST_MANIFEST.md).
 
 Tests: `crates/channel-digest-contracts/tests/values.rs`, `crates/channel-digest-contracts/tests/commands.rs`,
-`crates/channel-digest-contracts/tests/recap.rs`, `tools/contractsc/tests/channel_digest.rs`.
+`crates/channel-digest-contracts/tests/recap.rs`, `crates/channel-digest-contracts/tests/recap_document.rs`,
+`crates/channel-digest-contracts/tests/views.rs`, `tools/contractsc/tests/channel_digest.rs`.

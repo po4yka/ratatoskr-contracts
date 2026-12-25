@@ -161,7 +161,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:01b6bcbe39cc96f7120b58e2a04a2469779b76c56d2a34d4d746f76f30b029a3",
+    "source_digest": "sha256:ee4e1ab9cdf32b63101e85e6df2457434bfee6a0b32bbcd80161170ca8744ccf",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -198,11 +198,6 @@
           "description": "Parsed out of a provider data export the user supplied.",
           "type": "string",
           "const": "data_export"
-        },
-        {
-          "description": "Carried over from the retired monolith's stored state.",
-          "type": "string",
-          "const": "legacy_import"
         }
       ]
     },
@@ -426,11 +421,6 @@
           "description": "A provider data export shows the item was saved at some point, without live authority.",
           "type": "string",
           "const": "export_observation"
-        },
-        {
-          "description": "Migrated from the retired monolith; authority is as good as that record was.",
-          "type": "string",
-          "const": "legacy_observation"
         }
       ]
     },
