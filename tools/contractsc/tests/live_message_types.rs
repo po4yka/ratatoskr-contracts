@@ -125,12 +125,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
     (
         "platform.notification_raised",
         Side::Producer,
-        "ratatoskr-github",
-        "the service does not publish evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
         "ratatoskr-vault",
         "the service does not publish evt.platform.notification.raised.v1 yet",
     ),
@@ -138,12 +132,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         "platform.notification_raised",
         Side::Producer,
         "ratatoskr-x",
-        "the service does not publish evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-instagram",
         "the service does not publish evt.platform.notification.raised.v1 yet",
     ),
     (
@@ -401,6 +389,7 @@ const ROWS: &[Row] = &[
         "platform.notification.raised.v1",
         Kind::Event,
         &[
+            "ratatoskr-github",
             "ratatoskr-knowledge",
             "ratatoskr-platform",
             "ratatoskr-sites",
