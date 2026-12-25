@@ -2329,7 +2329,9 @@ pub fn ratatoskr_ai_archive_contracts::ParserVersion::try_from(U) -> core::resul
 pub fn ratatoskr_ai_archive_contracts::ParserVersion::try_from(alloc::string::String) -> core::result::Result<Self, Self::Error>
 pub fn ratatoskr_ai_archive_contracts::ParserVersion::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_ai_archive_contracts::ParserVersion::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_ai_archive_contracts::platform_receipt::capability_document(&str, &str) -> serde_json::value::Value
 pub fn ratatoskr_ai_archive_contracts::platform_receipt::incomplete_import_warning() -> ratatoskr_error_contracts::envelope::WarningEnvelope
+pub fn ratatoskr_ai_archive_contracts::platform_receipt::is_capability_document(&serde_json::value::Value, &str, &str) -> bool
 pub fn ratatoskr_ai_archive_contracts::platform_receipt::is_receipt_capability_document(&serde_json::value::Value, &str) -> bool
 pub fn ratatoskr_ai_archive_contracts::platform_receipt::receipt_capability_document(&str) -> serde_json::value::Value
 pub mod ratatoskr_ai_archive_contracts

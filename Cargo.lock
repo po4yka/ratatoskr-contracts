@@ -1876,6 +1876,7 @@ dependencies = [
 name = "ratatoskr-social-contracts"
 version = "0.1.0"
 dependencies = [
+ "ratatoskr-ai-archive-contracts",
  "ratatoskr-error-contracts",
  "ratatoskr-event-envelope",
  "ratatoskr-identifiers",

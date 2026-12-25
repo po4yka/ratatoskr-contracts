@@ -14,6 +14,9 @@
 //! - [`Platform`] / [`SocialMediaKind`] / [`SocialRelationKind`] — open validated tokens: new
 //!   platforms, media kinds and relation kinds must not break a running consumer.
 //!
+//! [`data_export_receipt`] is not a registered wire message: it holds the literals of the HTTP hop
+//! on which Platform delivers a Data Export.
+//!
 //! # What is deliberately absent
 //!
 //! No media bytes — a [`SocialMediaItem`] carries a
@@ -27,6 +30,7 @@ mod author;
 mod capture;
 mod capture_report;
 mod collection;
+pub mod data_export_receipt;
 mod error;
 mod events;
 mod media;

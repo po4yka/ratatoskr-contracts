@@ -20,11 +20,6 @@ sha256 = "a6d112069d2b6fd06c7470a5cfae5cc33bebc6eb777dd89aa626e6a083671a7f"
 reason = "ADR-0011 adds four block kinds. Knowledge refuses a document with an unknown kind, so it adopts them before the extractor emits them."
 
 [[accepted]]
-schema = "schemas/json-schema/commands/capture-requested.v1.schema.json"
-sha256 = "e2f77e4093134db5572293500da08d81b29164c8bebdf2967c55743662ff8558"
-reason = "The new definition PostText is used only by the new optional member text. X, Instagram and Threads keep unknown members, so an old one saves the post without its text. Instagram and Threads adopt the member before Platform sends it."
-
-[[accepted]]
 schema = "schemas/json-schema/backup/desired-backup-policy.v1.schema.json"
 sha256 = "66faad5ac7d8276ca9577eeba15a55d0c078df20f0d4f4a24428740e3d921a8f"
 reason = "The four new definitions are used only by the new optional members source and user_ids. Vault, the one consumer, drops an unknown member of an entry, so it reads both before GitHub sends them."

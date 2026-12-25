@@ -45,6 +45,7 @@ result does not name its mode, so the type cannot check this.
 | `already_applied` | Any |
 | `refused`, `failed`, `skipped` | Any, with a closed safe reason code of that status |
 
+- For `untrack` and `unstar`, `metadata` is `skipped` with `not_applicable`.
 - For `unstar`, `provider_star` is `succeeded` when the star was removed and `already_applied` when there was none. For
   `untrack`, `watch` says the same about the watch.
 - `desired_backup` is `skipped` with `still_held` when the user keeps the repository in another way, for example with a

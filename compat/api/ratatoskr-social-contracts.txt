@@ -957,6 +957,12 @@ pub const ratatoskr_social_contracts::SocialSourceUpdated::EVENT_TYPE: &'static 
 pub const ratatoskr_social_contracts::SyncCheckpointCursor::EXAMPLES: &'static [&'static str]
 pub const ratatoskr_social_contracts::SyncCheckpointCursor::MAX_LEN: usize
 pub const ratatoskr_social_contracts::SyncCheckpointCursor::PATTERN: &'static str
+pub const ratatoskr_social_contracts::data_export_receipt::DATA_EXPORT_KIND: &str
+pub const ratatoskr_social_contracts::data_export_receipt::IMPORT_OPERATION_KIND: &str
+pub const ratatoskr_social_contracts::data_export_receipt::IMPORT_RESULT_KIND: &str
+pub const ratatoskr_social_contracts::data_export_receipt::MAX_ARCHIVE_BYTES: u64
+pub const ratatoskr_social_contracts::data_export_receipt::RECEIPT_CAPABILITY: &str
+pub const ratatoskr_social_contracts::data_export_receipt::RECEIPT_PATH: &str
 pub fn alloc::string::String::from(ratatoskr_social_contracts::AuthorHandle) -> Self
 pub fn alloc::string::String::from(ratatoskr_social_contracts::DisplayName) -> Self
 pub fn alloc::string::String::from(ratatoskr_social_contracts::Platform) -> Self
@@ -1573,12 +1579,15 @@ pub fn ratatoskr_social_contracts::UpstreamAvailability::to_owned(&self) -> T
 pub fn ratatoskr_social_contracts::UpstreamAvailability::try_from(U) -> core::result::Result<T, never>
 pub fn ratatoskr_social_contracts::UpstreamAvailability::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
 pub fn ratatoskr_social_contracts::UpstreamAvailability::type_id(&self) -> core::any::TypeId
+pub fn ratatoskr_social_contracts::data_export_receipt::is_receipt_capability_document(&serde_json::value::Value, &str) -> bool
+pub fn ratatoskr_social_contracts::data_export_receipt::receipt_capability_document(&str) -> serde_json::value::Value
 pub fn ratatoskr_social_contracts::handed_over_report(ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_identifiers::uuid_ids::SocialSourceId) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::preserved_report(ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_identifiers::uuid_ids::SocialSourceId) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::queued_report(ratatoskr_identifiers::uuid_ids::OperationId) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::report_envelope(&str, ratatoskr_identifiers::uuid_ids::UserId, ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_identifiers::entity::EntityRef, ratatoskr_identifiers::uuid_ids::CommandId, ratatoskr_identifiers::uuid_ids::EventId, &ratatoskr_operation_contracts::events::OperationReported) -> core::result::Result<ratatoskr_event_envelope::envelope::EventEnvelope, ratatoskr_social_contracts::SocialContractError>
 pub fn ratatoskr_social_contracts::unavailable_report(ratatoskr_identifiers::uuid_ids::OperationId, ratatoskr_social_contracts::SourceUnavailability) -> core::result::Result<ratatoskr_operation_contracts::events::OperationReported, ratatoskr_social_contracts::SocialContractError>
 pub mod ratatoskr_social_contracts
+pub mod ratatoskr_social_contracts::data_export_receipt
 pub ratatoskr_social_contracts::AcquisitionMethod::BrowserExtension
 pub ratatoskr_social_contracts::AcquisitionMethod::DataExport
 pub ratatoskr_social_contracts::AcquisitionMethod::LegacyImport
@@ -1840,3 +1849,10 @@ pub unsafe fn ratatoskr_social_contracts::SocialSourceUpdated::clone_to_uninit(&
 pub unsafe fn ratatoskr_social_contracts::SourceUnavailability::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_social_contracts::SyncCheckpointCursor::clone_to_uninit(&self, *mut u8)
 pub unsafe fn ratatoskr_social_contracts::UpstreamAvailability::clone_to_uninit(&self, *mut u8)
+pub use ratatoskr_social_contracts::data_export_receipt::ARCHIVE_MEDIA_TYPE
+pub use ratatoskr_social_contracts::data_export_receipt::CAPABILITIES_PATH
+pub use ratatoskr_social_contracts::data_export_receipt::HEADER_ARCHIVE_BYTE_SIZE
+pub use ratatoskr_social_contracts::data_export_receipt::HEADER_ARCHIVE_SHA256
+pub use ratatoskr_social_contracts::data_export_receipt::HEADER_CORRELATION_ID
+pub use ratatoskr_social_contracts::data_export_receipt::HEADER_OPERATION_ID
+pub use ratatoskr_social_contracts::data_export_receipt::HEADER_USER_ID
