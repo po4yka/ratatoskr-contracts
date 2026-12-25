@@ -44,8 +44,8 @@ The same listener serves the owner views. Every request carries the bearer and `
 
 | Route | Answers |
 | --- | --- |
-| `GET /v1/subscriptions?page_size=<1..100>` | `ChannelDigestSubscriptionPage`. `page_size` defaults to 50. |
-| `GET /v1/results?page_size=<1..100>` | `ChannelDigestResultPage`, newest first, summaries only, no recap content. |
+| `GET /v1/subscriptions?page_size=<1..100>&cursor=<cursor>` | `ChannelDigestSubscriptionPage`. `page_size` defaults to 50. `cursor` is the `next_cursor` of the page before, and is absent for the first page. |
+| `GET /v1/results?page_size=<1..100>&cursor=<cursor>` | `ChannelDigestResultPage`, newest first, summaries only, no recap content. |
 | `GET /v1/results/{result_id}` | `ChannelDigestResultView`. |
 
 A foreign or missing resource is `404`. A listing parameter is `page_size`, not `limit`.

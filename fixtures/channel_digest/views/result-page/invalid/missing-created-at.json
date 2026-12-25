@@ -3,7 +3,13 @@
     {
       "result_id": "018f0000-0000-7000-8000-000000000d01",
       "run_id": "018f0000-0000-7000-8000-000000000a02",
-      "outcome": "completed"
+      "outcome": "completed",
+      "window": {
+        "start_at": "2026-08-26T06:00:00Z",
+        "end_at": "2026-08-27T06:00:00Z"
+      },
+      "output_language": "ru",
+      "trigger_kind": "scheduled"
     }
   ]
 }

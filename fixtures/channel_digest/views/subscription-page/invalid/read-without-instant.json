@@ -1,0 +1,12 @@
+{
+  "subscriptions": [
+    {
+      "subscription_id": "018f0000-0000-7000-8000-000000000f01",
+      "channel_username": "rust_weekly",
+      "enabled": true,
+      "last_read": {
+        "state": "not_found"
+      }
+    }
+  ]
+}

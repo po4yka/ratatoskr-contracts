@@ -42,7 +42,8 @@ pub use crate::values::{
     SubscriptionDesiredState,
 };
 pub use crate::views::{
-    ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestResultPage,
-    ChannelDigestResultSummary, ChannelDigestResultView, ChannelDigestSubscriptionPage,
-    ChannelDigestSubscriptionView,
+    ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestPageCursor,
+    ChannelDigestResultPage, ChannelDigestResultSummary, ChannelDigestResultView,
+    ChannelDigestRunTriggerKind, ChannelDigestSubscriptionPage, ChannelDigestSubscriptionView,
+    ChannelLastRead,
 };

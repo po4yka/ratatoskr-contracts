@@ -7,13 +7,17 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:5494fce99890af59b38a0a3309d9ef0aa75687e0035136b994d6ee8d9e9d24aa
+ * source_digest: sha256:31c7026708a49c123ac438256436ca1a2c370f43943a90461f2366848e665959
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
  * Response of `GET /v1/results`: the owner's results, newest first, summaries only.
  */
 export interface ChannelDigestResultPage {
+ /**
+  * Cursor of the next page, sent back as `cursor`. Absent on the last page.
+  */
+ next_cursor?: ChannelDigestPageCursor | null;
  /**
   * The result summaries in this page.
   */
@@ -39,6 +43,11 @@ export type ChannelDigestFailureClass = string;
 export type ChannelDigestOutcome = "completed" | "partial" | "failed";
 
 /**
+ * Opaque continuation of a listing. Only the digest service reads what is inside.
+ */
+export type ChannelDigestPageCursor = string;
+
+/**
  * Canonical channel-digest UUID identity.
  *
  * Format: uuid.
@@ -58,6 +67,10 @@ export interface ChannelDigestResultSummary {
   */
  outcome: ChannelDigestOutcome;
  /**
+  * Language that the run asked for, also when the result failed.
+  */
+ output_language: OutputLanguage;
+ /**
   * Identity of the result.
   */
  result_id: ChannelDigestResultId;
@@ -69,6 +82,14 @@ export interface ChannelDigestResultSummary {
   * Why a failed result failed. Present exactly for failed results.
   */
  safe_failure_class?: ChannelDigestFailureClass | null;
+ /**
+  * What started the run.
+  */
+ trigger_kind: ChannelDigestRunTriggerKind;
+ /**
+  * Closed-open publication window that the run covered.
+  */
+ window: DigestWindow;
  [key: string]: unknown;
 }
 
@@ -78,6 +99,31 @@ export interface ChannelDigestResultSummary {
  * Format: uuid.
  */
 export type ChannelDigestRunId = string;
+
+/**
+ * What started a digest run. The words are the `kind` of
+ * [`ChannelDigestRunTrigger`](crate::ChannelDigestRunTrigger).
+ */
+export type ChannelDigestRunTriggerKind = "on_demand" | "scheduled";
+
+/**
+ * Closed-open UTC source window for one digest run.
+ */
+export interface DigestWindow {
+ /**
+  * Exclusive upper bound.
+  */
+ end_at: WireTimestamp;
+ /**
+  * Inclusive lower bound.
+  */
+ start_at: WireTimestamp;
+}
+
+/**
+ * Language of the requested first-version recap projection.
+ */
+export type OutputLanguage = "ru" | "en";
 
 /**
  * An instant on the wire: RFC 3339 in UTC with the literal `Z` designator. Exactly one spelling is accepted per instant — an input that does not re-render to itself is rejected. The field holding it declares the clock authority.

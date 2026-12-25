@@ -5,6 +5,17 @@
   "description": "Response of `GET /v1/results`: the owner's results, newest first, summaries only.",
   "type": "object",
   "properties": {
+    "next_cursor": {
+      "description": "Cursor of the next page, sent back as `cursor`. Absent on the last page.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChannelDigestPageCursor"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "results": {
       "description": "The result summaries in this page.",
       "type": "array",
@@ -25,7 +36,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:185872b645cf4465b3848da3d396093f95de44fee196e0b72c57d47e76171f8f",
+    "source_digest": "sha256:1918f945f36a9f25c0ae51f138bb0bd9e45ec4c2dbfbc109ca57e6913ce5d288",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -61,6 +72,16 @@
         }
       ]
     },
+    "ChannelDigestPageCursor": {
+      "title": "ChannelDigestPageCursor",
+      "description": "Opaque continuation of a listing. Only the digest service reads what is inside.",
+      "type": "string",
+      "examples": [
+        "MjAyNi0wOC0yNlQwNjowMDowMFo"
+      ],
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-]{1,512}$"
+    },
     "ChannelDigestResultId": {
       "title": "ChannelDigestResultId",
       "description": "Canonical channel-digest UUID identity.",
@@ -80,6 +101,10 @@
           "description": "How the result ended.",
           "$ref": "#/$defs/ChannelDigestOutcome"
         },
+        "output_language": {
+          "description": "Language that the run asked for, also when the result failed.",
+          "$ref": "#/$defs/OutputLanguage"
+        },
         "result_id": {
           "description": "Identity of the result.",
           "$ref": "#/$defs/ChannelDigestResultId"
@@ -98,14 +123,25 @@
               "type": "null"
             }
           ]
+        },
+        "trigger_kind": {
+          "description": "What started the run.",
+          "$ref": "#/$defs/ChannelDigestRunTriggerKind"
+        },
+        "window": {
+          "description": "Closed-open publication window that the run covered.",
+          "$ref": "#/$defs/DigestWindow"
         }
       },
       "additionalProperties": true,
       "required": [
         "created_at",
         "outcome",
+        "output_language",
         "result_id",
-        "run_id"
+        "run_id",
+        "trigger_kind",
+        "window"
       ],
       "x-ratatoskr-unknown-policy": "preserve"
     },
@@ -115,6 +151,55 @@
       "type": "string",
       "format": "uuid",
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "ChannelDigestRunTriggerKind": {
+      "description": "What started a digest run. The words are the `kind` of\n[`ChannelDigestRunTrigger`](crate::ChannelDigestRunTrigger).",
+      "oneOf": [
+        {
+          "description": "The user asked for the digest.",
+          "type": "string",
+          "const": "on_demand"
+        },
+        {
+          "description": "The schedule of the digests was due.",
+          "type": "string",
+          "const": "scheduled"
+        }
+      ]
+    },
+    "DigestWindow": {
+      "description": "Closed-open UTC source window for one digest run.",
+      "type": "object",
+      "properties": {
+        "end_at": {
+          "description": "Exclusive upper bound.",
+          "$ref": "#/$defs/WireTimestamp"
+        },
+        "start_at": {
+          "description": "Inclusive lower bound.",
+          "$ref": "#/$defs/WireTimestamp"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "end_at",
+        "start_at"
+      ]
+    },
+    "OutputLanguage": {
+      "description": "Language of the requested first-version recap projection.",
+      "oneOf": [
+        {
+          "description": "Russian recap.",
+          "type": "string",
+          "const": "ru"
+        },
+        {
+          "description": "English recap.",
+          "type": "string",
+          "const": "en"
+        }
+      ]
     },
     "WireTimestamp": {
       "title": "WireTimestamp",

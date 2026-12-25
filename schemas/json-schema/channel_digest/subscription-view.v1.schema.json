@@ -5,6 +5,17 @@
   "description": "Response of `GET /v1/subscriptions`: the owner's subscriptions, newest first.",
   "type": "object",
   "properties": {
+    "next_cursor": {
+      "description": "Cursor of the next page, sent back as `cursor`. Absent on the last page.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChannelDigestPageCursor"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "subscriptions": {
       "description": "The subscriptions in this page.",
       "type": "array",
@@ -25,11 +36,21 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:37c2047d4c244fdaeb72e262cdf4629b8f90cd66c6d9f9ec6ce3c37ae71be9f2",
+    "source_digest": "sha256:856176b5d160e388607295a68aa12c5b2ffadae68be677580842193552ef5299",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
   "$defs": {
+    "ChannelDigestPageCursor": {
+      "title": "ChannelDigestPageCursor",
+      "description": "Opaque continuation of a listing. Only the digest service reads what is inside.",
+      "type": "string",
+      "examples": [
+        "MjAyNi0wOC0yNlQwNjowMDowMFo"
+      ],
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-]{1,512}$"
+    },
     "ChannelDigestSubscriptionId": {
       "title": "ChannelDigestSubscriptionId",
       "description": "Canonical channel-digest UUID identity.",
@@ -49,6 +70,10 @@
           "description": "Whether the subscription currently feeds digest runs.",
           "type": "boolean"
         },
+        "last_read": {
+          "description": "How the last read of the channel ended.",
+          "$ref": "#/$defs/ChannelLastRead"
+        },
         "subscription_id": {
           "description": "Identity of the subscription.",
           "$ref": "#/$defs/ChannelDigestSubscriptionId"
@@ -58,9 +83,86 @@
       "required": [
         "channel_username",
         "enabled",
+        "last_read",
         "subscription_id"
       ],
       "x-ratatoskr-unknown-policy": "preserve"
+    },
+    "ChannelLastRead": {
+      "description": "How the last read of a channel at Telegram ended.\n\nA read belongs to the channel and not to the subscription: a run of any subscriber counts.\nA read that Telegram delays leaves the value before it. Closed on purpose: a client branches on\nit to tell the user whether the username has to be corrected.",
+      "oneOf": [
+        {
+          "description": "No run has read the channel yet.",
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "not_read_yet"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "description": "The channel was found and read, completely or in part.",
+          "type": "object",
+          "properties": {
+            "last_read_at": {
+              "description": "Instant at which the read ended, by the clock of the digest service.",
+              "$ref": "#/$defs/WireTimestamp"
+            },
+            "state": {
+              "type": "string",
+              "const": "available"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "last_read_at",
+            "state"
+          ]
+        },
+        {
+          "description": "Telegram knows no public channel with this username.",
+          "type": "object",
+          "properties": {
+            "last_read_at": {
+              "description": "Instant at which the read ended, by the clock of the digest service.",
+              "$ref": "#/$defs/WireTimestamp"
+            },
+            "state": {
+              "type": "string",
+              "const": "not_found"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "last_read_at",
+            "state"
+          ]
+        },
+        {
+          "description": "The channel could not be read for another reason, such as an outage or a private channel.",
+          "type": "object",
+          "properties": {
+            "last_read_at": {
+              "description": "Instant at which the read ended, by the clock of the digest service.",
+              "$ref": "#/$defs/WireTimestamp"
+            },
+            "state": {
+              "type": "string",
+              "const": "unavailable"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "last_read_at",
+            "state"
+          ]
+        }
+      ]
     },
     "ChannelUsername": {
       "title": "ChannelUsername",
@@ -72,6 +174,16 @@
       "maxLength": 32,
       "minLength": 5,
       "pattern": "^[a-z][a-z0-9_]{4,31}$"
+    },
+    "WireTimestamp": {
+      "title": "WireTimestamp",
+      "description": "An instant on the wire: RFC 3339 in UTC with the literal `Z` designator. Exactly one spelling is accepted per instant — an input that does not re-render to itself is rejected. The field holding it declares the clock authority.",
+      "type": "string",
+      "format": "date-time",
+      "examples": [
+        "2026-08-17T10:00:00Z"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,9})?Z$"
     }
   }
 }

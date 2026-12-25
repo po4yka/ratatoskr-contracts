@@ -4,8 +4,8 @@
 //! The routes are `GET /v1/subscriptions`, `GET /v1/results` and `GET /v1/results/{result_id}`
 //! on the digest service's API listener; every request carries the service bearer and the owner
 //! header documented in `docs/CHANNEL_DIGEST_MANIFEST.md`. Listings take `page_size` from 1 to
-//! 100 (default 50), are scoped to the caller, and list the newest first. Summaries never carry
-//! recap content: a recap is fetched through [`ChannelDigestResultView`] only.
+//! 100 (default 50) and the `cursor` of the page before, are scoped to the caller, and list the
+//! newest first. Summaries never carry recap content: a recap is fetched through [`ChannelDigestResultView`] only.
 
 use std::collections::BTreeSet;
 
@@ -14,7 +14,7 @@ use ratatoskr_identifiers::{ContentDigest, Extensions, WireTimestamp, wire_strin
 use crate::{
     ChannelDigestCitation, ChannelDigestCitedSource, ChannelDigestContractError,
     ChannelDigestRecapDocument, ChannelDigestResultId, ChannelDigestRunId,
-    ChannelDigestSubscriptionId, ChannelUsername,
+    ChannelDigestSubscriptionId, ChannelUsername, DigestWindow, OutputLanguage,
 };
 
 wire_string_newtype! {
@@ -28,6 +28,67 @@ wire_string_newtype! {
         max_len  = 64,
         examples = ["provider_unavailable", "manifest_invalid"],
     }
+}
+
+wire_string_newtype! {
+    /// Opaque continuation of a listing. Only the digest service reads what is inside.
+    pub struct ChannelDigestPageCursor {
+        pattern  = r"^[A-Za-z0-9_-]{1,512}$",
+        max_len  = 512,
+        examples = ["MjAyNi0wOC0yNlQwNjowMDowMFo"],
+    }
+}
+
+/// What started a digest run. The words are the `kind` of
+/// [`ChannelDigestRunTrigger`](crate::ChannelDigestRunTrigger).
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    Hash,
+    serde::Serialize,
+    serde::Deserialize,
+    schemars::JsonSchema,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum ChannelDigestRunTriggerKind {
+    /// The user asked for the digest.
+    OnDemand,
+    /// The schedule of the digests was due.
+    Scheduled,
+}
+
+/// How the last read of a channel at Telegram ended.
+///
+/// A read belongs to the channel and not to the subscription: a run of any subscriber counts.
+/// A read that Telegram delays leaves the value before it. Closed on purpose: a client branches on
+/// it to tell the user whether the username has to be corrected.
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
+)]
+#[serde(tag = "state", rename_all = "snake_case", deny_unknown_fields)]
+pub enum ChannelLastRead {
+    /// No run has read the channel yet.
+    NotReadYet {},
+    /// The channel was found and read, completely or in part.
+    Available {
+        /// Instant at which the read ended, by the clock of the digest service.
+        last_read_at: WireTimestamp,
+    },
+    /// Telegram knows no public channel with this username.
+    NotFound {
+        /// Instant at which the read ended, by the clock of the digest service.
+        last_read_at: WireTimestamp,
+    },
+    /// The channel could not be read for another reason, such as an outage or a private channel.
+    Unavailable {
+        /// Instant at which the read ended, by the clock of the digest service.
+        last_read_at: WireTimestamp,
+    },
 }
 
 /// How a digest result ended.
@@ -72,6 +133,9 @@ pub struct ChannelDigestSubscriptionView {
     /// Whether the subscription currently feeds digest runs.
     pub enabled: bool,
 
+    /// How the last read of the channel ended.
+    pub last_read: ChannelLastRead,
+
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]
     pub extensions: Extensions,
@@ -84,6 +148,10 @@ pub struct ChannelDigestSubscriptionView {
 pub struct ChannelDigestSubscriptionPage {
     /// The subscriptions in this page.
     pub subscriptions: Vec<ChannelDigestSubscriptionView>,
+
+    /// Cursor of the next page, sent back as `cursor`. Absent on the last page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_cursor: Option<ChannelDigestPageCursor>,
 
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]
@@ -108,6 +176,15 @@ pub struct ChannelDigestResultSummary {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub safe_failure_class: Option<ChannelDigestFailureClass>,
 
+    /// Closed-open publication window that the run covered.
+    pub window: DigestWindow,
+
+    /// Language that the run asked for, also when the result failed.
+    pub output_language: OutputLanguage,
+
+    /// What started the run.
+    pub trigger_kind: ChannelDigestRunTriggerKind,
+
     /// Instant the digest service recorded the result, on its own clock.
     pub created_at: WireTimestamp,
 
@@ -123,6 +200,10 @@ pub struct ChannelDigestResultSummary {
 pub struct ChannelDigestResultPage {
     /// The result summaries in this page.
     pub results: Vec<ChannelDigestResultSummary>,
+
+    /// Cursor of the next page, sent back as `cursor`. Absent on the last page.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_cursor: Option<ChannelDigestPageCursor>,
 
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]

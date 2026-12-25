@@ -79,6 +79,28 @@ Carries the same owner, operation, run and manifest digest, `failed_at` and one 
 `invalid_output`, `cost_budget` or `cancelled`. It never carries provider response text, a prompt or source
 excerpt, a stack trace, a URL, a credential or a result reference.
 
+## Reading the lists
+
+`GET /v1/subscriptions` and `GET /v1/results` of the digest service list the newest first.
+
+- Both pages may have `next_cursor`, an opaque token of 1 to 512 characters from `A-Z a-z 0-9 _ -`. The reader sends it
+  back as `cursor`. The last page has none.
+- A subscription has `last_read`, how the last read of its channel ended:
+
+| `state` | Meaning |
+|---|---|
+| `not_read_yet` | No run has read the channel yet |
+| `available` | The channel was found and read, completely or in part |
+| `not_found` | Telegram knows no public channel with this username |
+| `unavailable` | It could not be read for another reason, such as an outage or a private channel |
+
+- `last_read_at` is the instant at which that read ended. It is required, except that `not_read_yet` has none.
+- A read belongs to the channel, so a run of another subscriber counts too. A read that Telegram delays leaves the value
+  before it.
+- A result summary has the `window`, the `output_language` and the `trigger_kind` of its run, `on_demand` or
+  `scheduled`, also when the result failed. It has no recap text.
+- The page of subscriptions says nothing about the schedule. Platform answers that from its own schedules.
+
 ## Reading a result
 
 `GET /v1/results/{result_id}` of the digest service answers a `ChannelDigestResultView`.

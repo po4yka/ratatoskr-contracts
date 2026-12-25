@@ -8,8 +8,9 @@
 )]
 
 use ratatoskr_channel_digest_contracts::{
-    ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestResultPage,
-    ChannelDigestResultSummary, ChannelDigestResultView, ChannelDigestSubscriptionPage,
+    ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestPageCursor,
+    ChannelDigestResultPage, ChannelDigestResultSummary, ChannelDigestResultView,
+    ChannelDigestRunTriggerKind, ChannelDigestSubscriptionPage, ChannelLastRead,
 };
 use serde_json::json;
 
@@ -125,6 +126,9 @@ fn result_summary_rejects_unknown_outcome() {
             "result_id": RESULT,
             "run_id": RUN,
             "outcome": outcome,
+            "window": { "start_at": "2026-08-26T06:00:00Z", "end_at": "2026-08-27T06:00:00Z" },
+            "output_language": "ru",
+            "trigger_kind": "scheduled",
             "created_at": "2026-08-27T06:00:00Z"
         })
     };
@@ -151,8 +155,14 @@ fn result_summary_rejects_unknown_outcome() {
         );
     }
 
-    let missing_instant = json!({ "result_id": RESULT, "run_id": RUN, "outcome": "failed" });
-    assert!(serde_json::from_value::<ChannelDigestResultSummary>(missing_instant).is_err());
+    for member in ["window", "output_language", "trigger_kind", "created_at"] {
+        let mut missing = summary("failed");
+        missing.as_object_mut().expect("an object").remove(member);
+        assert!(
+            serde_json::from_value::<ChannelDigestResultSummary>(missing).is_err(),
+            "{member} is required"
+        );
+    }
 }
 
 #[test]
@@ -162,14 +172,17 @@ fn subscription_page_round_trips() {
             {
                 "subscription_id": "018f0000-0000-7000-8000-000000000f01",
                 "channel_username": "rust_weekly",
-                "enabled": true
+                "enabled": true,
+                "last_read": { "state": "available", "last_read_at": "2026-08-27T06:00:00Z" }
             },
             {
                 "subscription_id": "018f0000-0000-7000-8000-000000000f02",
                 "channel_username": "daily_news_ru",
-                "enabled": false
+                "enabled": false,
+                "last_read": { "state": "not_read_yet" }
             }
-        ]
+        ],
+        "next_cursor": "MjAyNi0wOC0yNlQwNjowMDowMFo"
     });
     let decoded: ChannelDigestSubscriptionPage =
         serde_json::from_value(page.clone()).expect("the page decodes");
@@ -190,7 +203,8 @@ fn subscription_page_round_trips() {
         "subscriptions": [{
             "subscription_id": "018f0000-0000-7000-8000-000000000f01",
             "channel_username": "Rust_Weekly",
-            "enabled": true
+            "enabled": true,
+            "last_read": { "state": "not_read_yet" }
         }]
     });
     assert!(
@@ -207,6 +221,11 @@ fn result_page_round_trips() {
                 "result_id": RESULT,
                 "run_id": RUN,
                 "outcome": "completed",
+                "window": {
+                    "start_at": "2026-08-26T06:00:00Z", "end_at": "2026-08-27T06:00:00Z"
+                },
+                "output_language": "ru",
+                "trigger_kind": "scheduled",
                 "created_at": "2026-08-27T06:00:00Z"
             },
             {
@@ -214,12 +233,57 @@ fn result_page_round_trips() {
                 "run_id": "018f0000-0000-7000-8000-000000000a03",
                 "outcome": "failed",
                 "safe_failure_class": "manifest_invalid",
+                "window": {
+                    "start_at": "2026-08-25T06:00:00Z", "end_at": "2026-08-26T06:00:00Z"
+                },
+                "output_language": "en",
+                "trigger_kind": "on_demand",
                 "created_at": "2026-08-26T06:00:00Z"
             }
-        ]
+        ],
+        "next_cursor": "MjAyNi0wOC0yNlQwNjowMDowMFo"
     });
     let decoded: ChannelDigestResultPage =
         serde_json::from_value(page.clone()).expect("the page decodes");
     assert_eq!(decoded.results.len(), 2);
+    assert_eq!(
+        decoded.results[1].trigger_kind,
+        ChannelDigestRunTriggerKind::OnDemand
+    );
+    assert!(decoded.next_cursor.is_some());
     assert_eq!(serde_json::to_value(&decoded).expect("serializes"), page);
+}
+
+#[test]
+fn a_last_read_has_an_instant_exactly_when_the_channel_was_read() {
+    for state in ["available", "not_found", "unavailable"] {
+        let wire = json!({ "state": state, "last_read_at": "2026-08-27T06:00:00Z" });
+        let read: ChannelLastRead = serde_json::from_value(wire.clone()).expect(state);
+        assert_eq!(serde_json::to_value(read).expect("serializes"), wire);
+        assert!(
+            serde_json::from_value::<ChannelLastRead>(json!({ "state": state })).is_err(),
+            "{state} without an instant"
+        );
+    }
+
+    let never = json!({ "state": "not_read_yet" });
+    let read: ChannelLastRead = serde_json::from_value(never.clone()).expect("decodes");
+    assert_eq!(serde_json::to_value(read).expect("serializes"), never);
+    for wrong in [
+        json!({ "state": "not_read_yet", "last_read_at": "2026-08-27T06:00:00Z" }),
+        json!({ "state": "private", "last_read_at": "2026-08-27T06:00:00Z" }),
+    ] {
+        assert!(
+            serde_json::from_value::<ChannelLastRead>(wrong.clone()).is_err(),
+            "{wrong}"
+        );
+    }
+}
+
+#[test]
+fn a_page_cursor_is_one_opaque_url_safe_token() {
+    ChannelDigestPageCursor::parse(&"a".repeat(512)).expect("the longest cursor");
+    for wrong in ["", "a b", "a=b", "a&b", &"a".repeat(513)] {
+        assert!(ChannelDigestPageCursor::parse(wrong).is_err(), "{wrong:?}");
+    }
 }
