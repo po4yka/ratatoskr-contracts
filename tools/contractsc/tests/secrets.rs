@@ -115,6 +115,16 @@ fn fixtures_contain_no_email_addresses_phone_numbers_real_urls_or_paths() {
     assert_fires("\"blob\": \"C:\\\\data\"", "windows-path");
 }
 
+/// The address of a channel post has to be on t.me, so the placeholder channel is allowed there and
+/// no other one is.
+#[test]
+fn only_the_placeholder_channel_may_have_a_public_address() {
+    let placeholder = r#"{"link": "https://t.me/example_channel/11"}"#;
+    assert_eq!(secrets::scan_text("inline.json", placeholder), []);
+    assert_fires(r#"{"link": "https://t.me/another_channel/11"}"#, "url");
+    assert_fires(r#"{"link": "https://t.me/example_channel_2/11"}"#, "url");
+}
+
 /// A synthetic `.test` permalink is safe fixture data when a public-permalink contract needs a
 /// concrete value. Real provider URLs remain prohibited.
 #[test]

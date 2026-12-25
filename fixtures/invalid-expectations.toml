@@ -795,6 +795,16 @@ rejected_by    = ["json_schema", "serde"]
 error_contains = 'unknown variant `cancelled`'
 reason         = "The outcome vocabulary is closed: a client branches on it to decide whether a recap exists, and an unknown value must stop processing instead of being read as success."
 
+["channel_digest/views/result-view/invalid/recap-without-topic.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'outside its bounds'
+reason         = "A recap has one through five topics, each with a citation, so a recap that cites nothing is not a recap."
+
+["channel_digest/views/result-view/invalid/source-link-with-query.json"]
+rejected_by    = ["json_schema", "serde"]
+error_contains = 'ChannelPostLink'
+reason         = "The link of a source is the plain public address of the post. A client opens it, so it carries no query and no fragment."
+
 ["channel_digest/views/result-page/invalid/missing-created-at.json"]
 rejected_by    = ["json_schema", "serde"]
 error_contains = 'missing field `created_at`'

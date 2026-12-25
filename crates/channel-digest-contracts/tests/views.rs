@@ -18,8 +18,34 @@ const RUN: &str = "018f0000-0000-7000-8000-000000000a02";
 const RECAP: &str = "018f0000-0000-7000-8000-000000000e01";
 const DIGEST: &str = "4c8b8766da59c453385cb50e5677bde62fcc7994f89418e79bb6d153e5438089";
 
-/// The two shapes `GET /v1/results/{result_id}` answers today, taken from the digest service's
-/// interface description.
+fn recap() -> serde_json::Value {
+    json!({
+        "output_language": "en",
+        "headline": "Morning digest",
+        "overview": "A quiet night.",
+        "topics": [{
+            "label": "News",
+            "summary": "One post.",
+            "citations": ["channel-post-revision:018f0000-0000-7000-8000-000000000b01"]
+        }],
+        "notable_items": [],
+        "coverage": {
+            "selected_count": 1, "included_count": 1, "omitted_count": 0, "channel_count": 1
+        },
+        "warnings": []
+    })
+}
+
+fn sources() -> serde_json::Value {
+    json!([{
+        "citation": "channel-post-revision:018f0000-0000-7000-8000-000000000b01",
+        "channel_username": "rust_weekly",
+        "published_at": "2026-08-27T05:00:00Z",
+        "public_link": "https://t.me/rust_weekly/11"
+    }])
+}
+
+/// The two shapes `GET /v1/results/{result_id}` answers.
 #[test]
 fn result_view_round_trips_todays_completed_and_failed_json() {
     let completed = json!({
@@ -29,7 +55,8 @@ fn result_view_round_trips_todays_completed_and_failed_json() {
         "recap_id": RECAP,
         "citation_count": 2,
         "result_digest": { "algorithm": "sha256", "hex": DIGEST },
-        "recap": { "title": "Morning digest", "summary": "Quiet night.", "citations": [] }
+        "recap": recap(),
+        "sources": sources()
     });
     let view: ChannelDigestResultView =
         serde_json::from_value(completed.clone()).expect("the completed shape decodes");
@@ -83,7 +110,8 @@ fn result_view_round_trips_todays_completed_and_failed_json() {
         "recap_id": RECAP,
         "citation_count": 1,
         "result_digest": { "algorithm": "sha256", "hex": DIGEST },
-        "recap": {}
+        "recap": recap(),
+        "sources": sources()
     });
     let view: ChannelDigestResultView =
         serde_json::from_value(partial).expect("the partial shape decodes");

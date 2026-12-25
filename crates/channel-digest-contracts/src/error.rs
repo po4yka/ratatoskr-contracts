@@ -49,4 +49,10 @@ pub enum ChannelDigestContractError {
     /// A manifest breaks one of its cross-field rules.
     #[error("the digest manifest breaks a cross-field rule")]
     ManifestInvalid,
+    /// A text or a list of a recap document is outside its documented bounds.
+    #[error("the digest recap has a text or a list outside its bounds")]
+    RecapBounds,
+    /// The sources of a result view are not exactly the revisions that its recap cites.
+    #[error("the digest result sources differ from the cited revisions")]
+    SourcesMismatch,
 }

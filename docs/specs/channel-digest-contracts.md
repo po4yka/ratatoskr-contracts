@@ -79,7 +79,32 @@ Carries the same owner, operation, run and manifest digest, `failed_at` and one 
 `invalid_output`, `cost_budget` or `cancelled`. It never carries provider response text, a prompt or source
 excerpt, a stack trace, a URL, a credential or a result reference.
 
+## Reading a result
+
+`GET /v1/results/{result_id}` of the digest service answers a `ChannelDigestResultView`.
+
+- `recap` is the recap that Knowledge stored: `output_language`, `headline`, `overview`, `topics`, `notable_items`,
+  `coverage` and `warnings`. Further members, such as the versions and the manifest digest, are kept.
+- Decoding refuses a recap outside these bounds. A length counts characters.
+
+| Member | Bound |
+|---|---|
+| `headline` | 1 to 160 |
+| `overview` | 1 to 1600 |
+| `topics` | 1 to 5, each with a `label` of 1 to 80, a `summary` of 1 to 400 and 1 to 10 citations |
+| `notable_items` | 0 to 5, each with a `title` of 1 to 160, a `summary` of 1 to 320 and 1 to 10 citations |
+| `warnings` | 0 to 10 |
+
+- A warning is `partial_acquisition`, `context_omitted_sources`, `conflicting_sources`, `edited_sources` or
+  `limited_evidence`. The list can grow: a reader keeps an unknown warning and shows it in a generic way.
+- A citation is `channel-post-revision:<uuid>`.
+- `sources` has one entry for each cited revision and no other: `citation`, `channel_username`, `published_at` and
+  `public_link`, which is `https://t.me/<username>/<message_id>`. It never has the text of a post. The digest service
+  checks this with `validate` before it answers; decoding does not.
+- A failed result has neither `recap` nor `sources`.
+
 The manifest itself is described in [`../CHANNEL_DIGEST_MANIFEST.md`](../CHANNEL_DIGEST_MANIFEST.md).
 
 Tests: `crates/channel-digest-contracts/tests/values.rs`, `crates/channel-digest-contracts/tests/commands.rs`,
-`crates/channel-digest-contracts/tests/recap.rs`, `tools/contractsc/tests/channel_digest.rs`.
+`crates/channel-digest-contracts/tests/recap.rs`, `crates/channel-digest-contracts/tests/recap_document.rs`,
+`crates/channel-digest-contracts/tests/views.rs`, `tools/contractsc/tests/channel_digest.rs`.

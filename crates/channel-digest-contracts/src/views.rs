@@ -7,10 +7,14 @@
 //! 100 (default 50), are scoped to the caller, and list the newest first. Summaries never carry
 //! recap content: a recap is fetched through [`ChannelDigestResultView`] only.
 
+use std::collections::BTreeSet;
+
 use ratatoskr_identifiers::{ContentDigest, Extensions, WireTimestamp, wire_string_newtype};
 
 use crate::{
-    ChannelDigestResultId, ChannelDigestRunId, ChannelDigestSubscriptionId, ChannelUsername,
+    ChannelDigestCitation, ChannelDigestCitedSource, ChannelDigestContractError,
+    ChannelDigestRecapDocument, ChannelDigestResultId, ChannelDigestRunId,
+    ChannelDigestSubscriptionId, ChannelUsername,
 };
 
 wire_string_newtype! {
@@ -125,21 +129,6 @@ pub struct ChannelDigestResultPage {
     pub extensions: Extensions,
 }
 
-/// The recap of a digest result: an opaque JSON object owned by Knowledge.
-///
-/// The digest service relays the object after checking its identity and digest against the stored
-/// completion fact, and never interprets it. The contract names it so that an absent recap is a
-/// typed optional member; its members are Knowledge's to define. On the wire it is exactly the
-/// object, with no wrapper member.
-#[derive(
-    Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize, schemars::JsonSchema,
-)]
-pub struct ChannelDigestRecapDocument {
-    /// The members of the recap object, preserved verbatim.
-    #[serde(flatten)]
-    pub members: serde_json::Map<String, serde_json::Value>,
-}
-
 /// Response of `GET /v1/results/{result_id}`.
 ///
 /// A completed or partial result carries the local linkage and the Knowledge-owned recap, which
@@ -172,9 +161,15 @@ pub struct ChannelDigestResultView {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result_digest: Option<ContentDigest>,
 
-    /// The recap itself, an opaque JSON object owned by Knowledge. Absent for a failed result.
+    /// The recap itself, written by Knowledge. Absent for a failed result.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub recap: Option<ChannelDigestRecapDocument>,
+
+    /// One entry for each revision that the recap cites, however often it cites it, and none for
+    /// another revision. The order has no meaning. Absent for a failed result.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[schemars(length(max = 100))]
+    pub sources: Vec<ChannelDigestCitedSource>,
 
     /// Why a failed result failed. Present exactly for failed results.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -183,4 +178,28 @@ pub struct ChannelDigestResultView {
     /// Unknown-but-preserved additive fields.
     #[serde(flatten)]
     pub extensions: Extensions,
+}
+
+impl ChannelDigestResultView {
+    /// Checks that `sources` explains exactly the cited revisions. The digest service runs it
+    /// before it answers; decoding does not, so a reader still gets a view with a gap.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ChannelDigestContractError::SourcesMismatch`] when a cited revision has no
+    /// source, or when a source is repeated or not cited.
+    pub fn validate(&self) -> Result<(), ChannelDigestContractError> {
+        let citations = self
+            .recap
+            .iter()
+            .flat_map(ChannelDigestRecapDocument::citations);
+        let cited: BTreeSet<&str> = citations.map(ChannelDigestCitation::as_str).collect();
+        let sources = self.sources.iter().map(|source| source.citation.as_str());
+        let explained: BTreeSet<&str> = sources.collect();
+        if explained.len() == self.sources.len() && explained == cited {
+            Ok(())
+        } else {
+            Err(ChannelDigestContractError::SourcesMismatch)
+        }
+    }
 }

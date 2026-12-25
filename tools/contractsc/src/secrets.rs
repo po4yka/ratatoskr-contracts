@@ -68,6 +68,12 @@ pattern!(
     SYNTHETIC_GITHUB_REPOSITORY_URL,
     r"https://github\.com/owner/repository"
 );
+// The grammar of a channel post's public address requires t.me. Permit only the placeholder channel
+// of the fixtures; the address of any other channel is provider material and is reported by `URL`.
+pattern!(
+    SYNTHETIC_CHANNEL_POST_URL,
+    r"https://t\.me/example_channel/[0-9]+"
+);
 pattern!(OBJECT_STORE_URL, r"(?:s3|gs)://");
 // A JSON string whose first segment is a filesystem root, e.g. `"/var/lib/blob"` or
 // `"/Users/…"`. **Not** every leading-slash string: an RFC 6901 JSON Pointer starts with `/`
@@ -171,6 +177,8 @@ pub fn scan_text(display: &str, text: &str) -> Vec<Finding> {
     let without_synthetic_test_urls = SYNTHETIC_TEST_URL.replace_all(text, "");
     let without_synthetic_urls =
         SYNTHETIC_GITHUB_REPOSITORY_URL.replace_all(&without_synthetic_test_urls, "");
+    let without_synthetic_urls =
+        SYNTHETIC_CHANNEL_POST_URL.replace_all(&without_synthetic_urls, "");
     let mut findings: Vec<Finding> = rules()
         .iter()
         .filter(|rule| {

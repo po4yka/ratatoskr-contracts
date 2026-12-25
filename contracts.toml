@@ -1841,6 +1841,13 @@ schema_id      = "urn:ratatoskr:contracts:channel_digest:v1:ChannelDigestResultV
 unknown_policy = "preserve"
 privacy        = "user_content"
 
+[[contract.field]]
+pointer     = "ChannelDigestCitedSource#/properties/published_at"
+authority   = "provider_authored"
+nullability = "required"
+unit        = "instant_rfc3339_utc_canonical"
+note        = "Publication instant of the cited post according to Telegram."
+
 # ---------------------------------------------------------------------------
 [[contract]]
 id             = "channel_digest.result_page"

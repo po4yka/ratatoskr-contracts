@@ -10,6 +10,7 @@ mod commands;
 mod error;
 mod manifest;
 mod recap;
+mod recap_document;
 mod values;
 mod views;
 
@@ -28,6 +29,11 @@ pub use crate::recap::{
     ChannelDigestRecapFailureCode, KnowledgeChannelDigestRecapCompleted,
     KnowledgeChannelDigestRecapFailed, KnowledgeChannelDigestRecapRequested,
 };
+pub use crate::recap_document::{
+    ChannelDigestCitation, ChannelDigestCitedSource, ChannelDigestRecapDocument,
+    ChannelDigestRecapNotableItem, ChannelDigestRecapTopic, ChannelDigestRecapWarning,
+    ChannelPostLink,
+};
 pub use crate::values::{
     ChannelDigestIdempotencyKey, ChannelDigestManifestRef, ChannelDigestResultId,
     ChannelDigestResultRef, ChannelDigestRunId, ChannelDigestRunTrigger,
@@ -36,7 +42,7 @@ pub use crate::values::{
     SubscriptionDesiredState,
 };
 pub use crate::views::{
-    ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestRecapDocument,
-    ChannelDigestResultPage, ChannelDigestResultSummary, ChannelDigestResultView,
-    ChannelDigestSubscriptionPage, ChannelDigestSubscriptionView,
+    ChannelDigestFailureClass, ChannelDigestOutcome, ChannelDigestResultPage,
+    ChannelDigestResultSummary, ChannelDigestResultView, ChannelDigestSubscriptionPage,
+    ChannelDigestSubscriptionView,
 };

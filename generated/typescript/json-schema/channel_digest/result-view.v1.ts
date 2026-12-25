@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:025ab4d7eb36b9885dfdd3848a17f36374e90cf76ea5eb7fdb102e391c84c0bc
+ * source_digest: sha256:f8a3aa80292fe6ee43027b38d7b9dcf2150e557f2a2284bf4677cc04325346d9
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -30,7 +30,7 @@ export interface ChannelDigestResultView {
   */
  outcome: ChannelDigestOutcome;
  /**
-  * The recap itself, an opaque JSON object owned by Knowledge. Absent for a failed result.
+  * The recap itself, written by Knowledge. Absent for a failed result.
   */
  recap?: ChannelDigestRecapDocument | null;
  /**
@@ -56,6 +56,40 @@ export interface ChannelDigestResultView {
   * Why a failed result failed. Present exactly for failed results.
   */
  safe_failure_class?: ChannelDigestFailureClass | null;
+ /**
+  * One entry for each revision that the recap cites, however often it cites it, and none for
+  * another revision. The order has no meaning. Absent for a failed result.
+  */
+ sources?: ChannelDigestCitedSource[];
+ [key: string]: unknown;
+}
+
+/**
+ * Reference of one immutable post revision that a recap cites,
+ * `channel-post-revision:<uuid>`. The manifest calls the same value `revision_ref`.
+ */
+export type ChannelDigestCitation = string;
+
+/**
+ * Where one cited post revision comes from. It never carries the text of the post.
+ */
+export interface ChannelDigestCitedSource {
+ /**
+  * Public username of the channel that published the post.
+  */
+ channel_username: ChannelUsername;
+ /**
+  * The cited revision, spelled as in the recap.
+  */
+ citation: ChannelDigestCitation;
+ /**
+  * Public address of the post.
+  */
+ public_link: ChannelPostLink;
+ /**
+  * Instant of publication according to Telegram.
+  */
+ published_at: WireTimestamp;
  [key: string]: unknown;
 }
 
@@ -77,16 +111,119 @@ export type ChannelDigestFailureClass = string;
 export type ChannelDigestOutcome = "completed" | "partial" | "failed";
 
 /**
- * The recap of a digest result: an opaque JSON object owned by Knowledge.
+ * Exact source coverage reported by one successful recap.
+ */
+export interface ChannelDigestRecapCoverage {
+ /**
+  * Public channels represented by the included sources.
+  */
+ channel_count: DigestChannelCount;
+ /**
+  * Complete source revisions included in provider context.
+  *
+  * Format: uint16.
+  */
+ included_count: number;
+ /**
+  * Complete source revisions omitted under the context budget.
+  *
+  * Format: uint16.
+  */
+ omitted_count: number;
+ /**
+  * Verified source revisions selected from the manifest.
+  */
+ selected_count: DigestSourceCount;
+}
+
+/**
+ * The recap of a digest result, written by Knowledge.
  *
- * The digest service relays the object after checking its identity and digest against the stored
- * completion fact, and never interprets it. The contract names it so that an absent recap is a
- * typed optional member; its members are Knowledge's to define. On the wire it is exactly the
- * object, with no wrapper member.
+ * The digest service relays it after checking its identity and digest against the stored
+ * completion fact. The texts are generated from public posts and are untrusted. The further
+ * members that Knowledge stores, such as its contract, prompt and context versions and the
+ * manifest digest, stay in `extensions`. A length counts characters, not bytes.
  */
 export interface ChannelDigestRecapDocument {
+ /**
+  * How many of the selected posts the recap is based on.
+  */
+ coverage: ChannelDigestRecapCoverage;
+ /**
+  * Headline, 1 to 160 characters.
+  */
+ headline: string;
+ /**
+  * At most 5 items that stand out. Can be empty.
+  */
+ notable_items: ChannelDigestRecapNotableItem[];
+ /**
+  * Language of the texts, the one that the run asked for.
+  */
+ output_language: OutputLanguage;
+ /**
+  * Overview of the whole window, 1 to 1600 characters.
+  */
+ overview: string;
+ /**
+  * The 1 to 5 topics.
+  */
+ topics: ChannelDigestRecapTopic[];
+ /**
+  * At most 10 warnings. Can be empty.
+  */
+ warnings: ChannelDigestRecapWarning[];
  [key: string]: unknown;
 }
+
+/**
+ * One item of a recap that stands out.
+ */
+export interface ChannelDigestRecapNotableItem {
+ /**
+  * The 1 to 10 revisions that the summary rests on.
+  */
+ citations: ChannelDigestCitation[];
+ /**
+  * What the cited posts say about it, 1 to 320 characters.
+  */
+ summary: string;
+ /**
+  * Title of the item, 1 to 160 characters.
+  */
+ title: string;
+ [key: string]: unknown;
+}
+
+/**
+ * One topic of a recap.
+ */
+export interface ChannelDigestRecapTopic {
+ /**
+  * The 1 to 10 revisions that the summary rests on.
+  */
+ citations: ChannelDigestCitation[];
+ /**
+  * Name of the topic, 1 to 80 characters.
+  */
+ label: string;
+ /**
+  * What the cited posts say about it, 1 to 400 characters.
+  */
+ summary: string;
+ [key: string]: unknown;
+}
+
+/**
+ * Something that a reader of a recap should know, without content.
+ *
+ * Knowledge writes `partial_acquisition`, `context_omitted_sources`, `conflicting_sources`,
+ * `edited_sources` and `limited_evidence`.
+ *
+ * Open on purpose: Knowledge owns the vocabulary, and a consumer shows an unrecognized
+ * warning in a generic way.
+ */
+export type ChannelDigestRecapWarning = string;
 
 /**
  * Canonical channel-digest UUID identity.
@@ -101,6 +238,17 @@ export type ChannelDigestResultId = string;
  * Format: uuid.
  */
 export type ChannelDigestRunId = string;
+
+/**
+ * Public address of one post, `https://t.me/<username>/<message_id>`, without a query or a
+ * fragment. The post can be gone from Telegram.
+ */
+export type ChannelPostLink = string;
+
+/**
+ * Canonical lowercase public Telegram channel username.
+ */
+export type ChannelUsername = string;
 
 /**
  * A content digest with an explicit algorithm.
@@ -122,6 +270,28 @@ export interface ContentDigest {
 export type DigestAlgorithm = "sha256";
 
 /**
+ * Positive bounded channel-digest count.
+ */
+export type DigestChannelCount = number;
+
+/**
  * Lowercase hexadecimal bytes of a content digest.
  */
 export type DigestHex = string;
+
+/**
+ * Positive bounded channel-digest count.
+ */
+export type DigestSourceCount = number;
+
+/**
+ * Language of the requested first-version recap projection.
+ */
+export type OutputLanguage = "ru" | "en";
+
+/**
+ * An instant on the wire: RFC 3339 in UTC with the literal `Z` designator. Exactly one spelling is accepted per instant — an input that does not re-render to itself is rejected. The field holding it declares the clock authority.
+ *
+ * Format: date-time.
+ */
+export type WireTimestamp = string;
