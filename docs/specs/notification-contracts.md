@@ -1,8 +1,8 @@
 # Notification contracts
 
 The one event with which a service raises a notification for a user. Declared producers are `ratatoskr-knowledge`,
-`ratatoskr-github`, `ratatoskr-vault`, `ratatoskr-x`, `ratatoskr-platform`, `ratatoskr-sites` and
-`ratatoskr-channel-digests`; `ratatoskr-telegram` consumes it. Knowledge, Platform and
+`ratatoskr-github`, `ratatoskr-vault`, `ratatoskr-x`, `ratatoskr-instagram`, `ratatoskr-threads`,
+`ratatoskr-platform`, `ratatoskr-sites` and `ratatoskr-channel-digests`; `ratatoskr-telegram` consumes it. Knowledge, Platform and
 Sites publish it. The others do not yet, see [unwired audiences](unwired-audiences.md).
 
 ## Payload
@@ -21,6 +21,9 @@ Sites publish it. The others do not yet, see [unwired audiences](unwired-audienc
 
 - Version 1 of the registry knows `operation_completed`, `operation_failed`, `analysis_ready`, `backup_outcome`,
   `watch_triggered`, `archive_imported`, `budget_reached` and `site_published`.
+- `operation_failed` is also the class when a provider refuses the stored token of an account and the user has to connect
+  it again. There is no `operation_ref` then, and the text says which account it is and what to do. It never holds the
+  token or the answer of the provider.
 - `budget_reached`: a spending limit was reached, for AI work or for the paid API of a provider, and the work that needs
   more waits for the next budget period. The title says which limit it is.
 - `site_published`: a new release of a site became current. A build that failed is `operation_failed`.
