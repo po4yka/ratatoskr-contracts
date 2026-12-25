@@ -22,8 +22,6 @@ The payload type does not see the envelope, so it does not compare the two spell
 - The operation becomes `cancelled` only when its service reports it with `platform.operation.reported.v1`. The cancel may
   arrive after the work has finished; then the reported result stands.
 
-The registry declares Extractor, Knowledge, ChatGPT and Claude as consumers. Extractor and Knowledge read the command.
-ChatGPT and Claude do not read it yet, and the test of the [unwired audiences](unwired-audiences.md) lists them with that
-reason.
+Extractor, Knowledge, ChatGPT and Claude read the command.
 
 Tests: `crates/operation-contracts/tests/operation_cancel.rs`, `tools/contractsc/tests/live_message_types.rs`.

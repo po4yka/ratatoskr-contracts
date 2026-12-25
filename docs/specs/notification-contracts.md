@@ -1,9 +1,8 @@
 # Notification contracts
 
-The one event with which a service raises a notification for a user. Declared producers are `ratatoskr-knowledge`,
-`ratatoskr-github`, `ratatoskr-vault`, `ratatoskr-x`, `ratatoskr-threads`, `ratatoskr-platform`, `ratatoskr-sites` and
-`ratatoskr-channel-digests`; `ratatoskr-telegram` consumes it. GitHub, Knowledge, Platform and
-Sites publish it. The others do not yet, see [unwired audiences](unwired-audiences.md).
+The one event with which a service raises a notification for a user. `ratatoskr-knowledge`, `ratatoskr-github`,
+`ratatoskr-vault`, `ratatoskr-x`, `ratatoskr-threads`, `ratatoskr-platform`, `ratatoskr-sites` and
+`ratatoskr-channel-digests` publish it, and `ratatoskr-telegram` consumes it.
 
 ## Payload
 

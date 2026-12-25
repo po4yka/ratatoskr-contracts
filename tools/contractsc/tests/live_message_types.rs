@@ -123,30 +123,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         "S01 and R2-19: published with no consumer; a feedback link no flow depends on needs an Edge durable and an ACL stanza",
     ),
     (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-vault",
-        "the service does not publish evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-x",
-        "the service does not publish evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-threads",
-        "the service does not publish evt.platform.notification.raised.v1 yet",
-    ),
-    (
-        "platform.notification_raised",
-        Side::Producer,
-        "ratatoskr-channel-digests",
-        "the service does not publish evt.platform.notification.raised.v1 yet",
-    ),
-    (
         "platform.operation_progressed",
         Side::Producer,
         "ratatoskr-platform",
@@ -157,18 +133,6 @@ const UNWIRED: &[(&str, Side, &str, &str)] = &[
         Side::Consumer,
         "ratatoskr-knowledge",
         "Platform does not publish the event, so Knowledge has nothing to read",
-    ),
-    (
-        "platform.operation_cancel_requested",
-        Side::Consumer,
-        "ratatoskr-chatgpt",
-        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
-    ),
-    (
-        "platform.operation_cancel_requested",
-        Side::Consumer,
-        "ratatoskr-claude",
-        "Platform publishes the command and the service does not read it yet, so a cancelled operation runs to its end",
     ),
 ];
 
@@ -225,12 +189,16 @@ const ROWS: &[Row] = &[
         &["ratatoskr-chatgpt", "ratatoskr-claude"],
         &["ratatoskr-platform"],
     ),
-    // ChatGPT and Claude do not read it yet (see `UNWIRED`).
     (
         "platform.operation.cancel_requested.v1",
         Kind::Command,
         &["ratatoskr-platform"],
-        &["ratatoskr-extractor", "ratatoskr-knowledge"],
+        &[
+            "ratatoskr-chatgpt",
+            "ratatoskr-claude",
+            "ratatoskr-extractor",
+            "ratatoskr-knowledge",
+        ],
     ),
     // The scheduler publishes it.
     (
@@ -389,10 +357,14 @@ const ROWS: &[Row] = &[
         "platform.notification.raised.v1",
         Kind::Event,
         &[
+            "ratatoskr-channel-digests",
             "ratatoskr-github",
             "ratatoskr-knowledge",
             "ratatoskr-platform",
             "ratatoskr-sites",
+            "ratatoskr-threads",
+            "ratatoskr-vault",
+            "ratatoskr-x",
         ],
         &["ratatoskr-telegram"],
     ),
