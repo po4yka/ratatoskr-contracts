@@ -3,7 +3,7 @@
 use ratatoskr_identifiers::wire_string_newtype;
 
 wire_string_newtype! {
-    /// Stable, machine-actionable error code: 2–4 dot-separated snake_case segments, e.g.
+    /// Stable, machine-actionable error code: 2–4 dot-separated `snake_case` segments, e.g.
     /// `platform.operation.not_found`.
     ///
     /// The code is the contract; the message is not. A consumer branches on this and on nothing

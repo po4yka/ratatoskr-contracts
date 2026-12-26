@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:42d861394c20fc830ab2342c50dfedd957a48e786618ad1d3dc7558fd1e165ff
+ * source_digest: sha256:8b686b09520ebc9f694c551e850e0a535ba4e9a36acb95fbda678e1ccf3bb681
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -25,7 +25,7 @@ export interface OperationInspectionPage {
 }
 
 /**
- * Stable, machine-actionable error code: 2–4 dot-separated snake_case segments, e.g.
+ * Stable, machine-actionable error code: 2–4 dot-separated `snake_case` segments, e.g.
  * `platform.operation.not_found`.
  *
  * The code is the contract; the message is not. A consumer branches on this and on nothing

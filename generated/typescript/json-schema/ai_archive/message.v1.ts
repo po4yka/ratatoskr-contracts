@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:f88704aec6c28afe64c66cd8834e9157efee318d6d61e3dbc6dec7e261df8020
+ * source_digest: sha256:02102e6934df266e399242e7d464d458f63d3cec4bed447f9ea1a5b8b4810381
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -189,7 +189,7 @@ export interface AiToolCall {
  * The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.
  *
  * **Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in
- * real tool names, so the token alphabet is wider than the snake_case segment grammar.
+ * real tool names, so the token alphabet is wider than the `snake_case` segment grammar.
  */
 export type AiToolName = string;
 

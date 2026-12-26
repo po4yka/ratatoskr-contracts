@@ -116,7 +116,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:d848e0530cc6405306411ad1071b49b0aa73878c69c122a8441cb25bd035009f",
+    "source_digest": "sha256:90bd07d289540b3eb619d5c9583ca2e24b96bdae57ba4e63771aab208673be2c",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -479,7 +479,7 @@
     },
     "AiProvider": {
       "title": "AiProvider",
-      "description": "The AI provider an archive came from, e.g. `chatgpt`, `claude`.\n\n**Open on purpose.** A validated token, not an enum: a provider added by a later milestone\nmust not break a running consumer, and no consumer may assume the vocabulary is\nexhaustive. Branch on equality with known tokens; treat everything else generically. The\ngrammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one\nsnake_case alphabet covers both.",
+      "description": "The AI provider an archive came from, e.g. `chatgpt`, `claude`.\n\n**Open on purpose.** A validated token, not an enum: a provider added by a later milestone\nmust not break a running consumer, and no consumer may assume the vocabulary is\nexhaustive. Branch on equality with known tokens; treat everything else generically. The\ngrammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one\n`snake_case` alphabet covers both.",
       "type": "string",
       "examples": [
         "chatgpt",
@@ -545,7 +545,7 @@
     },
     "AiToolName": {
       "title": "AiToolName",
-      "description": "The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.\n\n**Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in\nreal tool names, so the token alphabet is wider than the snake_case segment grammar.",
+      "description": "The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.\n\n**Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in\nreal tool names, so the token alphabet is wider than the `snake_case` segment grammar.",
       "type": "string",
       "examples": [
         "web_search",
@@ -711,7 +711,7 @@
     },
     "ErrorCode": {
       "title": "ErrorCode",
-      "description": "Stable, machine-actionable error code: 2–4 dot-separated snake_case segments, e.g.\n`platform.operation.not_found`.\n\nThe code is the contract; the message is not. A consumer branches on this and on nothing\nelse (`AGENTS.md` principle 7: \"Separate stable error codes from human-readable messages\nand provider diagnostics\"). Service-owned: `ARCHITECTURE.md` S5.5 requires provider\nresponses to be normalized into service-owned codes, so a provider's own code never\nappears here.",
+      "description": "Stable, machine-actionable error code: 2–4 dot-separated `snake_case` segments, e.g.\n`platform.operation.not_found`.\n\nThe code is the contract; the message is not. A consumer branches on this and on nothing\nelse (`AGENTS.md` principle 7: \"Separate stable error codes from human-readable messages\nand provider diagnostics\"). Service-owned: `ARCHITECTURE.md` S5.5 requires provider\nresponses to be normalized into service-owned codes, so a provider's own code never\nappears here.",
       "type": "string",
       "examples": [
         "platform.operation.not_found",

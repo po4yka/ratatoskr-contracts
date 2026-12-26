@@ -22,7 +22,7 @@ wire_string_newtype! {
     /// The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.
     ///
     /// **Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in
-    /// real tool names, so the token alphabet is wider than the snake_case segment grammar.
+    /// real tool names, so the token alphabet is wider than the `snake_case` segment grammar.
     pub struct AiToolName {
         pattern  = r"^[a-z0-9][a-z0-9._-]{0,62}$",
         max_len  = 64,

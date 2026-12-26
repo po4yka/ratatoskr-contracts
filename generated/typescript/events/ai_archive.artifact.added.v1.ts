@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:95ac78eda42a6e6c8b187771b3145b33585bc9cffd17fef82b61c627a7c3c072
+ * source_digest: sha256:0900e5984818d02af2230b096e7272cc3c1b94c30472b2450d992d27416d4bf2
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -137,7 +137,7 @@ export type AiAssetKind = string;
  * must not break a running consumer, and no consumer may assume the vocabulary is
  * exhaustive. Branch on equality with known tokens; treat everything else generically. The
  * grammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one
- * snake_case alphabet covers both.
+ * `snake_case` alphabet covers both.
  */
 export type AiProvider = string;
 
