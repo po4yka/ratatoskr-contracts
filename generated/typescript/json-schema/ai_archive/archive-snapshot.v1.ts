@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:89be23ba6a9bfdacbb621b47ed9bd0c85dec9c33eff8c94247e0d8cf3ab7e530
+ * source_digest: sha256:446ea8b7362152214899537ac210b80aeccec4067163517c1487c3ac486eaac9
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -473,7 +473,7 @@ export type AiProjectId = string;
  * must not break a running consumer, and no consumer may assume the vocabulary is
  * exhaustive. Branch on equality with known tokens; treat everything else generically. The
  * grammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one
- * snake_case alphabet covers both.
+ * `snake_case` alphabet covers both.
  */
 export type AiProvider = string;
 
@@ -525,7 +525,7 @@ export interface AiToolCall {
  * The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.
  *
  * **Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in
- * real tool names, so the token alphabet is wider than the snake_case segment grammar.
+ * real tool names, so the token alphabet is wider than the `snake_case` segment grammar.
  */
 export type AiToolName = string;
 
@@ -627,7 +627,7 @@ export type EntityLocalId = string;
 export type EntityRef = string;
 
 /**
- * Stable, machine-actionable error code: 2–4 dot-separated snake_case segments, e.g.
+ * Stable, machine-actionable error code: 2–4 dot-separated `snake_case` segments, e.g.
  * `platform.operation.not_found`.
  *
  * The code is the contract; the message is not. A consumer branches on this and on nothing

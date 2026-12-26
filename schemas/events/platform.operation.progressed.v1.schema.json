@@ -22,7 +22,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:79e85f63f40dc444ccb18515b6a8a0eb9035ab663faa39b2bd9822b5611adf57",
+    "source_digest": "sha256:1186884509654cc8afeb0578e65164b2eced46ac3360ac461943cc6762602bf9",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -133,7 +133,7 @@
     },
     "AiProvider": {
       "title": "AiProvider",
-      "description": "The AI provider an archive came from, e.g. `chatgpt`, `claude`.\n\n**Open on purpose.** A validated token, not an enum: a provider added by a later milestone\nmust not break a running consumer, and no consumer may assume the vocabulary is\nexhaustive. Branch on equality with known tokens; treat everything else generically. The\ngrammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one\nsnake_case alphabet covers both.",
+      "description": "The AI provider an archive came from, e.g. `chatgpt`, `claude`.\n\n**Open on purpose.** A validated token, not an enum: a provider added by a later milestone\nmust not break a running consumer, and no consumer may assume the vocabulary is\nexhaustive. Branch on equality with known tokens; treat everything else generically. The\ngrammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one\n`snake_case` alphabet covers both.",
       "type": "string",
       "examples": [
         "chatgpt",
@@ -236,7 +236,7 @@
     },
     "ErrorCode": {
       "title": "ErrorCode",
-      "description": "Stable, machine-actionable error code: 2–4 dot-separated snake_case segments, e.g.\n`platform.operation.not_found`.\n\nThe code is the contract; the message is not. A consumer branches on this and on nothing\nelse (`AGENTS.md` principle 7: \"Separate stable error codes from human-readable messages\nand provider diagnostics\"). Service-owned: `ARCHITECTURE.md` S5.5 requires provider\nresponses to be normalized into service-owned codes, so a provider's own code never\nappears here.",
+      "description": "Stable, machine-actionable error code: 2–4 dot-separated `snake_case` segments, e.g.\n`platform.operation.not_found`.\n\nThe code is the contract; the message is not. A consumer branches on this and on nothing\nelse (`AGENTS.md` principle 7: \"Separate stable error codes from human-readable messages\nand provider diagnostics\"). Service-owned: `ARCHITECTURE.md` S5.5 requires provider\nresponses to be normalized into service-owned codes, so a provider's own code never\nappears here.",
       "type": "string",
       "examples": [
         "platform.operation.not_found",

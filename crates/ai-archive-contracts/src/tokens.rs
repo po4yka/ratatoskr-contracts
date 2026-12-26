@@ -9,7 +9,7 @@ wire_string_newtype! {
     /// must not break a running consumer, and no consumer may assume the vocabulary is
     /// exhaustive. Branch on equality with known tokens; treat everything else generically. The
     /// grammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one
-    /// snake_case alphabet covers both.
+    /// `snake_case` alphabet covers both.
     pub struct AiProvider {
         pattern  = r"^[a-z][a-z0-9_]{0,31}$",
         max_len  = 32,

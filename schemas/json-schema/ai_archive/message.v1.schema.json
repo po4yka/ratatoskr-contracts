@@ -77,7 +77,7 @@
     "generator": "contractsc",
     "generator_version": "0.1.0",
     "schemars_version": "1.2.3",
-    "source_digest": "sha256:77a59a46c3c8f2076b8509ed68b91f2f28206cd79799c917b7a37478e5bf77df",
+    "source_digest": "sha256:8112188b92bf3634ce0af668b355b02377063064cdd9ef65a4a85563a539d754",
     "validation_note": "This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what."
   },
   "x-ratatoskr-unknown-policy": "preserve",
@@ -415,7 +415,7 @@
     },
     "AiToolName": {
       "title": "AiToolName",
-      "description": "The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.\n\n**Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in\nreal tool names, so the token alphabet is wider than the snake_case segment grammar.",
+      "description": "The name a provider gave one tool, e.g. `web_search`, `code_interpreter`.\n\n**Open on purpose**, like every provider-owned vocabulary here: dots and hyphens occur in\nreal tool names, so the token alphabet is wider than the `snake_case` segment grammar.",
       "type": "string",
       "examples": [
         "web_search",

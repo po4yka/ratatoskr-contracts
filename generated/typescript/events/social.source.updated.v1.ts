@@ -7,7 +7,7 @@
  * generator: contractsc
  * generator_version: 0.1.0
  * schemars_version: 1.2.3
- * source_digest: sha256:74d9f93908996e67abd210c577cdcdf7689c673ffc03fbb8889bfe58402910f7
+ * source_digest: sha256:98929fc4f124e98d33ed09b5633dc03f9c5a4d51c42763074cdb3cce7a1ebb71
  * validation_note: This schema is a LOWER BOUND on validity. Cross-field invariants and canonical-form rules are enforced by the canonical Rust type; see fixtures/invalid-expectations.toml for which layer rejects what.
  */
 /**
@@ -140,7 +140,7 @@ export type DisplayName = string;
 export type EntityLocalId = string;
 
 /**
- * Stable, machine-actionable error code: 2–4 dot-separated snake_case segments, e.g.
+ * Stable, machine-actionable error code: 2–4 dot-separated `snake_case` segments, e.g.
  * `platform.operation.not_found`.
  *
  * The code is the contract; the message is not. A consumer branches on this and on nothing
@@ -181,7 +181,7 @@ export type OperationId = string;
  * milestone must not break a running consumer, and no consumer may assume the vocabulary
  * is exhaustive. Branch on equality with known tokens; treat everything else generically.
  * The grammar is the event-type segment grammar (`EventType::SEGMENT_PATTERN`), so one
- * snake_case alphabet covers both.
+ * `snake_case` alphabet covers both.
  */
 export type Platform = string;
 
